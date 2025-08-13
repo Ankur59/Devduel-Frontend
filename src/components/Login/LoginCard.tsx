@@ -1,16 +1,31 @@
-import React, { useState } from "react";
+import { useFormik } from "formik";
+import { loginSchema } from "../../validations/Login";
 
 const LoginCard = () => {
-  const [name, setName] = useState("");
-  const [password, setPassword] = useState("");
+  // const [email, setEmail] = useState<string>("");
+  // const [password, setPassword] = useState<string>("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); // prevent page reload
-    console.log("Name:", name);
-    console.log("Password:", password);
-    // Here you can call your login API
-  };
+  // const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault(); // prevent page reload
+  //   console.log("Name:", name);
+  //   console.log("Password:", password);
+  // };
 
+  const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
+    useFormik({
+      initialValues: {
+        email: "",
+        password: "",
+      },
+      onSubmit: (values) => {
+        const trimmed = {
+          email: values.email.trim(),
+          password: values.password.trim(),
+        };
+        console.log(trimmed);
+      },
+      validationSchema: loginSchema,
+    });
   return (
     <form
       onSubmit={handleSubmit}
@@ -27,13 +42,22 @@ const LoginCard = () => {
         <div>
           <label className="block font-medium text-sm mb-1">Name:</label>
           <input
+            id="email"
             type="email"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="px-2 py-1 md:w-80 w-70 bg-[#151515] rounded border border-[#2F2F2F] focus:outline-none"
+            value={values.email}
+            onChange={handleChange("email")}
+            onBlur={handleBlur("email")}
+            className={`px-2 py-1 md:w-80 w-70 bg-[#151515] rounded border ${
+              touched.email && errors.email
+                ? "border-red-500"
+                : "border-[#2F2F2F]"
+            } focus:outline-none`}
             required
             placeholder="a@gmail.com"
           />
+          {touched.email && errors.email && (
+            <p className="text-sm text-red-600 mt-2">{errors.email}</p>
+          )}
         </div>
 
         <div className="mb-3">
@@ -42,13 +66,22 @@ const LoginCard = () => {
             <label className="cursor-pointer">Forgot Password?</label>
           </div>
           <input
+            id="password"
             type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="px-2 py-1 w-70 md:w-80 bg-[#151515] rounded border border-[#2F2F2F] focus:outline-none"
+            value={values.password}
+            onChange={handleChange("password")}
+            onBlur={handleBlur}
+            className={`px-2 py-1 w-70 md:w-80 bg-[#151515] rounded border focus:outline-none ${
+              touched.password && errors.password
+                ? "border-red-500"
+                : "border-[#2F2F2F]"
+            } `}
             placeholder="********"
             required
           />
+          {touched.password && errors.password && (
+            <p className="text-sm text-red-600 mt-2">{errors.password}</p>
+          )}
         </div>
 
         <button
