@@ -19,12 +19,17 @@ const VerifyEmail = () => {
         const res = await axios.post(
           `http://localhost:8000/api/v1/users/verify-user/${token}`
         );
+
         setError("");
         setMessage(res.data.message);
         setTimeout(() => navigate("/login"), 2000);
-      } catch (err: AxiosError) {
+      } catch (err) {
         setMessage("");
-        setError(err.response?.data?.message || "Verification failed");
+        if (!err.response) {
+          setError("Network error: Please check your connection");
+        } else {
+          setError(err.response?.data?.message || "Verification failed");
+        }
       } finally {
         setLoading(false);
       }
@@ -32,6 +37,10 @@ const VerifyEmail = () => {
 
     verifyEmail();
   }, [token, navigate]);
+  useEffect(() => {
+    console.log(error);
+    console.log(message)
+  }, [error,message]);
 
   return (
     <div className="flex h-screen w-screen bg-[#fefce8] items-center">
