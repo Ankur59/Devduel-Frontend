@@ -1,31 +1,35 @@
 import { useFormik } from "formik";
 import { loginSchema } from "../../validations/Login";
+import api from "../../api/axios";
 
 const LoginCard = () => {
-  // const [email, setEmail] = useState<string>("");
-  // const [password, setPassword] = useState<string>("");
-
-  // const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-  //   e.preventDefault(); // prevent page reload
-  //   console.log("Name:", name);
-  //   console.log("Password:", password);
-  // };
-
-  const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
-    useFormik({
-      initialValues: {
-        email: "",
-        password: "",
-      },
-      onSubmit: (values) => {
-        const trimmed = {
-          email: values.email.trim(),
-          password: values.password.trim(),
-        };
-        console.log(trimmed);
-      },
-      validationSchema: loginSchema,
-    });
+  const {
+    values,
+    handleChange,
+    handleSubmit,
+    isSubmitting,
+    handleBlur,
+    touched,
+    errors,
+  } = useFormik({
+    initialValues: {
+      email: "",
+      password: "",
+    },
+    onSubmit: async (values) => {
+      const trimmed = {
+        email: values.email.trim(),
+        password: values.password.trim(),
+      };
+      try {
+        const response = await api.post("/users/login");
+        console.log(response.data);
+      } catch (error) {
+        console.log(error.data);
+      }
+    },
+    validationSchema: loginSchema,
+  });
   return (
     <form
       onSubmit={handleSubmit}
