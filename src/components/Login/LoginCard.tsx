@@ -1,35 +1,47 @@
 import { useFormik } from "formik";
 import { loginSchema } from "../../validations/Login";
 import api from "../../api/axios";
+import { useContext, useState } from "react";
+import AuthContext from "../../context/AuthProvider";
+
+interface errorProps {
+  message?: string;
+  success?: boolean;
+  errors?: [];
+}
 
 const LoginCard = () => {
-  const {
-    values,
-    handleChange,
-    handleSubmit,
-    isSubmitting,
-    handleBlur,
-    touched,
-    errors,
-  } = useFormik({
-    initialValues: {
-      email: "",
-      password: "",
-    },
-    onSubmit: async (values) => {
-      const trimmed = {
-        email: values.email.trim(),
-        password: values.password.trim(),
-      };
-      try {
-        const response = await api.post("/users/login");
-        console.log(response.data);
-      } catch (error) {
-        console.log(error.data);
-      }
-    },
-    validationSchema: loginSchema,
-  });
+  const [error, setError] = useState<errorProps>({});
+  const { setAuth } = useContext(AuthContext)!;
+  const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
+    useFormik({
+      initialValues: {
+        email: "",
+        password: "",
+      },
+      onSubmit: async (values) => {
+        setError({});
+        try {
+          const response = await api.post(
+            "/users/login",
+            {
+              email: values.email.trim(),
+              password: values.password.trim(),
+            },
+            {
+              withCredentials: true,
+              headers: { "Content-Type": "application/json" },
+            }
+          );
+          setAuth({
+            DATA: response.data.data.userInfo,
+          });
+        } catch (error) {
+          setError(error.response.data || { message: "Something went wrong" });
+        }
+      },
+      validationSchema: loginSchema,
+    });
   return (
     <form
       onSubmit={handleSubmit}
@@ -41,7 +53,7 @@ const LoginCard = () => {
           Enter your credential to access your account
         </p>
       </div>
-
+      {error && <p className="text-red-600">{error.message}</p>}
       <div className="mb-3 flex flex-col gap-5">
         <div>
           <label className="block font-medium text-sm mb-1">Name:</label>
