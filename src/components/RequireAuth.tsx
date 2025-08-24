@@ -1,18 +1,14 @@
-import React, { useEffect } from "react";
 import useAuth from "../hooks/useAuth";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 const RequireAuth = () => {
   const { auth } = useAuth()!;
-  useEffect(() => {
-    console.log("change in auth detected", auth);
-  }, [auth]);
   const location = useLocation();
 
-  return auth?.DATA ? (
+  return auth?.accessToken ? (
     <Outlet />
   ) : (
-    <Navigate to="/login" state={{ from: location }} replace />
+    <Navigate to="/" state={{ from: location }} replace />
   );
 };
 

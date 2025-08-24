@@ -1,0 +1,25 @@
+import useAuth from "./useAuth";
+import axios from "../api/axios";
+
+const useRefreshToken = () => {
+  const { setAuth } = useAuth()!;
+
+  const refresh = async () => {
+    try {
+      const response = await axios.get("/refresh", {
+        withCredentials: true,
+      });
+      setAuth((prev) => ({
+        ...prev,
+        accessToken: response.data.data.accessToken,
+      }));
+      return response.data.data.accessToken;
+    } catch (error) {
+      console.log(error);
+      return null;
+    }
+  };
+  return refresh;
+};
+
+export default useRefreshToken;

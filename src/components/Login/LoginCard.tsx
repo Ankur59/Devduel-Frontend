@@ -1,8 +1,10 @@
 import { useFormik } from "formik";
 import { loginSchema } from "../../validations/Login";
-import api from "../../api/axios";
-import { useContext, useState } from "react";
-import AuthContext from "../../context/AuthProvider";
+import useAxiosPrivate from "../../hooks/useAxiosPrivate";
+import { useState } from "react";
+
+import useAuth from "../../hooks/useAuth";
+import { useLocation, useNavigate } from "react-router-dom";
 
 interface errorProps {
   message?: string;
@@ -11,8 +13,15 @@ interface errorProps {
 }
 
 const LoginCard = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const axiosPrivate = useAxiosPrivate();
+  const from = location.state?.from?.pathname || "/home";
   const [error, setError] = useState<errorProps>({});
-  const { setAuth } = useContext(AuthContext)!;
+  const { setAuth, auth } = useAuth()!;
+  // useEffect(() => {
+  //   console.log(auth);
+  // }, [auth]);
   const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
     useFormik({
       initialValues: {
@@ -22,7 +31,7 @@ const LoginCard = () => {
       onSubmit: async (values) => {
         setError({});
         try {
-          const response = await api.post(
+          const response = await axiosPrivate.post(
             "/users/login",
             {
               email: values.email.trim(),
@@ -33,9 +42,16 @@ const LoginCard = () => {
               headers: { "Content-Type": "application/json" },
             }
           );
+          const data = response.data.data.userInfo;
           setAuth({
-            DATA: response.data.data.userInfo,
+            user: {
+              id: data._id,
+              email: data.email,
+              name: data.firstName + " " + data.lastName,
+            },
+            accessToken: response.data.data.AccessToken,
           });
+          navigate(from, { replace: true });
         } catch (error) {
           setError(error.response.data || { message: "Something went wrong" });
         }
@@ -75,7 +91,6 @@ const LoginCard = () => {
             <p className="text-sm text-red-600 mt-2">{errors.email}</p>
           )}
         </div>
-
         <div className="mb-3">
           <div className="font-medium md:w-80 text-sm mb-1 w-70 justify-between flex">
             <label>Password:</label>
@@ -107,6 +122,7 @@ const LoginCard = () => {
           Submit
         </button>
       </div>
+      <button onClick={() => navigate("/register")}>register</button>
     </form>
   );
 };
