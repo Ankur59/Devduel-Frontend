@@ -6,6 +6,7 @@ import Layout from "./components/Layout";
 import RequireAuth from "./components/RequireAuth.tsx";
 import Home from "./pages/Home.tsx";
 import PersistLogin from "./components/PersistLogin.tsx";
+import SplitLayout from "./pages/Split.tsx";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="register" element={<Register />} />
         <Route element={<PersistLogin />}>
           <Route element={<RequireAuth />}>
+            <Route path="split" element={<SplitLayout />} />
             <Route path="home" element={<Home />} />
           </Route>
         </Route>

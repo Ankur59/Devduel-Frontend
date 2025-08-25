@@ -16,7 +16,7 @@ const LoginCard = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const axiosPrivate = useAxiosPrivate();
-  const from = location.state?.from?.pathname || "/home";
+  const from = location.state?.from?.pathname || "/Split";
   const [error, setError] = useState<errorProps>({});
   const { setAuth, auth } = useAuth()!;
   // useEffect(() => {

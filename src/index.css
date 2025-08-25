@@ -1,4 +1,6 @@
 @import "tailwindcss";
+
+/* Global styles */
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -14,7 +16,36 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
 
+/* ===================== */
+/* Split Grid Gutters    */
+/* ===================== */
+
+/* Row gutters (horizontal resize) */
+@import "tailwindcss";
+
+/* Global styles */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
 body {
   margin: 0;
@@ -24,7 +55,37 @@ body {
   min-height: 100vh;
 }
 
+/* ===================== */
+/* Split Grid Gutters    */
+/* ===================== */
+
+/* Row gutters (horizontal resize) */
+.gutter-row {
+  grid-column: 1 / -1; /* span full width */
+  cursor: row-resize; /* horizontal resize cursor */
+  height: 8px; /* thickness of gutter */
+}
+
+.gutter-col {
+  grid-column: 1 / -1; /* span full width */
+  cursor: row-resize; /* horizontal resize cursor */
+  height: 8px; /* thickness of gutter */
+}
+
+/* Example: first row gutter */
+.gutter-row-1 {
+  grid-row: 2; /* position between row 1 and 2 */
+}
+.gutter-col-1 {
+  grid-row: 2; /* position between row 1 and 2 */
+  background-color: red
+}
+/* Column gutters (vertical resize) */
 
 
+.my-gutter {
+  @apply bg-black;
+  @apply cursor-ns-resize;
+}
 
 
