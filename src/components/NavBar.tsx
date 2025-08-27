@@ -15,7 +15,7 @@ const NavBar = () => {
   ];
 
   return (
-    <div className="flex w-screen h-[10%]">
+    <div className="flex w-screen h-[10%] fixed top-0 left-0 z-50">
       {/* Space between div */}
       <div className="w-[95%] flex  h-[80%] mx-auto bg-[#282828] my-auto rounded-2xl border border-[#373737] overflow-auto justify-between">
         <div className="flex items-center h-full gap-10 px-6 ">
