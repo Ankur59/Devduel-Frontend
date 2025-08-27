@@ -7,17 +7,19 @@ import RequireAuth from "./components/RequireAuth.tsx";
 import Home from "./pages/Home.tsx";
 import PersistLogin from "./components/PersistLogin.tsx";
 import SplitLayout from "./pages/Split.tsx";
+import Dashboard from "./pages/Dashboard.tsx";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-        <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Login />} />
         <Route path="verify-email/:token" element={<VerifyEmail />} />
         <Route path="register" element={<Register />} />
 
         <Route element={<PersistLogin />}>
           <Route element={<RequireAuth />}>
+            <Route path="Dashboard" element={<Dashboard />} />
             <Route path="split" element={<SplitLayout />} />
             <Route path="home" element={<Home />} />
           </Route>

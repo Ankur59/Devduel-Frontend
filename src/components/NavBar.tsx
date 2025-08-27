@@ -3,8 +3,10 @@ import logo from "../assets/images.png";
 import { FaBell } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { FaRegUserCircle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const NavBar = () => {
+  const navigate = useNavigate();
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
@@ -17,7 +19,14 @@ const NavBar = () => {
       {/* Space between div */}
       <div className="w-[95%] flex  h-[80%] mx-auto bg-[#282828] my-auto rounded-2xl border border-[#373737] overflow-auto justify-between">
         <div className="flex items-center h-full gap-10 px-6 ">
-          <img src={logo} alt="Logo" height={70} width={50} />
+          <img
+            src={logo}
+            alt="Logo"
+            height={70}
+            width={50}
+            onClick={() => navigate("/Dashboard")}
+            className="hover:cursor-pointer"
+          />
 
           <nav>
             <ul className="flex gap-10">

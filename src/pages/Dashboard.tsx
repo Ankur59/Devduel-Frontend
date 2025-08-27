@@ -1,11 +1,12 @@
-import React from 'react'
+import React from "react";
+import NavBar from "../components/NavBar";
 
 const Dashboard = () => {
   return (
-    <div>
-      
+    <div className="h-screen w-screen">
+      <NavBar />
     </div>
-  )
-}
+  );
+};
 
-export default Dashboard
+export default Dashboard;
