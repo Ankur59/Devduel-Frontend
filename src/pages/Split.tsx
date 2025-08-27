@@ -2,10 +2,12 @@ import Split from "react-split";
 import ComponentA from "../components/ComponentA";
 import ComponentB from "../components/ComponentB";
 import ComponentC from "../components/ComponentC"; // bottom one
+import NavBar from "../components/NavBar";
 
 export default function SplitLayout() {
   return (
     <div className="h-screen w-screen bg-black p-2">
+      <NavBar/> 
       <Split
         direction="vertical"
         sizes={[90, 10]} // 75% top, 25% bottom

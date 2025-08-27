@@ -9,6 +9,7 @@ import { javascript } from "@codemirror/lang-javascript";
 import { githubDark } from "@uiw/codemirror-theme-github";
 import type { languageProps, statsProps } from "../types/languageInterface";
 import customEditorTheme from "../EditorConfig/CustomStyles";
+import NavBar from "./NavBar";
 
 export default function EditorWithStats() {
   const [value, setValue] = useState("console.log('hello world!');");
@@ -47,6 +48,7 @@ export default function EditorWithStats() {
 
   return (
     <div className="h-screen w-screen flex flex-col rounded-3xl  bg-[#1e1e1e] overflow-hidden ">
+     
       <div className="h-[7%] bg-[#333333] w-[100%] justify-between flex px-4 items-center rounded-t-3xl">
         <div className="flex justify-between items-center gap-2">
           <IoCodeSlash color="#60B229" size={23} />
