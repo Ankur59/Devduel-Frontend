@@ -15,6 +15,7 @@ function App() {
         <Route path="/" element={<Login />} />
         <Route path="verify-email/:token" element={<VerifyEmail />} />
         <Route path="register" element={<Register />} />
+
         <Route element={<PersistLogin />}>
           <Route element={<RequireAuth />}>
             <Route path="split" element={<SplitLayout />} />

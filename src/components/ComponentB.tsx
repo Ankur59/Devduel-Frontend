@@ -2,7 +2,6 @@ import { useState, useCallback, useEffect } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 
 import { EditorView } from "@codemirror/view";
-import { dracula } from "@uiw/codemirror-theme-dracula";
 import { languages } from "../EditorConfig/Languages";
 import { IoCodeSlash } from "react-icons/io5";
 import { Dropdown } from "primereact/dropdown";
@@ -47,7 +46,7 @@ export default function EditorWithStats() {
   }, []);
 
   return (
-    <div className="h-screen w-screen flex flex-col rounded-3xl  bg-[#1e1e1e]">
+    <div className="h-screen w-screen flex flex-col rounded-3xl  bg-[#1e1e1e] overflow-hidden ">
       <div className="h-[7%] bg-[#333333] w-[100%] justify-between flex px-4 items-center rounded-t-3xl">
         <div className="flex justify-between items-center gap-2">
           <IoCodeSlash color="#60B229" size={23} />
@@ -68,7 +67,7 @@ export default function EditorWithStats() {
         />
       </div>
 
-      <div className="w-[100%] h-[75%]  bg-[#262626] overflow-auto shadow-lg flex flex-col">
+      <div className="w-[100%] h-[75%]  bg-[#262626] overflow-hidden shadow-lg flex flex-col ">
         <CodeMirror
           value={options.boilerplate}
           height="100%"
