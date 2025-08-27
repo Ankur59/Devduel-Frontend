@@ -1,4 +1,3 @@
-import React from "react";
 interface questioncardProps {
   number: string;
   title: string;
