@@ -1,13 +1,15 @@
-import React, { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect } from "react";
 import CodeMirror from "@uiw/react-codemirror";
-import { cpp } from "@codemirror/lang-cpp";
+
 import { EditorView } from "@codemirror/view";
 import { dracula } from "@uiw/codemirror-theme-dracula";
 import { languages } from "../EditorConfig/Languages";
 import { IoCodeSlash } from "react-icons/io5";
 import { Dropdown } from "primereact/dropdown";
 import { javascript } from "@codemirror/lang-javascript";
+import { githubDark } from "@uiw/codemirror-theme-github";
 import type { languageProps, statsProps } from "../types/languageInterface";
+import customEditorTheme from "../EditorConfig/CustomStyles";
 
 export default function EditorWithStats() {
   const [value, setValue] = useState("console.log('hello world!');");
@@ -53,6 +55,7 @@ export default function EditorWithStats() {
         </div>
         <div></div>
       </div>
+
       <div className="px-2 py-1">
         <Dropdown
           options={languages}
@@ -64,13 +67,18 @@ export default function EditorWithStats() {
           panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"
         />
       </div>
-      <div className="w-[100%] h-[80%]  bg-[#262626] overflow-auto shadow-lg flex flex-col">
+
+      <div className="w-[100%] h-[75%]  bg-[#262626] overflow-auto shadow-lg flex flex-col">
         <CodeMirror
           value={options.boilerplate}
           height="100%"
           width="100%"
-          theme={dracula}
-          extensions={[options.extension, EditorView.lineWrapping]}
+          theme={githubDark}
+          extensions={[
+            options.extension,
+            EditorView.lineWrapping,
+            customEditorTheme,
+          ]}
           onChange={onChange}
         />
 
