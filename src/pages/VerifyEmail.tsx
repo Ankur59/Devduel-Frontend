@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios, { AxiosError } from "axios";
+import axios from "axios";
 import { BarLoader } from "react-spinners";
 import broken from "../assets/Broken light bulb-pana.png";
 import security from "../assets/Security On-bro.png";

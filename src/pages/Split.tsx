@@ -3,14 +3,26 @@ import ComponentA from "../components/ComponentA";
 import ComponentB from "../components/ComponentB";
 import ComponentC from "../components/ComponentC"; // bottom one
 import NavBar from "../components/NavBar";
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import Data from "../data/Tempdata";
 
 export default function SplitLayout() {
+  const { id } = useParams(); // this will be the titleSlug
+  const [questionData, setQuestionData] = useState<any>();
+  useEffect(() => {
+    setQuestionData(Data);
+  }, []);
+  useEffect(() => {
+    console.log(questionData);
+  }, [questionData]);
   return (
-    <div className="h-screen w-screen bg-black p-2">
-      <NavBar/> 
+    <div className="h-screen w-screen bg-black p-2 mt-20">
+      <NavBar />
       <Split
         direction="vertical"
-        sizes={[90, 10]} // 75% top, 25% bottom
+        sizes={[90, 10]}
         minSize={10}
         gutter={(index, direction) => {
           const el = document.createElement("div");

@@ -19,12 +19,13 @@ function App() {
 
         <Route element={<PersistLogin />}>
           <Route element={<RequireAuth />}>
+            <Route path={"problem/:id"} element={<SplitLayout />} />
             <Route path="Dashboard" element={<Dashboard />} />
-            <Route path="split" element={<SplitLayout />} />
+            {/* <Route path="split" element={<SplitLayout />} /> */}
             <Route path="home" element={<Home />} />
           </Route>
         </Route>
-      </Route>
+      </Route>  
     </Routes>
   );
 }
