@@ -115,6 +115,9 @@ body {
   list-disc;
 }
 
-.question-description strong .example {
-  @apply bg-red-600;
+.question-description pre {
+  @apply border-l-3
+  border-[#454545]
+  px-2
+  rounded;
 }
