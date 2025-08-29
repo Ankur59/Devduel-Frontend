@@ -8,6 +8,8 @@ import Home from "./pages/Home.tsx";
 import PersistLogin from "./components/PersistLogin.tsx";
 import SplitLayout from "./pages/Split.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
+import MyComponent from "./pages/Quill.tsx";
+import AddQuestions from "./pages/AddQuestions.tsx";
 
 function App() {
   return (
@@ -16,16 +18,16 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="verify-email/:token" element={<VerifyEmail />} />
         <Route path="register" element={<Register />} />
-
         <Route element={<PersistLogin />}>
           <Route element={<RequireAuth />}>
             <Route path={"problem/:id"} element={<SplitLayout />} />
+            <Route path="AddQuestion" element={<AddQuestions />} />
             <Route path="Dashboard" element={<Dashboard />} />
             {/* <Route path="split" element={<SplitLayout />} /> */}
             <Route path="home" element={<Home />} />
           </Route>
         </Route>
-      </Route>  
+      </Route>
     </Routes>
   );
 }

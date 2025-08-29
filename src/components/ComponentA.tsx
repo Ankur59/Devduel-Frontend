@@ -27,7 +27,7 @@ export default function ComponentA({ data }) {
     <div className="h-full w-full border border-gray-500 rounded-3xl overflow-hidden">
       <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
         {value.map((item, idx) => (
-          <Descriptiontags icon={item.icons} name={item.name} />
+          <Descriptiontags key={idx} icon={item.icons} name={item.name} />
         ))}
       </div>
       <div className="h-[90%] w-full flex items-center bg-[#222323]  text-white px-[1px]  overflow-y-scroll overflow-x-hidden py-[15px]">

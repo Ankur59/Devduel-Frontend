@@ -121,3 +121,87 @@ body {
   px-2
   rounded;
 }
+
+@layer base {
+  /* Toolbar */
+  .ql-toolbar {
+    @apply bg-[#282828] border  border-neutral-700 rounded-t-lg;
+  }
+  .ql-toolbar .ql-picker,
+  .ql-toolbar button {
+    @apply text-gray-300;
+  }
+
+  /* Container (editor box) */
+  .ql-container {
+    @apply bg-[#282828] border border-neutral-700 rounded-b-lg min-h-[200px];
+  }
+
+  /* Editor text */
+  .ql-editor {
+    @apply text-gray-200;
+  }
+  .ql-editor p {
+    @apply text-gray-200;
+  }
+  .ql-editor a {
+    @apply text-red-400 underline;
+  }
+  .ql-toolbar .ql-formats button:hover,
+  .ql-toolbar .ql-formats button.ql-active {
+    @apply text-red-500;
+  }
+
+  /* Inline code */
+  .ql-editor code {
+    @apply bg-neutral-800 text-amber-400 px-1 rounded;
+  }
+
+  /* Code block */
+  .ql-editor pre {
+    @apply bg-neutral-800 text-gray-200 p-2 rounded-md;
+  }
+  .ql-toolbar .ql-fill {
+    @apply fill-white;
+  }
+}
+
+/* Example: Styling on hover or active state */
+/* Don't mess with any of these styles with backup */
+.ql-toolbar .ql-stroke {
+  fill: none;
+  stroke: #fff !important;
+}
+
+.ql-toolbar .ql-fill {
+  fill: #fff !important;
+  stroke: none;
+}
+
+.ql-toolbar .ql-picker {
+  color: #fff !important;
+}
+/* Toolbar border */
+.ql-toolbar {
+  border: 1px solid #676666 !important; /* your dark border */
+  border-top-left-radius: 0.5rem; /* optional rounded corners */
+  border-top-right-radius: 0.5rem;
+}
+/* Editor container border */
+.ql-container {
+  border: 1px solid #676666 !important;
+  border-top: none !important; /* so it merges nicely with toolbar */
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.ql-toolbar .ql-formats button {
+  color: #fff !important; /* icons/text color */
+  fill: #fff !important; /* for SVG icons */
+}
+
+/* Hover & Active state */
+
+button:hover .ql-stroke,
+.ql-active .ql-stroke {
+  stroke: blue !important; /* Red stroke on hover/active */
+}
