@@ -205,3 +205,27 @@ button:hover .ql-stroke,
 .ql-active .ql-stroke {
   stroke: blue !important; /* Red stroke on hover/active */
 }
+
+.dark-quill .ql-editor code {
+  background-color: #000000 !important; /* your desired dark background */
+  color: white; /* your desired text color */
+}
+
+/* code block */
+.dark-quill .ql-editor pre.ql-syntax {
+  background-color: #2d2d2d !important;
+  color: #ffff00 !important;
+}
+
+.ql-code::after {
+  content: "Inline"; /* instead of </> */
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.ql-code-block::after {
+  content: "Block"; /* instead of {} */
+  font-size: 12px;
+  
+  font-weight: bold;
+}

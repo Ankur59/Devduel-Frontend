@@ -1,23 +1,33 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CgNotes } from "react-icons/cg";
 import { FaClockRotateLeft, FaFlask } from "react-icons/fa6";
-import { IoMdBook } from "react-icons/io";
 import Descriptiontags from "./Descriptiontags";
 import { IoCodeSlash } from "react-icons/io5";
 import { BsFillTagsFill } from "react-icons/bs";
 import Basic from "./Forms/Basic";
+import Template from "./Forms/Template";
+import Solution from "./Forms/Solution";
 
 const AddForm = () => {
+  const [data, setData] = useState({
+    title: "",
+    description: "",
+    difficulty: "",
+  });
+
+  useEffect(() => {
+    console.log(data);
+  }, [data]);
   const [getValue, setValue] = useState<string>("Basic");
   const value = [
     {
       name: "Basic",
       icons: <CgNotes color="blue" size={15} />,
     },
-    {
-      name: "Examples",
-      icons: <IoMdBook color="#854d0e" size={17} />,
-    },
+    // {
+    //   name: "Examples",
+    //   icons: <IoMdBook color="#854d0e" size={17} />,
+    // },
     {
       name: "Code Template",
       icons: <IoCodeSlash color="red" />,
@@ -37,7 +47,7 @@ const AddForm = () => {
   ];
   return (
     <div className="w-max h-max   flex items-center justify-center flex-col gap-1 ">
-      <div className="flex  border border-[#373737] bg-[#282828] gap-10 px-5  rounded-2xl py-2">
+      <div className="flex  border border-[#373737] bg-[#282828] gap-10 px-5 justify-center items-center rounded-2xl py-2">
         {value.map((item, idx) => (
           <Descriptiontags
             setter={setValue}
@@ -48,7 +58,13 @@ const AddForm = () => {
           />
         ))}
       </div>
-      {getValue === "Basic" && <Basic />}
+      {getValue === "Basic" && <Basic setData={setData} setter={setValue} />}
+      {getValue === "Code Template" && (
+        <Template setData={setData} setter={setValue} />
+      )}
+      {getValue === "Solution" && (
+        <Solution setData={setData} setter={setValue} />
+      )}
     </div>
   );
 };

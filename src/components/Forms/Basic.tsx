@@ -3,7 +3,7 @@ import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { Dropdown } from "primereact/dropdown";
 
-const Basic = () => {
+const Basic = ({ setData, setter }) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [difficulty, setDifficulty] = useState<string>("");
@@ -32,7 +32,13 @@ const Basic = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form Submitted:", { title, description, difficulty });
+    setData((prev) => ({
+      ...prev,
+      title: title,
+      description: description,
+      difficulty: difficulty,
+    }));
+    setter("Code Template");
     // send to backend here
   };
 
