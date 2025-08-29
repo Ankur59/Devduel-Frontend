@@ -78,14 +78,43 @@ body {
 }
 .gutter-col-1 {
   grid-row: 2; /* position between row 1 and 2 */
-  background-color: red
+  background-color: red;
 }
 /* Column gutters (vertical resize) */
-
 
 .my-gutter {
   @apply bg-black;
   @apply cursor-ns-resize;
 }
 
+.question-description {
+  @apply h-[100%]
+  w-[98%]
+  leading-8
+  mx-5
+  my-10
+  text-white;
+}
+.question-description p {
+  @apply text-white
+  text-[17px];
+}
 
+.question-description code {
+  @apply text-gray-300
+  bg-[#353535]
+  text-[14px]
+  p-1
+  rounded
+  border-gray-500
+  border;
+}
+
+.question-description li {
+  @apply my-4
+  list-disc;
+}
+
+.question-description strong .example {
+  @apply bg-red-600;
+}

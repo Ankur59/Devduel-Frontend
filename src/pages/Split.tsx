@@ -5,7 +5,6 @@ import ComponentC from "../components/ComponentC"; // bottom one
 import NavBar from "../components/NavBar";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios from "axios";
 import Data from "../data/Tempdata";
 
 export default function SplitLayout() {
@@ -18,8 +17,8 @@ export default function SplitLayout() {
     console.log(questionData);
   }, [questionData]);
   return (
-    <div className="h-screen w-screen bg-black p-2 mt-20">
-      <NavBar />
+    <div className="h-screen w-screen  p-2 overflow-y-hidden">
+      {/* <NavBar /> */}
       <Split
         direction="vertical"
         sizes={[90, 10]}
@@ -36,7 +35,7 @@ export default function SplitLayout() {
         {/* TOP: horizontal split */}
         <Split
           direction="horizontal"
-          sizes={[35, 65]}
+          sizes={[50, 50]}
           minSize={100}
           gutterSize={8}
           gutter={(index, direction) => {
@@ -47,7 +46,7 @@ export default function SplitLayout() {
           cursor="col-resize"
           className="flex h-full"
         >
-          <ComponentA />
+          <ComponentA data={questionData?.data.question.content} />
           <ComponentB />
         </Split>
 
