@@ -90,6 +90,7 @@ const Solution = ({ setData, setter }) => {
         {/* Submit */}
         <button
           type="submit"
+          onClick={()=>(setter("Test Case"))}
           className="bg-blue-600 py-2 rounded-md font-semibold transition"
         >
           Next

@@ -7,6 +7,7 @@ import { BsFillTagsFill } from "react-icons/bs";
 import Basic from "./Forms/Basic";
 import Template from "./Forms/Template";
 import Solution from "./Forms/Solution";
+import Testcase from "./Forms/Testcase";
 
 const AddForm = () => {
   const [data, setData] = useState({
@@ -64,6 +65,9 @@ const AddForm = () => {
       )}
       {getValue === "Solution" && (
         <Solution setData={setData} setter={setValue} />
+      )}
+      {getValue === "Test Case" && (
+        <Testcase setData={setData} setter={setValue} />
       )}
     </div>
   );
