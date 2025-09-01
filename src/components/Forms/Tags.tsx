@@ -12,6 +12,14 @@ const Tags = ({ setData, setter }: commonProps) => {
   const [topicsOpen, setTopicsOpen] = useState(true);
   const [companyIsOpen, setCompanyIsOpen] = useState(true);
 
+  const handleSubmit = () => {
+    setData((prev) => ({
+      ...prev,
+      companyTags: [...selectedCompanies],
+      topics: [...selectedTopics],
+    }));
+    setter("Preview");
+  };
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">
       <div className="flex flex-col gap-6 w-[700px] border border-[#373737] rounded-2xl px-6 py-8 bg-[#282828] text-white">
@@ -72,6 +80,12 @@ const Tags = ({ setData, setter }: commonProps) => {
             ))}
           </div>
         </Collapsible>
+        <button
+          onClick={() => handleSubmit}
+          className="bg-green-600 py-2 rounded-md font-semibold transition"
+        >
+          Next
+        </button>
       </div>
     </div>
   );

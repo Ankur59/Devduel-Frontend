@@ -18,8 +18,8 @@ interface finalData {
   difficulty: string;
   publicTestCase: publicTestCase[];
   privateTestCase: privateTestCase[];
-  topics: [];
-  compantTags: [];
+  topics: string[];
+  companyTags: string[];
 }
 
 interface commonProps {

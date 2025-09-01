@@ -18,7 +18,7 @@ const AddForm = () => {
     difficulty: "",
     publicTestCase: [],
     privateTestCase: [],
-    compantTags: [],
+    companyTags: [],
     topics: [],
   });
 
