@@ -8,12 +8,17 @@ import Basic from "./Forms/Basic";
 import Template from "./Forms/Template";
 import Solution from "./Forms/Solution";
 import Testcase from "./Forms/Testcase";
+import type { finalData } from "../types/questionFormInterface";
 
 const AddForm = () => {
-  const [data, setData] = useState({
+  const [data, setData] = useState<finalData>({
     title: "",
     description: "",
     difficulty: "",
+    publicTestCase: [],
+    privateTestCase: [],
+    compantTags: [],
+    topics: [],
   });
 
   useEffect(() => {
@@ -25,10 +30,6 @@ const AddForm = () => {
       name: "Basic",
       icons: <CgNotes color="blue" size={15} />,
     },
-    // {
-    //   name: "Examples",
-    //   icons: <IoMdBook color="#854d0e" size={17} />,
-    // },
     {
       name: "Code Template",
       icons: <IoCodeSlash color="red" />,

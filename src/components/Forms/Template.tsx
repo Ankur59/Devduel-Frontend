@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
+import type { commonProps } from "../../types/questionFormInterface";
 
-const Template = ({ setData, setter }) => {
+const Template = ({ setData, setter }: commonProps) => {
   const [jsCode, setJsCode] = useState("");
   const [pyCode, setPyCode] = useState("");
   const [javaCode, setJavaCode] = useState("");

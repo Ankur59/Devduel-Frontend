@@ -1,44 +1,67 @@
 import { useEffect, useState } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
+import type { commonProps } from "../../types/questionFormInterface";
 
-const Testcase = ({ setData, setter }) => {
-  const handleSubmit = () => {
-    console.log("HI");
-  };
+interface changeProp {
+  value: string;
+  id: number;
+  key: "input" | "output";
+  setter: React.Dispatch<React.SetStateAction<TestCase[]>>;
+}
 
-  const handleRemove = (id) => {
-    if (publicTest.length > 1) {
-      setPublicTest((prevTests) => prevTests.filter((obj) => obj.id !== id));
-    }
-  };
+interface removeProps {
+  id: number;
+  setter: React.Dispatch<React.SetStateAction<TestCase[]>>;
+}
 
-  const handleRemovePrivate = (id) => {
-    if (privateTest.length > 1) {
-      setPrivateTest((prevTests) => prevTests.filter((obj) => obj.id !== id));
-    }
-  };
+interface TestCase {
+  id: number;
+  input: string;
+  output: string;
+}
 
-  const [publicTest, setPublicTest] = useState([
+const Testcase = ({ setData, setter }: commonProps) => {
+  const [publicTest, setPublicTest] = useState<TestCase[]>([
     {
-      id: 1,
-      input: "Write Sample Input",
-      output: "Write Expected Output",
+      id: Date.now(),
+      input: "",
+      output: "",
     },
   ]);
-
-  const [privateTest, setPrivateTest] = useState([
-    {
-      id: 1,
-      input: "Write Sample Input",
-      output: "Write Expected Output",
-    },
-  ]);
-
   useEffect(() => {
-    console.log("Public:", publicTest);
-    console.log("Private:", privateTest);
-  }, [publicTest, privateTest]);
+    console.log(publicTest);
+  }, [publicTest]);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setData((prev) => ({
+      ...prev,
+      PublicTestCases: [...publicTest],
+      PrivateTest: [...privateTest],
+    }));
+    setter("Tags");
+  };
+
+  const handleChange = ({ value, id, key, setter }: changeProp) => {
+    setter((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, [key]: value } : item))
+    );
+  };
+
+  const handleRemove = ({ id, setter }: removeProps) => {
+    setter((prev) =>
+      prev.length > 1 ? prev.filter((obj) => obj.id !== id) : prev
+    );
+  };
+
+  const [privateTest, setPrivateTest] = useState<TestCase[]>([
+    {
+      id: Date.now(),
+      input: "",
+      output: "",
+    },
+  ]);
 
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">
@@ -55,15 +78,36 @@ const Testcase = ({ setData, setter }) => {
           >
             <input
               className="border-1 rounded-2xl px-5 py-2 border-white focus:ring-0 outline-0"
-              placeholder={item.input}
+              placeholder="Expected Input"
+              value={item.input}
+              onChange={(e) =>
+                handleChange({
+                  value: e.target.value,
+                  id: item.id,
+                  key: "input",
+                  setter: setPublicTest,
+                })
+              }
             />
             <input
               className="border-1 rounded-2xl px-5 py-2 border-white focus:ring-0 outline-0"
-              placeholder={item.output}
+              placeholder="Expected Output"
+              value={item.output}
+              onChange={(e) => {
+                handleChange({
+                  value: e.target.value,
+                  id: item.id,
+                  key: "output",
+                  setter: setPublicTest,
+                });
+              }}
             />
+
             <div
               className="bg-red-500 border border-white rounded-2xl hover:cursor-pointer"
-              onClick={() => handleRemove(item.id)}
+              onClick={() =>
+                handleRemove({ id: item.id, setter: setPublicTest })
+              }
             >
               <MdClose />
             </div>
@@ -75,7 +119,7 @@ const Testcase = ({ setData, setter }) => {
             setPublicTest([
               ...publicTest,
               {
-                id: publicTest.length + 1,
+                id: Date.now(),
                 input: "Write Sample Input",
                 output: "Write Sample Output",
               },
@@ -94,15 +138,36 @@ const Testcase = ({ setData, setter }) => {
           >
             <input
               className="border-1 rounded-2xl px-5 py-2 border-white focus:ring-0 outline-0"
-              placeholder={item.input}
+              placeholder="Expected Input"
+              value={item.input}
+              onChange={(e) =>
+                handleChange({
+                  value: e.target.value,
+                  id: item.id,
+                  key: "input",
+                  setter: setPrivateTest,
+                })
+              }
             />
             <input
               className="border-1 rounded-2xl px-5 py-2 border-white focus:ring-0 outline-0"
-              placeholder={item.output}
+              placeholder="Expected Output"
+              value={item.output}
+              onChange={(e) => {
+                handleChange({
+                  value: e.target.value,
+                  id: item.id,
+                  key: "output",
+                  setter: setPrivateTest,
+                });
+              }}
             />
+
             <div
               className="bg-red-500 border border-white rounded-2xl hover:cursor-pointer"
-              onClick={() => handleRemovePrivate(item.id)}
+              onClick={() =>
+                handleRemove({ id: item.id, setter: setPrivateTest })
+              }
             >
               <MdClose />
             </div>
@@ -111,10 +176,10 @@ const Testcase = ({ setData, setter }) => {
         <div
           className="px-2 py-3 bg-[#8787886d] border-[#373737] border rounded-2xl flex items-center justify-center "
           onClick={() =>
-            setPrivateTest([
+            setPublicTest([
               ...privateTest,
               {
-                id: privateTest.length + 1,
+                id: Date.now(),
                 input: "Write Sample Input",
                 output: "Write Sample Output",
               },
@@ -123,6 +188,12 @@ const Testcase = ({ setData, setter }) => {
         >
           <FaRegPlusSquare size={20} />
         </div>
+        <button
+          type="submit"
+          className="bg-green-600 py-2 rounded-md font-semibold transition"
+        >
+          Next
+        </button>
       </form>
     </div>
   );

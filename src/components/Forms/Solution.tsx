@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
+import type { commonProps } from "../../types/questionFormInterface";
 
-const Solution = ({ setData, setter }) => {
+const Solution = ({ setData, setter }: commonProps) => {
   const [jsSolution, setJsSolution] = useState("");
   const [pySolution, setPySolution] = useState("");
   const [javaSolution, setJavaSolution] = useState("");
@@ -90,7 +91,7 @@ const Solution = ({ setData, setter }) => {
         {/* Submit */}
         <button
           type="submit"
-          onClick={()=>(setter("Test Case"))}
+          onClick={() => setter("Test Case")}
           className="bg-blue-600 py-2 rounded-md font-semibold transition"
         >
           Next

@@ -8,7 +8,6 @@ import Home from "./pages/Home.tsx";
 import PersistLogin from "./components/PersistLogin.tsx";
 import SplitLayout from "./pages/Split.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
-import MyComponent from "./pages/Quill.tsx";
 import AddQuestions from "./pages/AddQuestions.tsx";
 
 function App() {

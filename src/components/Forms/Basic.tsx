@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { Dropdown } from "primereact/dropdown";
+import type { commonProps } from "../../types/questionFormInterface";
 
-const Basic = ({ setData, setter }) => {
+const Basic = ({ setData, setter }: commonProps) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [difficulty, setDifficulty] = useState<string>("");
