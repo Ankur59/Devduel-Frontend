@@ -3,6 +3,7 @@ import { CgNotes } from "react-icons/cg";
 import { FaClockRotateLeft, FaFlask } from "react-icons/fa6";
 import Descriptiontags from "./Descriptiontags";
 import { IoCodeSlash } from "react-icons/io5";
+import { FaEye } from "react-icons/fa";
 import { BsFillTagsFill } from "react-icons/bs";
 import Basic from "./Forms/Basic";
 import Template from "./Forms/Template";
@@ -10,6 +11,7 @@ import Solution from "./Forms/Solution";
 import Testcase from "./Forms/Testcase";
 import type { finalData } from "../types/questionFormInterface";
 import Tags from "./Forms/Tags";
+import Preview from "./Forms/Preview";
 
 const AddForm = () => {
   const [data, setData] = useState<finalData>({
@@ -47,6 +49,10 @@ const AddForm = () => {
       name: "Tags",
       icons: <BsFillTagsFill color="purple" />,
     },
+    {
+      name: "Preview",
+      icons: <FaEye />,
+    },
   ];
   return (
     <div className="w-max h-max   flex items-center justify-center flex-col gap-1 ">
@@ -72,6 +78,7 @@ const AddForm = () => {
         <Testcase setData={setData} setter={setValue} />
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
+      {getValue === "Preview" && <Preview data={data} />}
     </div>
   );
 };

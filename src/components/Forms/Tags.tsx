@@ -81,7 +81,7 @@ const Tags = ({ setData, setter }: commonProps) => {
           </div>
         </Collapsible>
         <button
-          onClick={() => handleSubmit}
+          onClick={() => handleSubmit()}
           className="bg-green-600 py-2 rounded-md font-semibold transition"
         >
           Next

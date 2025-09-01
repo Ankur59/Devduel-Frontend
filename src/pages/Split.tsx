@@ -2,7 +2,7 @@ import Split from "react-split";
 import ComponentA from "../components/ComponentA";
 import ComponentB from "../components/ComponentB";
 import ComponentC from "../components/ComponentC"; // bottom one
-import NavBar from "../components/NavBar";
+
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Data from "../data/Tempdata";
@@ -10,12 +10,15 @@ import Data from "../data/Tempdata";
 export default function SplitLayout() {
   const { id } = useParams(); // this will be the titleSlug
   const [questionData, setQuestionData] = useState<any>();
+
   useEffect(() => {
     setQuestionData(Data);
   }, []);
+
   useEffect(() => {
     console.log(questionData);
   }, [questionData]);
+
   return (
     <div className="h-screen w-screen  p-2 overflow-y-hidden">
       {/* <NavBar /> */}
@@ -47,7 +50,7 @@ export default function SplitLayout() {
           className="flex h-full"
         >
           <ComponentA data={questionData?.data.question.content} />
-          <ComponentB />
+          <ComponentB preview={false} />
         </Split>
 
         {/* BOTTOM panel */}
