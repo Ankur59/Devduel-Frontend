@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { CgNotes } from "react-icons/cg";
 import { FaClockRotateLeft, FaFlask } from "react-icons/fa6";
 import Descriptiontags from "./Descriptiontags";
@@ -9,6 +9,7 @@ import Template from "./Forms/Template";
 import Solution from "./Forms/Solution";
 import Testcase from "./Forms/Testcase";
 import type { finalData } from "../types/questionFormInterface";
+import Tags from "./Forms/Tags";
 
 const AddForm = () => {
   const [data, setData] = useState<finalData>({
@@ -70,6 +71,7 @@ const AddForm = () => {
       {getValue === "Test Case" && (
         <Testcase setData={setData} setter={setValue} />
       )}
+      {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
     </div>
   );
 };

@@ -23,7 +23,7 @@ const Solution = ({ setData, setter }: commonProps) => {
     if (javaRef.current) javaRef.current.getEditor().format("code-block", true);
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e:React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setData((prev) => ({
       ...prev,
