@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import CodeMirror from "@uiw/react-codemirror";
+import CodeMirror, { EditorView } from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
 import type { commonProps } from "../../types/questionFormInterface";
+import customEditorTheme from "../../EditorConfig/CustomStyles";
 
 const Solution = ({ setData, setter }: commonProps) => {
   const [jsSolution, setJsSolution] = useState("");
@@ -38,7 +39,11 @@ const Solution = ({ setData, setter }: commonProps) => {
           <CodeMirror
             value={jsSolution}
             height="200px"
-            extensions={[javascript({ jsx: true })]}
+            extensions={[
+              javascript({ jsx: true }),
+              EditorView.lineWrapping,
+              customEditorTheme,
+            ]}
             onChange={(value) => setJsSolution(value)}
           />
         </div>
@@ -51,7 +56,7 @@ const Solution = ({ setData, setter }: commonProps) => {
           <CodeMirror
             value={pySolution}
             height="200px"
-            extensions={[python()]}
+            extensions={[python(), EditorView.lineWrapping, customEditorTheme]}
             onChange={(value) => setPySolution(value)}
           />
         </div>
@@ -64,7 +69,7 @@ const Solution = ({ setData, setter }: commonProps) => {
           <CodeMirror
             value={javaSolution}
             height="200px"
-            extensions={[java()]}
+            extensions={[java(), EditorView.lineWrapping, customEditorTheme]}
             onChange={(value) => setJavaSolution(value)}
           />
         </div>
