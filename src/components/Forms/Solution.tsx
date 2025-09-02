@@ -1,6 +1,8 @@
-import React, { useState, useEffect, useRef } from "react";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
+import React, { useState } from "react";
+import CodeMirror from "@uiw/react-codemirror";
+import { javascript } from "@codemirror/lang-javascript";
+import { python } from "@codemirror/lang-python";
+import { java } from "@codemirror/lang-java";
 import type { commonProps } from "../../types/questionFormInterface";
 
 const Solution = ({ setData, setter }: commonProps) => {
@@ -8,22 +10,7 @@ const Solution = ({ setData, setter }: commonProps) => {
   const [pySolution, setPySolution] = useState("");
   const [javaSolution, setJavaSolution] = useState("");
 
-  const jsRef = useRef(null);
-  const pyRef = useRef(null);
-  const javaRef = useRef(null);
-
-  const modules = {
-    toolbar: [["code-block"]], // keep only code-block in toolbar
-  };
-
-  // 🔥 enable code-block by default when editor mounts
-  useEffect(() => {
-    if (jsRef.current) jsRef.current.getEditor().format("code-block", true);
-    if (pyRef.current) pyRef.current.getEditor().format("code-block", true);
-    if (javaRef.current) javaRef.current.getEditor().format("code-block", true);
-  }, []);
-
-  const handleSubmit = (e:React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setData((prev) => ({
       ...prev,
@@ -48,13 +35,11 @@ const Solution = ({ setData, setter }: commonProps) => {
           <label className="text-sm font-semibold text-yellow-400">
             JavaScript Solution
           </label>
-          <ReactQuill
-            ref={jsRef}
-            theme="snow"
-            className="dark-quill"
+          <CodeMirror
             value={jsSolution}
-            onChange={setJsSolution}
-            modules={modules}
+            height="200px"
+            extensions={[javascript({ jsx: true })]}
+            onChange={(value) => setJsSolution(value)}
           />
         </div>
 
@@ -63,13 +48,11 @@ const Solution = ({ setData, setter }: commonProps) => {
           <label className="text-sm font-semibold text-green-400">
             Python Solution
           </label>
-          <ReactQuill
-            ref={pyRef}
-            theme="snow"
-            className="dark-quill"
+          <CodeMirror
             value={pySolution}
-            onChange={setPySolution}
-            modules={modules}
+            height="200px"
+            extensions={[python()]}
+            onChange={(value) => setPySolution(value)}
           />
         </div>
 
@@ -78,20 +61,17 @@ const Solution = ({ setData, setter }: commonProps) => {
           <label className="text-sm font-semibold text-red-400">
             Java Solution
           </label>
-          <ReactQuill
-            ref={javaRef}
-            theme="snow"
-            className="dark-quill"
+          <CodeMirror
             value={javaSolution}
-            onChange={setJavaSolution}
-            modules={modules}
+            height="200px"
+            extensions={[java()]}
+            onChange={(value) => setJavaSolution(value)}
           />
         </div>
 
         {/* Submit */}
         <button
           type="submit"
-          onClick={() => setter("Test Case")}
           className="bg-blue-600 py-2 rounded-md font-semibold transition"
         >
           Next
