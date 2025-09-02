@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
 import type { commonProps } from "../../types/questionFormInterface";
@@ -29,16 +29,13 @@ const Testcase = ({ setData, setter }: commonProps) => {
       output: "",
     },
   ]);
-  useEffect(() => {
-    console.log(publicTest);
-  }, [publicTest]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setData((prev) => ({
       ...prev,
-      PublicTestCases: [...publicTest],
-      PrivateTest: [...privateTest],
+      publicTestCase: [...publicTest],
+      privateTestCase: [...privateTest],
     }));
     setter("Tags");
   };

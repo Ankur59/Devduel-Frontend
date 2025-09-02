@@ -2,47 +2,24 @@ import { useState, useCallback, useEffect } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 
 import { EditorView } from "@codemirror/view";
-import { languages } from "../EditorConfig/Languages";
+// import { languages } from "../EditorConfig/Languages";
 import { IoCodeSlash } from "react-icons/io5";
 import { Dropdown } from "primereact/dropdown";
-import { javascript } from "@codemirror/lang-javascript";
 import { githubDark } from "@uiw/codemirror-theme-github";
-import type { languageProps, statsProps } from "../types/languageInterface";
+import type { languageProps } from "../types/languageInterface";
 import customEditorTheme from "../EditorConfig/CustomStyles";
 
-export default function EditorWithStats({ preview }) {
-  const [value, setValue] = useState("console.log('hello world!');");
-  const [stats, setStats] = useState<statsProps>({ words: 0, lines: 1 });
-
-  useEffect(() => {
-    console.log(value);
-  }, [value]);
-
-  const [options, setoptions] = useState<languageProps>({
-    id: "javascript",
-    label: "JavaScript (Node.js)",
-    extension: javascript({ jsx: true }),
-    judge0Id: 63,
-    boilerplate: `// JavaScript program
-    function main() {
-    console.log("Hello, JavaScript!");
-}
-
-    main();`,
-  });
+export default function EditorWithStats({ preview, data }) {
+  const [options, setoptions] = useState<languageProps>(data[0]);
 
   const handleChange = (e) => {
     setoptions(e.value);
     console.log("this is e", e);
   };
-  const onChange = useCallback((val) => {
-    setValue(val);
+  useEffect(() => {
+    console.log("this", data);
 
-    // count words (split by whitespace) & lines (split by newlines)
-    const words = val.trim() ? val.trim().split(/\s+/).length : 0;
-    const lines = val.split(/\r\n|\r|\n/).length;
-
-    setStats({ words, lines });
+    return () => {};
   }, []);
 
   return (
@@ -57,7 +34,7 @@ export default function EditorWithStats({ preview }) {
 
       <div className="px-2 py-1">
         <Dropdown
-          options={languages}
+          options={data}
           optionLabel="id"
           value={options}
           onChange={(e) => handleChange(e)}
@@ -69,7 +46,7 @@ export default function EditorWithStats({ preview }) {
 
       <div className="w-[100%] h-[75%]  bg-[#262626] overflow-hidden shadow-lg flex flex-col ">
         <CodeMirror
-          value={options.boilerplate}
+          value={options.boilerPlate}
           height="100%"
           width="100%"
           readOnly={preview}
@@ -79,14 +56,18 @@ export default function EditorWithStats({ preview }) {
             EditorView.lineWrapping,
             customEditorTheme,
           ]}
-          onChange={onChange}
+          // onChange={onchange}
         />
-
-        {/* Status bar */}
-        {/* <div className="bg-[#2c2c2c] text-gray-300 text-sm px-4 py-2 flex justify-end">
-          {stats.words} words | {stats.lines} lines
-        </div> */}
       </div>
     </div>
   );
+}
+
+{
+  /* Status bar */
+}
+{
+  /* <div className="bg-[#2c2c2c] text-gray-300 text-sm px-4 py-2 flex justify-end">
+  {stats.words} words | {stats.lines} lines
+  </div> */
 }

@@ -3,11 +3,10 @@ import ComponentC from "../ComponentC";
 import Split from "react-split";
 import ComponentA from "../ComponentA";
 import ComponentB from "../ComponentB";
+  
 
-const Preview = ({ data }) => {
+const Preview = ({ data, getter }) => {
   return (
-    // <div className="h-full w-full flex items-center justify-center px-5 py-7">
-    //   <div className="flex flex-col gap-6 w-[700px] border border-[#373737] rounded-2xl px-6 py-8 bg-[#282828] text-white">
     <div className="h-screen w-screen  p-2 overflow-y-hidden">
       {/* <NavBar /> */}
       <Split
@@ -38,7 +37,7 @@ const Preview = ({ data }) => {
           className="flex h-full"
         >
           <ComponentA data={data.description} />
-          <ComponentB preview={true} />
+          <ComponentB preview={false} data={getter.Templates} />
         </Split>
 
         {/* BOTTOM panel */}

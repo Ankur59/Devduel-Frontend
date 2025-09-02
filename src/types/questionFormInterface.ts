@@ -1,4 +1,5 @@
 import type React from "react";
+import type { LanguageSupport } from "@codemirror/language";
 
 interface publicTestCase {
   id: number;
@@ -12,10 +13,19 @@ interface privateTestCase {
   output: string;
 }
 
+interface codeTemplate {
+  id: string;
+  label: string;
+  extension: LanguageSupport;
+  judge0Id: number;
+  boilerPlate: string;
+}
+
 interface finalData {
   title: string;
   description: string;
   difficulty: string;
+  Templates: codeTemplate[];
   publicTestCase: publicTestCase[];
   privateTestCase: privateTestCase[];
   topics: string[];
@@ -27,4 +37,10 @@ interface commonProps {
   setter: React.Dispatch<React.SetStateAction<string>>;
 }
 
-export type { finalData, publicTestCase, privateTestCase, commonProps };
+export type {
+  finalData,
+  publicTestCase,
+  privateTestCase,
+  commonProps,
+  codeTemplate,
+};

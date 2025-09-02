@@ -5,7 +5,7 @@ interface languageProps {
   label: string;
   extension: Extension;
   judge0Id: number;
-  boilerplate: string;
+  boilerPlate: string;
 }
 
 interface statsProps {

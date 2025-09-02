@@ -18,6 +18,7 @@ const AddForm = () => {
     title: "",
     description: "",
     difficulty: "",
+    Templates: [],
     publicTestCase: [],
     privateTestCase: [],
     companyTags: [],
@@ -67,6 +68,13 @@ const AddForm = () => {
           />
         ))}
       </div>
+      {getValue === "Preview" && (
+        <div>
+          <span className="text-green-500">
+            This is how the user will see the question
+          </span>
+        </div>
+      )}
       {getValue === "Basic" && <Basic setData={setData} setter={setValue} />}
       {getValue === "Code Template" && (
         <Template setData={setData} setter={setValue} />
@@ -78,7 +86,7 @@ const AddForm = () => {
         <Testcase setData={setData} setter={setValue} />
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
-      {getValue === "Preview" && <Preview data={data} />}
+      {getValue === "Preview" && <Preview data={data} getter={data} />}
     </div>
   );
 };
