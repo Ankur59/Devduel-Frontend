@@ -63,7 +63,7 @@ const Solution = ({ setData, setter }: commonProps) => {
 
         {/* Java Solution */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-red-400">
+          <label className="text-sm font-semibold text-red-400 ">
             Java Solution
           </label>
           <CodeMirror
