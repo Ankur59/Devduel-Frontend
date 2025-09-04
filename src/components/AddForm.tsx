@@ -14,9 +14,10 @@ import Tags from "./Forms/Tags";
 import Preview from "./Forms/Preview";
 import { CiBoxList } from "react-icons/ci";
 import MetaData from "./Forms/MetaData";
-import { axiosPrivate } from "../api/axios";
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
 
 const AddForm = () => {
+  const  axiosPrivate = useAxiosPrivate();
   const [data, setData] = useState<finalData>({
     title: "",
     description: "sdfsdfsdf",
@@ -38,6 +39,7 @@ const AddForm = () => {
   const [getValue, setValue] = useState<string>("Basic");
 
   const handleSubmit = async () => {
+
     try {
       await axiosPrivate.post("/questions/createquestion", {
         title: data.title,
@@ -53,7 +55,7 @@ const AddForm = () => {
         executionTime: data.executionTime,
       });
     } catch (err) {
-      console.error("This is error ", err);
+      console.error("This is or ", err);
     }
   };
   const value = [
