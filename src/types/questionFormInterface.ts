@@ -30,6 +30,9 @@ interface finalData {
   privateTestCase: privateTestCase[];
   topics: string[];
   companyTags: string[];
+  functionName: string;
+  params: string[];
+  executionTime: number;
 }
 
 interface commonProps {

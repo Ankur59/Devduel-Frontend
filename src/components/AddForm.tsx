@@ -25,6 +25,9 @@ const AddForm = () => {
     privateTestCase: [],
     companyTags: [],
     topics: [],
+    functionName: "",
+    params: [],
+    executionTime: 0,
   });
 
   useEffect(() => {
@@ -92,7 +95,9 @@ const AddForm = () => {
         <Testcase setData={setData} setter={setValue} />
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
-      {getValue==="MetaData" && <MetaData/>}
+      {getValue === "MetaData" && (
+        <MetaData setData={setData} setter={setValue} />
+      )}
       {getValue === "Preview" && <Preview data={data} getter={data} />}
     </div>
   );

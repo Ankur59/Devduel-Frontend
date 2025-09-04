@@ -4,7 +4,7 @@ import type { commonProps } from "../../types/questionFormInterface";
 const MetaData = ({ setData, setter }: commonProps) => {
   const [functionName, setFunctionName] = useState("");
   const [params, setParams] = useState("");
-  const [executionTime, setExecutionTime] = useState<number | "">("");
+  const [executionTime, setExecutionTime] = useState<number>(5);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,6 +31,7 @@ const MetaData = ({ setData, setter }: commonProps) => {
             placeholder="Enter function name"
             value={functionName}
             onChange={(e) => setFunctionName(e.target.value)}
+            required={true}
             className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
           />
         </div>
@@ -44,6 +45,7 @@ const MetaData = ({ setData, setter }: commonProps) => {
             type="text"
             placeholder="e.g. arr, target"
             value={params}
+            required={true}
             onChange={(e) => setParams(e.target.value)}
             className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
           />
@@ -56,11 +58,8 @@ const MetaData = ({ setData, setter }: commonProps) => {
             type="number"
             placeholder="Enter time in milliseconds"
             value={executionTime}
-            onChange={(e) =>
-              setExecutionTime(
-                e.target.value === "" ? "" : Number(e.target.value)
-              )
-            }
+            onChange={(e) => setExecutionTime(Number(e.target.value))}
+            required={true}
             className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
           />
         </div>
