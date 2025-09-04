@@ -17,7 +17,7 @@ import MetaData from "./Forms/MetaData";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 
 const AddForm = () => {
-  const  axiosPrivate = useAxiosPrivate();
+  const axiosPrivate = useAxiosPrivate();
   const [data, setData] = useState<finalData>({
     title: "",
     description: "sdfsdfsdf",
@@ -27,11 +27,12 @@ const AddForm = () => {
     privateTestCase: [],
     companyTags: [],
     topics: [],
+    solutions: { java: "", python: "", javascript: "" },
     functionName: "",
     params: [],
     executionTime: 0,
   });
-  const [error, setError] = useState({});
+  // const [error, setError] = useState({});
 
   useEffect(() => {
     console.log(data);
@@ -39,7 +40,6 @@ const AddForm = () => {
   const [getValue, setValue] = useState<string>("Basic");
 
   const handleSubmit = async () => {
-
     try {
       await axiosPrivate.post("/questions/createquestion", {
         title: data.title,
@@ -50,9 +50,10 @@ const AddForm = () => {
         privateTestCase: data.privateTestCase,
         companyTags: data.companyTags,
         topics: data.topics,
+        solution: data.solutions,
         functionName: data.functionName,
         params: data.params,
-        executionTime: data.executionTime,
+        timeLimit: data.executionTime,
       });
     } catch (err) {
       console.error("This is or ", err);

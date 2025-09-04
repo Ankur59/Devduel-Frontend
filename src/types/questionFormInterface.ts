@@ -20,6 +20,11 @@ interface codeTemplate {
   judge0Id: number;
   boilerPlate: string;
 }
+interface Solutions {
+  javascript: string;
+  python: string;
+  java: string;
+}
 
 interface finalData {
   title: string;
@@ -31,6 +36,7 @@ interface finalData {
   topics: string[];
   companyTags: string[];
   functionName: string;
+  solutions: Solutions;
   params: string[];
   executionTime: number;
 }
