@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect } from "react";
 import CodeMirror from "@uiw/react-codemirror";
-
+import { javascript, javascriptLanguage } from "@codemirror/lang-javascript";
+import { python } from "@codemirror/lang-python";
+import { java } from "@codemirror/lang-java";
 import { EditorView } from "@codemirror/view";
 // import { languages } from "../EditorConfig/Languages";
 import { IoCodeSlash } from "react-icons/io5";
@@ -8,9 +10,21 @@ import { Dropdown } from "primereact/dropdown";
 import { githubDark } from "@uiw/codemirror-theme-github";
 import type { languageProps } from "../types/languageInterface";
 import customEditorTheme from "../EditorConfig/CustomStyles";
+import type { codeTemplate } from "../types/questionFormInterface";
 
-export default function EditorWithStats({ preview, data }) {
-  const [options, setoptions] = useState<languageProps>(data[0]);
+interface EditorProps{
+  preview:boolean,
+  data:codeTemplate[]
+}
+
+export default function EditorWithStats({ preview, data }: EditorProps) {
+
+  const extensionObject = {
+    javascript: javascript({ jsx: true }),
+    python: python(),
+    java: java(),
+  };
+  const [options, setoptions] = useState<codeTemplate>(data[0]);
 
   const handleChange = (e) => {
     setoptions(e.value);
@@ -52,7 +66,7 @@ export default function EditorWithStats({ preview, data }) {
           readOnly={preview}
           theme={githubDark}
           extensions={[
-            options.extension,
+            extensionObject[options.id],
             EditorView.lineWrapping,
             customEditorTheme,
           ]}

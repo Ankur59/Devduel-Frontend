@@ -3,7 +3,7 @@ import type { Extension } from "@uiw/react-codemirror";
 interface languageProps {
   id: string;
   label: string;
-  extension: Extension;
+  // extension: Extension;
   judge0Id: number;
   boilerPlate: string;
 }

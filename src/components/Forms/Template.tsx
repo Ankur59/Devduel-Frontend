@@ -13,21 +13,21 @@ const Template = ({ setData, setter }: commonProps) => {
   const [jsCode, setJsCode] = useState<codeTemplate>({
     id: "javascript",
     label: "JavaScript (Node.js)",
-    extension: javascript({ jsx: true }),
+    // extension: javascript({ jsx: true }),
     judge0Id: 63,
     boilerPlate: "",
   });
   const [pyCode, setPyCode] = useState<codeTemplate>({
     id: "python",
     label: "Python 3",
-    extension: python(),
+    //  extension: python(),
     judge0Id: 71,
     boilerPlate: "",
   });
   const [javaCode, setJavaCode] = useState<codeTemplate>({
     id: "java",
     label: "Java (OpenJDK 13.0.1)",
-    extension: java(),
+    // extension: java(),
     judge0Id: 62,
     boilerPlate: "",
   });
