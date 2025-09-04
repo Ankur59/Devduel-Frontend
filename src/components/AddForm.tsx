@@ -12,6 +12,8 @@ import Testcase from "./Forms/Testcase";
 import type { finalData } from "../types/questionFormInterface";
 import Tags from "./Forms/Tags";
 import Preview from "./Forms/Preview";
+import { CiBoxList } from "react-icons/ci";
+import MetaData from "./Forms/MetaData";
 
 const AddForm = () => {
   const [data, setData] = useState<finalData>({
@@ -51,6 +53,10 @@ const AddForm = () => {
       icons: <BsFillTagsFill color="purple" />,
     },
     {
+      name: "MetaData",
+      icons: <CiBoxList />,
+    },
+    {
       name: "Preview",
       icons: <FaEye />,
     },
@@ -86,6 +92,7 @@ const AddForm = () => {
         <Testcase setData={setData} setter={setValue} />
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
+      {getValue==="MetaData" && <MetaData/>}
       {getValue === "Preview" && <Preview data={data} getter={data} />}
     </div>
   );

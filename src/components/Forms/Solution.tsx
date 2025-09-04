@@ -22,7 +22,7 @@ const Solution = ({ setData, setter }: commonProps) => {
       },
     }));
     console.log("Solutions saved!");
-    setter("TestCases"); // go to next step after solution
+    setter("Test Case"); // go to next step after solution
   };
 
   return (
