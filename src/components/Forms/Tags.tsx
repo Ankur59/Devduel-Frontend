@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import type { commonProps } from "../../types/questionFormInterface";
 import Chips from "../Chips";
 import topics from "../../data/Topics";
