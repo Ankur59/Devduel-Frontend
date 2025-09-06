@@ -56,6 +56,7 @@ const Basic = ({ setData, setter }: commonProps) => {
             type="text"
             placeholder="Enter title"
             value={title}
+            required={true}
             onChange={(e) => setTitle(e.target.value)}
             className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
           />

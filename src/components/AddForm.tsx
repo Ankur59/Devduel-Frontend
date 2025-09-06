@@ -12,23 +12,53 @@ import Testcase from "./Forms/Testcase";
 import type { finalData } from "../types/questionFormInterface";
 import Tags from "./Forms/Tags";
 import Preview from "./Forms/Preview";
+import { CiBoxList } from "react-icons/ci";
+import MetaData from "./Forms/MetaData";
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
 
 const AddForm = () => {
+  const axiosPrivate = useAxiosPrivate();
   const [data, setData] = useState<finalData>({
     title: "",
-    description: "",
+    description: "sdfsdfsdf",
     difficulty: "",
     Templates: [],
     publicTestCase: [],
     privateTestCase: [],
     companyTags: [],
     topics: [],
+    solutions: { java: "", python: "", javascript: "" },
+    functionName: "",
+    params: [],
+    executionTime: 0,
   });
+  // const [error, setError] = useState({});
 
   useEffect(() => {
     console.log(data);
   }, [data]);
   const [getValue, setValue] = useState<string>("Basic");
+
+  const handleSubmit = async () => {
+    try {
+      await axiosPrivate.post("/questions/createquestion", {
+        title: data.title,
+        description: data.description,
+        difficulty: data.difficulty,
+        templates: data.Templates, // careful with naming (Templates vs templates)
+        publicTestCase: data.publicTestCase,
+        privateTestCase: data.privateTestCase,
+        companyTags: data.companyTags,
+        topics: data.topics,
+        solution: data.solutions,
+        functionName: data.functionName,
+        params: data.params,
+        timeLimit: data.executionTime,
+      });
+    } catch (err) {
+      console.error("This is or ", err);
+    }
+  };
   const value = [
     {
       name: "Basic",
@@ -49,6 +79,10 @@ const AddForm = () => {
     {
       name: "Tags",
       icons: <BsFillTagsFill color="purple" />,
+    },
+    {
+      name: "MetaData",
+      icons: <CiBoxList />,
     },
     {
       name: "Preview",
@@ -73,9 +107,16 @@ const AddForm = () => {
           <span className="text-green-500">
             This is how the user will see the question
           </span>
+          <button
+            className="px-2 py-2 bg-green-600 mx-2 my-1 rounded-2xl font-bold hover:cursor-pointer"
+            onClick={() => handleSubmit()}
+          >
+            Final Submit
+          </button>
         </div>
       )}
       {getValue === "Basic" && <Basic setData={setData} setter={setValue} />}
+
       {getValue === "Code Template" && (
         <Template setData={setData} setter={setValue} />
       )}
@@ -86,7 +127,10 @@ const AddForm = () => {
         <Testcase setData={setData} setter={setValue} />
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
-      {getValue === "Preview" && <Preview data={data} getter={data} />}
+      {getValue === "MetaData" && (
+        <MetaData setData={setData} setter={setValue} />
+      )}
+      {getValue === "Preview" && <Preview getter={data} />}
     </div>
   );
 };

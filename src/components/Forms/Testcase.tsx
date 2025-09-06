@@ -1,4 +1,4 @@
-import {  useState } from "react";
+import { useState } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
 import type { commonProps } from "../../types/questionFormInterface";
@@ -77,6 +77,7 @@ const Testcase = ({ setData, setter }: commonProps) => {
               className="border-1 rounded-2xl px-5 py-2 border-white focus:ring-0 outline-0"
               placeholder="Expected Input"
               value={item.input}
+              required={true}
               onChange={(e) =>
                 handleChange({
                   value: e.target.value,
@@ -90,6 +91,7 @@ const Testcase = ({ setData, setter }: commonProps) => {
               className="border-1 rounded-2xl px-5 py-2 border-white focus:ring-0 outline-0"
               placeholder="Expected Output"
               value={item.output}
+              required={true}
               onChange={(e) => {
                 handleChange({
                   value: e.target.value,
@@ -137,6 +139,7 @@ const Testcase = ({ setData, setter }: commonProps) => {
               className="border-1 rounded-2xl px-5 py-2 border-white focus:ring-0 outline-0"
               placeholder="Expected Input"
               value={item.input}
+              required={true}
               onChange={(e) =>
                 handleChange({
                   value: e.target.value,
@@ -150,6 +153,7 @@ const Testcase = ({ setData, setter }: commonProps) => {
               className="border-1 rounded-2xl px-5 py-2 border-white focus:ring-0 outline-0"
               placeholder="Expected Output"
               value={item.output}
+              required={true}
               onChange={(e) => {
                 handleChange({
                   value: e.target.value,

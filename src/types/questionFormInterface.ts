@@ -14,11 +14,16 @@ interface privateTestCase {
 }
 
 interface codeTemplate {
-  id: string;
+  id: "python" | "java" | "javascript";
   label: string;
-  extension: LanguageSupport;
+  // extension: LanguageSupport;
   judge0Id: number;
   boilerPlate: string;
+}
+interface Solutions {
+  javascript: string;
+  python: string;
+  java: string;
 }
 
 interface finalData {
@@ -30,6 +35,10 @@ interface finalData {
   privateTestCase: privateTestCase[];
   topics: string[];
   companyTags: string[];
+  functionName: string;
+  solutions: Solutions;
+  params: string[];
+  executionTime: number;
 }
 
 interface commonProps {
