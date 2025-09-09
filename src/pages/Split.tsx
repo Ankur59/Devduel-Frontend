@@ -6,13 +6,33 @@ import ComponentC from "../components/ComponentC"; // bottom one
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Data from "../data/Tempdata";
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
 
 export default function SplitLayout() {
+  const axiosPrivate = useAxiosPrivate();
   const { id } = useParams(); // this will be the titleSlug
   const [questionData, setQuestionData] = useState<any>();
+  const [data, setData] = useState();
 
+  const [loading, setLoading] = useState(false);
+
+  const handleRequest = async () => {
+    setLoading(true);
+    try {
+      const response = await axiosPrivate.get("/questions/getquestiondetails", {
+        params: {
+          slug: id,
+        },
+      });
+      setData(response.data.data);
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setLoading(false);
+    }
+  };
   useEffect(() => {
-    setQuestionData(Data);
+    handleRequest();
   }, []);
 
   useEffect(() => {
@@ -50,7 +70,7 @@ export default function SplitLayout() {
           className="flex h-full"
         >
           <ComponentA data={questionData?.data.question.content} />
-          <ComponentB preview={false} />
+          {/* <ComponentB preview={false} data={data?.startercode} /> */}
         </Split>
 
         {/* BOTTOM panel */}

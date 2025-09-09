@@ -32,7 +32,7 @@ const AddForm = () => {
     params: [],
     executionTime: 0,
   });
-  // const [error, setError] = useState({});
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     console.log(data);
@@ -41,6 +41,7 @@ const AddForm = () => {
 
   const handleSubmit = async () => {
     try {
+      setLoading(true);
       await axiosPrivate.post("/questions/createquestion", {
         title: data.title,
         description: data.description,
@@ -55,6 +56,7 @@ const AddForm = () => {
         params: data.params,
         timeLimit: data.executionTime,
       });
+      
     } catch (err) {
       console.error("This is or ", err);
     }

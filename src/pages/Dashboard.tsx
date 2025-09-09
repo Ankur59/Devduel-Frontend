@@ -6,6 +6,7 @@ import { useEffect } from "react";
 
 const Dashboard = () => {
   const { handleGetQuestions, loading, error, data } = useFetchQuestions();
+  console.log("this is data", data);
   useEffect(() => {
     handleGetQuestions();
   }, []);
@@ -26,7 +27,7 @@ const Dashboard = () => {
                 difficulty={item.difficulty}
                 id={idx}
                 number={item.questionId}
-                title={item.title}
+                title={item.titleSlug}
               />
             ))
           ) : (
