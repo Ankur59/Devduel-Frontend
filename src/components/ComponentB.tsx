@@ -1,6 +1,6 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
 import CodeMirror from "@uiw/react-codemirror";
-import { javascript, javascriptLanguage } from "@codemirror/lang-javascript";
+import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
 import { EditorView } from "@codemirror/view";
@@ -12,13 +12,12 @@ import type { languageProps } from "../types/languageInterface";
 import customEditorTheme from "../EditorConfig/CustomStyles";
 import type { codeTemplate } from "../types/questionFormInterface";
 
-interface EditorProps{
-  preview:boolean,
-  data:codeTemplate[]
+interface EditorProps {
+  preview: boolean;
+  data: codeTemplate[];
 }
 
 export default function EditorWithStats({ preview, data }: EditorProps) {
-
   const extensionObject = {
     javascript: javascript({ jsx: true }),
     python: python(),
@@ -28,13 +27,7 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
 
   const handleChange = (e) => {
     setoptions(e.value);
-    console.log("this is e", e);
   };
-  useEffect(() => {
-    console.log("this", data);
-
-    return () => {};
-  }, []);
 
   return (
     <div className="h-screen w-screen flex flex-col rounded-3xl  bg-[#1e1e1e] overflow-hidden ">

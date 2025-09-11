@@ -56,39 +56,68 @@ const AddForm = () => {
         params: data.params,
         timeLimit: data.executionTime,
       });
-      
     } catch (err) {
       console.error("This is or ", err);
     }
   };
+
   const value = [
     {
       name: "Basic",
-      icons: <CgNotes color="blue" size={15} />,
+      icons: <CgNotes size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-blue-400",
+      logoColor2: "text-gray-600",
     },
     {
       name: "Code Template",
-      icons: <IoCodeSlash color="red" />,
+      icons: <IoCodeSlash size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-red-400",
+      logoColor2: "text-gray-600",
     },
     {
       name: "Solution",
-      icons: <FaClockRotateLeft color="blue" />,
-    },
-    {
-      name: "Test Case",
-      icons: <FaFlask color="green" />,
-    },
-    {
-      name: "Tags",
-      icons: <BsFillTagsFill color="purple" />,
+      icons: <FaClockRotateLeft size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-blue-400",
+      logoColor2: "text-gray-600",
     },
     {
       name: "MetaData",
-      icons: <CiBoxList />,
+      icons: <CiBoxList size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-yellow-400",
+      logoColor2: "text-gray-600",
     },
     {
+      name: "Test Case",
+      icons: <FaFlask size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-green-400",
+      logoColor2: "text-gray-600",
+    },
+    {
+      name: "Tags",
+      icons: <BsFillTagsFill size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-purple-400",
+      logoColor2: "text-gray-600",
+    },
+
+    {
       name: "Preview",
-      icons: <FaEye />,
+      icons: <FaEye size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-teal-400",
+      logoColor2: "text-gray-600",
     },
   ];
   return (
@@ -96,6 +125,10 @@ const AddForm = () => {
       <div className="flex  border border-[#373737] bg-[#282828] gap-10 px-5 justify-center items-center rounded-2xl py-2">
         {value.map((item, idx) => (
           <Descriptiontags
+            logoColor1={item.logoColor1}
+            logoColor2={item.logoColor2}
+            textColor1={item.textColor1}
+            textColor2={item.textColor2}
             setter={setValue}
             getter={getValue}
             key={idx}
@@ -126,9 +159,10 @@ const AddForm = () => {
         <Solution setData={setData} setter={setValue} />
       )}
       {getValue === "Test Case" && (
-        <Testcase setData={setData} setter={setValue} />
+        <Testcase setData={setData} setter={setValue} params={data.params} />
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
+
       {getValue === "MetaData" && (
         <MetaData setData={setData} setter={setValue} />
       )}

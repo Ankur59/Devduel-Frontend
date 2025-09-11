@@ -1,5 +1,4 @@
 import type React from "react";
-import type { LanguageSupport } from "@codemirror/language";
 
 interface publicTestCase {
   id: number;
@@ -25,7 +24,10 @@ interface Solutions {
   python: string;
   java: string;
 }
-
+interface params {
+  name: string;
+  type: string;
+}
 interface finalData {
   title: string;
   description: string;
@@ -37,7 +39,7 @@ interface finalData {
   companyTags: string[];
   functionName: string;
   solutions: Solutions;
-  params: string[];
+  params: params[];
   executionTime: number;
 }
 

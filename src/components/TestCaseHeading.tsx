@@ -1,0 +1,46 @@
+import React from "react";
+
+export default function TestCases({
+  params,
+  publicTestCase,
+  currentCase,
+  setCurrentCase,
+}) {
+  return (
+    <div className="bg-[#262626] text-white p-4 rounded-md">
+      <div className="flex gap-2 mb-4">
+        {publicTestCase.map((test, idx) => (
+          <button
+            key={test.id}
+            onClick={() => setCurrentCase(idx)}
+            className={`px-3 py-1 rounded ${
+              currentCase === idx
+                ? "bg-gray-700"
+                : "bg-gray-800 hover:bg-gray-700"
+            }`}
+          >
+            Case {idx + 1}
+          </button>
+        ))}
+      </div>
+
+      <div className="space-y-3">
+        {params.map((paramKey, index) => (
+          <div key={index}>
+            <p className="text-sm text-gray-400">{paramKey} =</p>
+            <div className="bg-[#3C3C3C] p-2 rounded">
+              {publicTestCase[currentCase]?.input}
+            </div>
+          </div>
+        ))}
+
+        {/* <div>
+          <p className="text-sm text-gray-400">target =</p>
+          <div className="bg-gray-800 p-2 rounded">
+            {publicTestCase[currentCase]?.output}
+          </div>
+        </div> */}
+      </div>
+    </div>
+  );
+}

@@ -2,9 +2,12 @@ import ComponentC from "../ComponentC";
 import Split from "react-split";
 import ComponentA from "../ComponentA";
 import ComponentB from "../ComponentB";
+import { useEffect } from "react";
 
 const Preview = ({ getter }) => {
-  console.log(getter)
+  useEffect(() => {
+    console.log(getter.templates);
+  }, [getter]);
   return (
     <div className="h-screen w-screen  p-2 overflow-y-hidden">
       {/* <NavBar /> */}
