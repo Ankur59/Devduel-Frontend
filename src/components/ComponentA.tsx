@@ -61,12 +61,14 @@ export default function ComponentA({ data }) {
         ))}
       </div>
 
-      <div className="h-[90%] w-full flex items-center bg-[#222323] text-white px-[1px] overflow-y-scroll overflow-x-hidden py-[15px]">
-        <div
-          className="question-description max-w-[800px] w-full"
-          dangerouslySetInnerHTML={{ __html: data }}
-        />
-      </div>
+      {getCurrent === "Description" && (
+        <div className="h-[90%] w-full flex items-center bg-[#222323] text-white px-[1px] overflow-y-scroll overflow-x-hidden py-[15px]">
+          <div
+            className="question-description max-w-[800px] w-full"
+            dangerouslySetInnerHTML={{ __html: data }}
+          />
+        </div>
+      )}
 
       <div className="h-[5%] w-full bg-[#333333] rounded-b-3xl px-5 py-5"></div>
     </div>

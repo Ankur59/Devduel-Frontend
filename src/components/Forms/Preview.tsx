@@ -9,11 +9,11 @@ const Preview = ({ getter }) => {
     console.log(getter.Template);
   }, [getter]);
   return (
-    <div className="h-screen w-screen  p-2 overflow-y-hidden">
+    <div className="h-screen w-screen  p-2 overflow-y-hidden bg-[black]">
       {/* <NavBar /> */}
       <Split
         direction="vertical"
-        sizes={[90, 10]}
+        sizes={[70, 30]}
         minSize={10}
         gutter={(index, direction) => {
           const el = document.createElement("div");
@@ -36,10 +36,10 @@ const Preview = ({ getter }) => {
             return el;
           }}
           cursor="col-resize"
-          className="flex h-full"
+          className="flex h-full rounded-3xl"
         >
           <ComponentA data={getter.description} />
-          <ComponentB preview={false} data={getter.Templates} />
+          <ComponentB preview={true} data={getter.Templates} />
         </Split>
 
         {/* BOTTOM panel */}

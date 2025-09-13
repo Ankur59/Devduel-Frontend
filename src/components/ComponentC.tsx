@@ -7,7 +7,7 @@ import { useState } from "react";
 import TestCases from "./TestCaseHeading";
 
 export default function ComponentC({ testCase }) {
-  const [getCurrent, setCurrent] = useState("Testcase");
+  const [currentSection, setCurrentSection] = useState("Testcase");
   const [currentCase, setCurrentCase] = useState(0);
 
   const value = [
@@ -29,14 +29,18 @@ export default function ComponentC({ testCase }) {
     },
   ];
 
+  // function setCurrent(value: SetStateAction<string>): void {
+  //   throw new Error("Function not implemented.");
+  // }
+
   return (
     <div className="h-full w-full bg-[#222323] font-mono border border-gray-500 overflow-auto rounded-3xl">
       <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
         {value.map((item, idx) => (
           <Descriptiontags
             key={idx}
-            getter={getCurrent}
-            setter={setCurrent}
+            getter={currentSection}
+            setter={setCurrentSection}
             icon={item.icons}
             name={item.name}
             textColor1={item.textColor1}
@@ -46,11 +50,13 @@ export default function ComponentC({ testCase }) {
           />
         ))}
       </div>
-      <TestCases
-        currentCase={currentCase}
-        setCurrentCase={setCurrentCase}
-        publicTestCase={testCase}
-      />
+      {currentSection === "Testcase" && (
+        <TestCases
+          currentCase={currentCase}
+          setCurrentCase={setCurrentCase}
+          publicTestCase={testCase}
+        />
+      )}
     </div>
   );
 }

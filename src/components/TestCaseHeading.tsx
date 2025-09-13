@@ -14,8 +14,8 @@ export default function TestCases({
             onClick={() => setCurrentCase(idx)}
             className={`px-3 py-1 rounded ${
               currentCase === idx
-                ? "bg-gray-700"
-                : "bg-gray-800 hover:bg-gray-700"
+                ? "bg-[#444444]"
+                : "bg-[#262626] hover:bg-[#444444]"
             }`}
           >
             Case {idx + 1}
@@ -29,7 +29,9 @@ export default function TestCases({
             ? cases.params.map((item, idx) => (
                 <>
                   <p className="text-sm text-gray-400">{item.param} =</p>
-                  <div className="bg-gray-800 p-2 rounded">{item.value}</div>
+                  <div className="bg-[#3C3C3C] p-2 rounded hover:border hover:border-blue-500">
+                    {item.value}
+                  </div>
                 </>
               ))
             : null

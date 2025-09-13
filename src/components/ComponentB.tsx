@@ -30,13 +30,12 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col rounded-3xl  bg-[#1e1e1e] overflow-hidden ">
+    <div className="h-full w-full flex flex-col rounded-3xl  bg-[#1e1e1e] border border-gray-500">
       <div className="h-[7%] bg-[#333333] w-[100%] justify-between flex px-4 items-center rounded-t-3xl">
         <div className="flex justify-between items-center gap-2">
           <IoCodeSlash color="#60B229" size={23} />
           <p className=" text-xl">Code</p>
         </div>
-        <div></div>
       </div>
 
       <div className="px-2 py-1">
@@ -51,7 +50,10 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
         />
       </div>
 
-      <div className="w-[100%] h-[75%]  bg-[#262626] overflow-hidden shadow-lg flex flex-col ">
+      <div
+        className="w-[100%] h-[96%]  bg-[#262626]
+      rounded-3xl overflow-scroll shadow-lg flex flex-col "
+      >
         <CodeMirror
           value={options.boilerPlate}
           height="100%"
