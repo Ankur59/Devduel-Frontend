@@ -6,7 +6,7 @@ import Descriptiontags from "./Descriptiontags";
 import { useState } from "react";
 import TestCases from "./TestCaseHeading";
 
-export default function ComponentC({ testCase, params }) {
+export default function ComponentC({ testCase }) {
   const [getCurrent, setCurrent] = useState("Testcase");
   const [currentCase, setCurrentCase] = useState(0);
 
@@ -47,7 +47,6 @@ export default function ComponentC({ testCase, params }) {
         ))}
       </div>
       <TestCases
-        params={params}
         currentCase={currentCase}
         setCurrentCase={setCurrentCase}
         publicTestCase={testCase}

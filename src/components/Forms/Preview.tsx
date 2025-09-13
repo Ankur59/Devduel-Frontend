@@ -6,7 +6,7 @@ import { useEffect } from "react";
 
 const Preview = ({ getter }) => {
   useEffect(() => {
-    console.log(getter.templates);
+    console.log(getter.Template);
   }, [getter]);
   return (
     <div className="h-screen w-screen  p-2 overflow-y-hidden">
@@ -43,7 +43,7 @@ const Preview = ({ getter }) => {
         </Split>
 
         {/* BOTTOM panel */}
-        <ComponentC />
+        <ComponentC testCase={getter.publicTestCase} />
       </Split>
     </div>
   );

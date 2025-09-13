@@ -149,19 +149,26 @@ const AddForm = () => {
           />
         ))}
       </div>
-      {getValue === "Preview" && (
-        <div>
-          <span className="text-green-500">
-            This is how the user will see the question
-          </span>
-          <button
-            className="px-2 py-2 bg-green-600 mx-2 my-1 rounded-2xl font-bold hover:cursor-pointer"
-            onClick={() => handleSubmit()}
-          >
-            Final Submit
-          </button>
-        </div>
-      )}
+      {getValue === "Preview" ? (
+        !data.publicTestCase?.length ||
+        !data.Templates?.length ||
+        !data.description ? (
+          <div className="">Not Enough Data</div>
+        ) : (
+          <div>
+            <span className="text-green-500">
+              This is how the user will see the question
+            </span>
+            <button
+              className="px-2 py-2 bg-green-600 mx-2 my-1 rounded-2xl font-bold hover:cursor-pointer"
+              onClick={handleSubmit}
+            >
+              Final Submit
+            </button>
+          </div>
+        )
+      ) : null}
+
       {getValue === "Basic" && <Basic setData={setData} setter={setValue} />}
 
       {getValue === "Code Template" && (
@@ -181,7 +188,17 @@ const AddForm = () => {
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
 
-      {getValue === "Preview" && <Preview getter={data} />}
+      {getValue === "Preview" ? (
+        !data.publicTestCase?.length ||
+        !data.Templates?.length ||
+        !data.description ? (
+          <div className="w-screen h-screen flex text-white  backdrop-blur-sm items-center justify-center">
+            Not Enough Data
+          </div>
+        ) : (
+          <Preview getter={data}  />
+        )
+      ) : null}
     </div>
   );
 };

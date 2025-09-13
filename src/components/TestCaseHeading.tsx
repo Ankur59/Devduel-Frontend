@@ -1,7 +1,6 @@
 import React from "react";
 
 export default function TestCases({
-  params,
   publicTestCase,
   currentCase,
   setCurrentCase,
@@ -25,14 +24,16 @@ export default function TestCases({
       </div>
 
       <div className="space-y-3">
-        {params.map((paramKey, index) => (
-          <div key={index}>
-            <p className="text-sm text-gray-400">{paramKey} =</p>
-            <div className="bg-[#3C3C3C] p-2 rounded">
-              {publicTestCase[currentCase]?.input}
-            </div>
-          </div>
-        ))}
+        {publicTestCase.map((cases, idx) =>
+          idx === currentCase
+            ? cases.params.map((item, idx) => (
+                <>
+                  <p className="text-sm text-gray-400">{item.param} =</p>
+                  <div className="bg-gray-800 p-2 rounded">{item.value}</div>
+                </>
+              ))
+            : null
+        )}
 
         {/* <div>
           <p className="text-sm text-gray-400">target =</p>
@@ -44,3 +45,9 @@ export default function TestCases({
     </div>
   );
 }
+//   <div key={index}>
+//   <p className="text-sm text-gray-400">{paramKey} =</p>
+//   <div className="bg-[#3C3C3C] p-2 rounded">
+//     {publicTestCase[currentCase]?.input}
+//   </div>
+// // </div>
