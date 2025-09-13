@@ -18,7 +18,7 @@ const Tags = ({ setData, setter }: commonProps) => {
       companyTags: [...selectedCompanies],
       topics: [...selectedTopics],
     }));
-    setter("MetaData");
+    setter("Preview");
   };
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">

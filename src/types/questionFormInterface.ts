@@ -5,6 +5,11 @@ interface publicParams {
   param: string;
   value: string;
 }
+interface privateParams {
+  id: number;
+  param: string;
+  value: string;
+}
 
 interface publicTestCase {
   id: number;
@@ -14,7 +19,7 @@ interface publicTestCase {
 
 interface privateTestCase {
   id: number;
-  input: string;
+  params: privateParams[];
   output: string;
 }
 

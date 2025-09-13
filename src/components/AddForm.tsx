@@ -99,7 +99,7 @@ const AddForm = () => {
       logoColor2: "text-gray-600",
     },
     {
-      name: "Public test Case",
+      name: "Public Testcase",
       icons: <FaFlask size={15} />,
       textColor1: "text-white",
       textColor2: "text-gray-400",
@@ -107,7 +107,7 @@ const AddForm = () => {
       logoColor2: "text-gray-600",
     },
     {
-      name: "Private test Case",
+      name: "Private Testcase",
       icons: <VscGistSecret size={15} />,
       textColor1: "text-white",
       textColor2: "text-gray-400",
@@ -170,17 +170,17 @@ const AddForm = () => {
       {getValue === "Solution" && (
         <Solution setData={setData} setter={setValue} />
       )}
-      {getValue === "Test Case" && (
+      {getValue === "MetaData" && (
+        <MetaData setData={setData} setter={setValue} />
+      )}
+      {getValue === "Public Testcase" && (
         <PublicTest setData={setData} setter={setValue} params={data.params} />
       )}
-      {getValue === "PrivateTest" && (
+      {getValue === "Private Testcase" && (
         <PrivateTest setData={setData} setter={setValue} params={data.params} />
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
 
-      {getValue === "MetaData" && (
-        <MetaData setData={setData} setter={setValue} />
-      )}
       {getValue === "Preview" && <Preview getter={data} />}
     </div>
   );

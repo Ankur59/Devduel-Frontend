@@ -40,7 +40,7 @@ const MetaData = ({ setData, setter }) => {
       params: paramTypes,
       executionTime: executionTime,
     }));
-    setter("Test Case");
+    setter("Public Testcase");
     console.log(paramTypes);
   };
 

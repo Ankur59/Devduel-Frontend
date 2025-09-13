@@ -1,7 +1,7 @@
 import { useEffect, useState, type SetStateAction } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
-import type { commonProps, finalData } from "../../types/questionFormInterface";
+import type { finalData } from "../../types/questionFormInterface";
 
 interface paramProps {
   name: string;
@@ -95,9 +95,18 @@ const PrivateTest = ({ setData, setter, params }: TestCaseProps) => {
       prev.filter((testCase) => testCase.id !== testCaseId)
     );
   };
-
+  const handleSubmit = () => {
+    setData((prev) => ({
+      ...prev,
+      privateTestCase: privateTestCase,
+    }));
+    setter("Tags");
+  };
   return (
-    <div className="p-4 bg-[#282828] rounded-lg shadow-inner">
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-6 w-[500px] border border-[#373737] rounded-2xl min-w-fit px-6 py-8 bg-[#282828] text-white"
+    >
       <button
         onClick={functionGetPrivateCases}
         type="button"
@@ -161,7 +170,13 @@ const PrivateTest = ({ setData, setter, params }: TestCaseProps) => {
           </div>
         </div>
       ))}
-    </div>
+      <button
+        type="submit"
+        className="bg-green-600 py-2 rounded-md font-semibold transition hover:bg-green-700"
+      >
+        Next
+      </button>
+    </form>
   );
 };
 

@@ -100,7 +100,7 @@ const PublicTest = ({ setData, setter, params }: TestCaseProps) => {
       ...prev,
       publicTestCase: publicTestCase,
     }));
-    setter("PrivateTest");
+    setter("Private Testcase");
   };
   return (
     <form
