@@ -3,10 +3,12 @@ import type React from "react";
 interface publicParams {
   id: number;
   param: string;
+  type: string;
   value: string;
 }
 interface privateParams {
   id: number;
+  type: string;
   param: string;
   value: string;
 }

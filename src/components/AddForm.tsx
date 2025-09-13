@@ -17,6 +17,8 @@ import { CiBoxList } from "react-icons/ci";
 import MetaData from "./Forms/MetaData";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import PrivateTest from "./Forms/PrivateTest";
+import { PuffLoader } from "react-spinners";
+import { toast } from "react-toastify";
 
 const AddForm = () => {
   const axiosPrivate = useAxiosPrivate();
@@ -42,27 +44,33 @@ const AddForm = () => {
   const [getValue, setValue] = useState<string>("Basic");
 
   const handleSubmit = async () => {
-    try {
-      setLoading(true);
-      await axiosPrivate.post("/questions/createquestion", {
-        title: data.title,
-        description: data.description,
-        difficulty: data.difficulty,
-        templates: data.Templates, // careful with naming (Templates vs templates)
-        publicTestCase: data.publicTestCase,
-        privateTestCase: data.privateTestCase,
-        companyTags: data.companyTags,
-        topics: data.topics,
-        solution: data.solutions,
-        functionName: data.functionName,
-        params: data.params,
-        timeLimit: data.executionTime,
-      });
-    } catch (err) {
-      console.error("This is or ", err);
-    } finally {
-      setLoading(false);
-    }
+    setLoading(true);
+    setTimeout(async () => {
+      try {
+        const response = await axiosPrivate.post("/questions/createquestion", {
+          title: data.title,
+          description: data.description,
+          difficulty: data.difficulty,
+          templates: data.Templates, // careful with naming (Templates vs templates)
+          publicTestCase: data.publicTestCase,
+          privateTestCase: data.privateTestCase,
+          companyTags: data.companyTags,
+          topics: data.topics,
+          solution: data.solutions,
+          functionName: data.functionName,
+          params: data.params,
+          timeLimit: data.executionTime,
+        });
+        if (response.status === 201) {
+          toast.success(response.statusText);
+        }
+      } catch (err) {
+        console.log("bad");
+        toast.error("Something Went Wrong");
+      } finally {
+        setLoading(false);
+      }
+    }, 1000);
   };
 
   const value = [
@@ -132,8 +140,19 @@ const AddForm = () => {
       logoColor2: "text-gray-600",
     },
   ];
+
   return (
     <div className="w-max h-max   flex items-center justify-center flex-col gap-1 ">
+      {loading && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-md z-50">
+          <div className="p-6 rounded-2xl bg-white/10 border border-white/20 shadow-lg">
+            <PuffLoader color="#4ade80" size={80} />
+            <p className="mt-4 text-white font-mono text-sm tracking-widest">
+              Sending Review For...
+            </p>
+          </div>
+        </div>
+      )}
       <div className="flex  border border-[#373737] bg-[#282828] gap-10 px-5 justify-center items-center rounded-2xl py-2">
         {value.map((item, idx) => (
           <Descriptiontags
@@ -196,7 +215,7 @@ const AddForm = () => {
             Not Enough Data
           </div>
         ) : (
-          <Preview getter={data}  />
+          <Preview getter={data} />
         )
       ) : null}
     </div>

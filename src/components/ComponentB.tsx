@@ -48,11 +48,11 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
           className="gap-2 px-2 py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded"
           panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"
         />
-      </div>
+      </div>  
 
       <div
         className="w-[100%] h-[96%]  bg-[#262626]
-      rounded-3xl overflow-scroll shadow-lg flex flex-col "
+      rounded-b-3xl overflow-scroll shadow-lg flex flex-col "
       >
         <CodeMirror
           value={options.boilerPlate}
