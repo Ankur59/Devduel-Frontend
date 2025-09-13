@@ -3,18 +3,20 @@ import { CgNotes } from "react-icons/cg";
 import { FaClockRotateLeft, FaFlask } from "react-icons/fa6";
 import Descriptiontags from "./Descriptiontags";
 import { IoCodeSlash } from "react-icons/io5";
+import { VscGistSecret } from "react-icons/vsc";
 import { FaEye } from "react-icons/fa";
 import { BsFillTagsFill } from "react-icons/bs";
 import Basic from "./Forms/Basic";
 import Template from "./Forms/Template";
 import Solution from "./Forms/Solution";
-import Testcase from "./Forms/Testcase";
+import PublicTest from "./Forms/PublicTest";
 import type { finalData } from "../types/questionFormInterface";
 import Tags from "./Forms/Tags";
 import Preview from "./Forms/Preview";
 import { CiBoxList } from "react-icons/ci";
 import MetaData from "./Forms/MetaData";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import PrivateTest from "./Forms/PrivateTest";
 
 const AddForm = () => {
   const axiosPrivate = useAxiosPrivate();
@@ -58,6 +60,8 @@ const AddForm = () => {
       });
     } catch (err) {
       console.error("This is or ", err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -95,11 +99,19 @@ const AddForm = () => {
       logoColor2: "text-gray-600",
     },
     {
-      name: "Test Case",
+      name: "Public test Case",
       icons: <FaFlask size={15} />,
       textColor1: "text-white",
       textColor2: "text-gray-400",
       logoColor1: "text-green-400",
+      logoColor2: "text-gray-600",
+    },
+    {
+      name: "Private test Case",
+      icons: <VscGistSecret size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-red-400",
       logoColor2: "text-gray-600",
     },
     {
@@ -159,7 +171,10 @@ const AddForm = () => {
         <Solution setData={setData} setter={setValue} />
       )}
       {getValue === "Test Case" && (
-        <Testcase setData={setData} setter={setValue} params={data.params} />
+        <PublicTest setData={setData} setter={setValue} params={data.params} />
+      )}
+      {getValue === "PrivateTest" && (
+        <PrivateTest setData={setData} setter={setValue} params={data.params} />
       )}
       {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
 

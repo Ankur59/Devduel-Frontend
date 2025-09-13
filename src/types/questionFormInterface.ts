@@ -1,8 +1,14 @@
 import type React from "react";
 
+interface publicParams {
+  id: number;
+  param: string;
+  value: string;
+}
+
 interface publicTestCase {
   id: number;
-  input: string;
+  params: publicParams[];
   output: string;
 }
 

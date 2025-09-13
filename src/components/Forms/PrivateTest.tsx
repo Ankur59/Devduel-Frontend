@@ -27,8 +27,8 @@ interface TestCase {
   output: string;
 }
 
-const Testcase = ({ setData, setter, params }: TestCaseProps) => {
-  const [publicTestCase, setPublicTestCase] = useState<TestCase[]>([
+const PrivateTest = ({ setData, setter, params }: TestCaseProps) => {
+  const [privateTestCase, setPrivateTestCase] = useState<TestCase[]>([
     {
       id: Date.now(),
       params: params.map((item) => ({
@@ -42,11 +42,11 @@ const Testcase = ({ setData, setter, params }: TestCaseProps) => {
   ]);
 
   useEffect(() => {
-    console.log(publicTestCase);
-  }, [publicTestCase]);
+    console.log(privateTestCase);
+  }, [privateTestCase]);
 
-  const functionGetPublicCases = () => {
-    setPublicTestCase((prev) => [
+  const functionGetPrivateCases = () => {
+    setPrivateTestCase((prev) => [
       ...prev,
       {
         id: Date.now(),
@@ -66,7 +66,7 @@ const Testcase = ({ setData, setter, params }: TestCaseProps) => {
     paramId: number,
     newValue: string
   ) => {
-    setPublicTestCase((prev) =>
+    setPrivateTestCase((prev) =>
       prev.map((testCase) =>
         testCase.id === testCaseId
           ? {
@@ -81,7 +81,7 @@ const Testcase = ({ setData, setter, params }: TestCaseProps) => {
   };
 
   const handleOutputChange = (testCaseId: number, newValue: string) => {
-    setPublicTestCase((prev) =>
+    setPrivateTestCase((prev) =>
       prev.map((testCase) =>
         testCase.id === testCaseId
           ? { ...testCase, output: newValue }
@@ -91,7 +91,7 @@ const Testcase = ({ setData, setter, params }: TestCaseProps) => {
   };
 
   const handleDeleteTestCase = (testCaseId: number) => {
-    setPublicTestCase((prev) =>
+    setPrivateTestCase((prev) =>
       prev.filter((testCase) => testCase.id !== testCaseId)
     );
   };
@@ -99,7 +99,7 @@ const Testcase = ({ setData, setter, params }: TestCaseProps) => {
   return (
     <div className="p-4 bg-[#282828] rounded-lg shadow-inner">
       <button
-        onClick={functionGetPublicCases}
+        onClick={functionGetPrivateCases}
         type="button"
         className="mb-6 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center space-x-2"
       >
@@ -107,7 +107,7 @@ const Testcase = ({ setData, setter, params }: TestCaseProps) => {
         <span>Add Test Case</span>
       </button>
 
-      {publicTestCase.map((testCase, idx) => (
+      {privateTestCase.map((testCase, idx) => (
         <div
           key={testCase.id}
           className="relative mb-6 p-6 border-2 border-[#5d5d5d]  rounded-lg shadow-sm bg-[#282828]"
@@ -165,4 +165,4 @@ const Testcase = ({ setData, setter, params }: TestCaseProps) => {
   );
 };
 
-export default Testcase;
+export default PrivateTest;
