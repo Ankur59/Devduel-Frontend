@@ -5,7 +5,6 @@ import ComponentC from "../components/ComponentC"; // bottom one
 
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import Data from "../data/Tempdata";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { BarLoader } from "react-spinners";
 
@@ -38,8 +37,8 @@ export default function SplitLayout() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    console.log("this is data", data.starterCode);
   }, [data]);
+
   const handleRequest = async () => {
     setLoading(true);
     try {
@@ -48,6 +47,7 @@ export default function SplitLayout() {
           slug: id,
         },
       });
+      console.log("check here", response.data.data);
       setData(response.data.data);
       console.log(response.data.data);
     } catch (err) {
@@ -72,7 +72,7 @@ export default function SplitLayout() {
     );
   }
   return (
-    <div className="h-screen w-screen  p-2 overflow-y-hidden">
+    <div className="h-screen w-screen bg-[black] p-2 overflow-y-hidden">
       {/* <NavBar /> */}
       <Split
         direction="vertical"
