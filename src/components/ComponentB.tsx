@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, type SetStateAction } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
@@ -8,16 +8,21 @@ import { EditorView } from "@codemirror/view";
 import { IoCodeSlash } from "react-icons/io5";
 import { Dropdown } from "primereact/dropdown";
 import { githubDark } from "@uiw/codemirror-theme-github";
-import type { languageProps } from "../types/languageInterface";
+import type { codeDataProp } from "../pages/Split";
 import customEditorTheme from "../EditorConfig/CustomStyles";
 import type { codeTemplate } from "../types/questionFormInterface";
 
 interface EditorProps {
   preview: boolean;
   data: codeTemplate[];
+  setCodeData: React.Dispatch<SetStateAction<codeDataProp>>;
 }
 
-export default function EditorWithStats({ preview, data }: EditorProps) {
+export default function EditorWithStats({
+  preview,
+  data,
+  setCodeData,
+}: EditorProps) {
   const extensionObject = {
     javascript: javascript({ jsx: true }),
     python: python(),
@@ -27,6 +32,12 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
 
   const handleChange = (e) => {
     setoptions(e.value);
+    console.log(e.value.judge0Id);
+    setCodeData((prev) => ({
+      ...prev,
+      languageId: e.value.judge0Id,
+      label: e.value.label,
+    }));
   };
 
   return (
@@ -48,7 +59,7 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
           className="gap-2 px-2 py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded"
           panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"
         />
-      </div>  
+      </div>
 
       <div
         className="w-[100%] h-[96%]  bg-[#262626]
@@ -65,7 +76,12 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
             EditorView.lineWrapping,
             customEditorTheme,
           ]}
-          // onChange={onchange}
+          onChange={(e) => {
+            setCodeData((prev) => ({
+              ...prev,
+              code: e,
+            }));
+          }}
         />
       </div>
     </div>

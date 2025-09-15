@@ -8,6 +8,12 @@ import { useEffect, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { BarLoader } from "react-spinners";
 
+interface codeDataProp {
+  languageId: number;
+  label: string;
+  code: string;
+}
+
 export default function SplitLayout() {
   const axiosPrivate = useAxiosPrivate();
   const { id } = useParams(); // this will be the titleSlug
@@ -35,10 +41,27 @@ export default function SplitLayout() {
   });
 
   const [loading, setLoading] = useState(false);
+  const [codeData, setCodeData] = useState({
+    languageId: 63,
+    label: "JavaScript (Node.js)",
+    code: "",
+  });
 
-  useEffect(() => {
-  }, [data]);
-
+  const handleRun = async () => {
+    setLoading(true);
+    try {
+      await axiosPrivate.post("/execute/runcode", {
+        sourceCode: codeData.code,
+        languageCode: codeData.languageId,
+        questionId: data._id,
+        label: codeData.label,
+      });
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
   const handleRequest = async () => {
     setLoading(true);
     try {
@@ -61,8 +84,12 @@ export default function SplitLayout() {
   }, []);
 
   useEffect(() => {
-    console.log(questionData);
-  }, [questionData]);
+    console.log(codeData);
+  }, [codeData]);
+
+  // useEffect(() => {
+  //   console.log(questionData);
+  // }, [questionData]);
 
   if (loading === true) {
     return (
@@ -74,6 +101,14 @@ export default function SplitLayout() {
   return (
     <div className="h-screen w-screen bg-[black] p-2 overflow-y-hidden">
       {/* <NavBar /> */}
+      <button
+        className="bg-green-500 rounded-2xl px-10 text-black"
+        onClick={() => {
+          handleRun();
+        }}
+      >
+        Run
+      </button>
       <Split
         direction="vertical"
         sizes={[70, 30]}
@@ -103,7 +138,11 @@ export default function SplitLayout() {
         >
           <ComponentA data={data.description} />
           {data.starterCode.length > 0 && (
-            <ComponentB preview={false} data={data.starterCode} />
+            <ComponentB
+              preview={false}
+              data={data.starterCode}
+              setCodeData={setCodeData}
+            />
           )}
         </Split>
 
@@ -113,3 +152,5 @@ export default function SplitLayout() {
     </div>
   );
 }
+
+export type { codeDataProp };
