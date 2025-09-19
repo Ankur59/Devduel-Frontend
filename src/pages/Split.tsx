@@ -6,7 +6,7 @@ import ComponentC from "../components/ComponentC"; // bottom one
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
-import { BarLoader } from "react-spinners";
+import LoadingScreen from "../components/Loading";
 
 interface codeDataProp {
   languageId: number;
@@ -18,6 +18,8 @@ export default function SplitLayout() {
   const axiosPrivate = useAxiosPrivate();
   const { id } = useParams(); // this will be the titleSlug
   const [questionData, setQuestionData] = useState<any>();
+  const [section, setsection] = useState("Testcase");
+  const [result, setresult] = useState([]);
   const [data, setData] = useState({
     _id: "",
     QuestionId: "",
@@ -50,12 +52,16 @@ export default function SplitLayout() {
   const handleRun = async () => {
     setLoading(true);
     try {
-      await axiosPrivate.post("/execute/runcode", {
+      const response = await axiosPrivate.post("/execute/runcode", {
         sourceCode: codeData.code,
         languageCode: codeData.languageId,
         questionId: data._id,
         label: codeData.label,
       });
+      // console.log("this is check this", response.data.data.stdout);
+      setresult(response.data.data.stdout);
+      // console.log(typeof response.data.data);
+      // setsection("Testresult");
     } catch (error) {
       console.log(error);
     } finally {
@@ -70,9 +76,7 @@ export default function SplitLayout() {
           slug: id,
         },
       });
-      console.log("check here", response.data.data);
       setData(response.data.data);
-      console.log(response.data.data);
     } catch (err) {
       console.log(err);
     } finally {
@@ -83,24 +87,13 @@ export default function SplitLayout() {
     handleRequest();
   }, []);
 
-  useEffect(() => {
-    console.log(codeData);
-  }, [codeData]);
-
-  // useEffect(() => {
-  //   console.log(questionData);
-  // }, [questionData]);
-
   if (loading === true) {
-    return (
-      <div className="w-screen h-screen flex items-center justify-center">
-        <BarLoader color="white" />
-      </div>
-    );
+    return <LoadingScreen loading={loading} />;
   }
   return (
     <div className="h-screen w-screen bg-[black] p-2 overflow-y-hidden">
       {/* <NavBar /> */}
+
       <button
         className="bg-green-500 rounded-2xl px-10 text-black"
         onClick={() => {
@@ -147,7 +140,11 @@ export default function SplitLayout() {
         </Split>
 
         {/* BOTTOM panel */}
-        <ComponentC testCase={data.publicTestCase} params={data.params} />
+        <ComponentC
+          testCase={data.publicTestCase}
+          section={section}
+          results={result}
+        />
       </Split>
     </div>
   );

@@ -5,9 +5,10 @@ import { IoMdCheckboxOutline } from "react-icons/io";
 import Descriptiontags from "./Descriptiontags";
 import { useState } from "react";
 import TestCases from "./TestCaseHeading";
+import Testresult from "./ExecutionBottom/Testresult";
 
-export default function ComponentC({ testCase }) {
-  const [currentSection, setCurrentSection] = useState("Testcase");
+export default function ComponentC({ testCase, section, results }) {
+  const [currentSection, setCurrentSection] = useState(section);
   const [currentCase, setCurrentCase] = useState(0);
 
   const value = [
@@ -32,7 +33,6 @@ export default function ComponentC({ testCase }) {
   // function setCurrent(value: SetStateAction<string>): void {
   //   throw new Error("Function not implemented.");
   // }
-
   return (
     <div className="h-full w-full bg-[#222323] font-mono border border-gray-500 overflow-auto rounded-3xl">
       <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
@@ -50,11 +50,20 @@ export default function ComponentC({ testCase }) {
           />
         ))}
       </div>
+
       {currentSection === "Testcase" && (
         <TestCases
           currentCase={currentCase}
           setCurrentCase={setCurrentCase}
           publicTestCase={testCase}
+        />
+      )}
+
+      {currentSection === "Testresult" && (
+        <Testresult
+          currentCase={currentCase}
+          setCurrentCase={setCurrentCase}
+          result={results}
         />
       )}
     </div>

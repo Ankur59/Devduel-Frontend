@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function TestCases({
   publicTestCase,
   currentCase,
@@ -30,7 +28,19 @@ export default function TestCases({
                 <>
                   <p className="text-sm text-gray-400">{item.param} =</p>
                   <div className="bg-[#3C3C3C] p-2 rounded hover:border hover:border-blue-500">
-                    {item.value}
+                    {(() => {
+                      const parsedValue = JSON.parse(item.value);
+                      if (Array.isArray(parsedValue)) {
+                        return item.value;
+                      } else if (
+                        typeof parsedValue === "object" &&
+                        parsedValue !== null
+                      ) {
+                        return item.value;
+                      } else {
+                        return parsedValue;
+                      }
+                    })()}
                   </div>
                 </>
               ))
