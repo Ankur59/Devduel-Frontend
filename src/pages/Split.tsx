@@ -7,6 +7,7 @@ import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import LoadingScreen from "../components/Loading";
+import { NavigationBar } from "../components/ExecutionNavbar/Navigation";
 
 interface codeDataProp {
   languageId: number;
@@ -91,62 +92,57 @@ export default function SplitLayout() {
     return <LoadingScreen loading={loading} />;
   }
   return (
-    <div className="h-screen w-screen bg-[black] p-2 overflow-y-hidden">
-      {/* <NavBar /> */}
+    <>
+      <NavigationBar onPlayClick={() => handleRun()} />
+      <div className="h-screen w-screen bg-[#0F0F0F] p-2 overflow-y-hidden">
+        {/* <NavBar /> */}
 
-      <button
-        className="bg-green-500 rounded-2xl px-10 text-black"
-        onClick={() => {
-          handleRun();
-        }}
-      >
-        Run
-      </button>
-      <Split
-        direction="vertical"
-        sizes={[70, 30]}
-        minSize={10}
-        gutter={(index, direction) => {
-          const el = document.createElement("div");
-          el.className = `my-gutter ${direction}`;
-          return el;
-        }}
-        gutterSize={8}
-        cursor="row-resize"
-        className="flex flex-col h-full"
-      >
-        {/* TOP: horizontal split */}
         <Split
-          direction="horizontal"
-          sizes={[50, 50]}
-          minSize={100}
-          gutterSize={8}
+          direction="vertical"
+          sizes={[70, 30]}
+          minSize={60}
           gutter={(index, direction) => {
             const el = document.createElement("div");
             el.className = `my-gutter ${direction}`;
             return el;
           }}
-          cursor="col-resize"
-          className="flex h-full"
+          gutterSize={8}
+          cursor="row-resize"
+          className="flex flex-col h-full"
         >
-          <ComponentA data={data.description} />
-          {data.starterCode.length > 0 && (
-            <ComponentB
-              preview={false}
-              data={data.starterCode}
-              setCodeData={setCodeData}
-            />
-          )}
-        </Split>
+          {/* TOP: horizontal split */}
+          <Split
+            direction="horizontal"
+            sizes={[50, 50]}
+            minSize={100}
+            gutterSize={8}
+            gutter={(index, direction) => {
+              const el = document.createElement("div");
+              el.className = `my-gutter ${direction}`;
+              return el;
+            }}
+            cursor="col-resize"
+            className="flex h-full"
+          >
+            <ComponentA data={data.description} />
+            {data.starterCode.length > 0 && (
+              <ComponentB
+                preview={false}
+                data={data.starterCode}
+                setCodeData={setCodeData}
+              />
+            )}
+          </Split>
 
-        {/* BOTTOM panel */}
-        <ComponentC
-          testCase={data.publicTestCase}
-          section={section}
-          results={result}
-        />
-      </Split>
-    </div>
+          {/* BOTTOM panel */}
+          <ComponentC
+            testCase={data.publicTestCase}
+            section={section}
+            results={result}
+          />
+        </Split>
+      </div>
+    </>
   );
 }
 

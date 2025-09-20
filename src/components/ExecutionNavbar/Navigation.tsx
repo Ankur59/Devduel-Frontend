@@ -1,0 +1,198 @@
+"use client";
+
+import {
+  ChevronLeft,
+  Menu,
+  ChevronRight,
+  Shuffle,
+  Play,
+  Upload,
+  Share2,
+  Database,
+  Settings,
+  Bell,
+  User,
+  Crown,
+} from "lucide-react";
+import { Button } from "../ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+
+interface NavigationBarProps {
+  onBackClick?: () => void;
+  onMenuClick?: () => void;
+  onNavigateLeft?: () => void;
+  onNavigateRight?: () => void;
+  onShuffleClick?: () => void;
+  onPlayClick?: () => void;
+  onSubmitClick?: () => void;
+  onShareClick?: () => void;
+  onDatabaseClick?: () => void;
+  onSettingsClick?: () => void;
+  onNotificationsClick?: () => void;
+  onUserClick?: () => void;
+  onPremiumClick?: () => void;
+}
+
+export function NavigationBar({
+  onBackClick,
+  onMenuClick,
+  onNavigateLeft,
+  onNavigateRight,
+  onShuffleClick,
+  onPlayClick,
+  onSubmitClick,
+  onShareClick,
+  onDatabaseClick,
+  onSettingsClick,
+  onNotificationsClick,
+  onUserClick,
+  onPremiumClick,
+}: NavigationBarProps) {
+  return (
+    <nav className="flex items-center justify-between px-4 py-2 bg-[#0F0F0F] text-white">
+      {/* Left Section */}
+      <div className="flex items-center gap-3">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onBackClick}
+          className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onMenuClick}
+          className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
+        >
+          <Menu className="h-4 w-4" />
+        </Button>
+
+        <span className="text-sm font-medium text-gray-200 px-2">
+          Problem List
+        </span>
+
+        <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onNavigateLeft}
+            className="text-gray-400 hover:text-white hover:bg-gray-800 p-1.5"
+          >
+            <ChevronLeft className="h-3 w-3" />
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onNavigateRight}
+            className="text-gray-400 hover:text-white hover:bg-gray-800 p-1.5"
+          >
+            <ChevronRight className="h-3 w-3" />
+          </Button>
+        </div>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onShuffleClick}
+          className="text-gray-400 hover:text-white hover:bg-gray-800 p-1.5"
+        >
+          <Shuffle className="h-4 w-4" />
+        </Button>
+      </div>
+
+      {/* Center Section */}
+      <div className="flex items-center gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onPlayClick}
+          className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
+        >
+          <Play className="h-4 w-4" />
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onSubmitClick}
+          className="text-green-400 hover:text-green-300 hover:bg-gray-800 px-3 py-1.5 text-sm font-medium"
+        >
+          <Upload className="h-4 w-4 mr-1.5" />
+          Submit
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onShareClick}
+          className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
+        >
+          <Share2 className="h-4 w-4" />
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onDatabaseClick}
+          className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
+        >
+          <Database className="h-4 w-4" />
+        </Button>
+      </div>
+
+      {/* Right Section */}
+      <div className="flex items-center gap-2">
+        <div className="text-xs text-gray-400 font-mono px-2">9B</div>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onSettingsClick}
+          className="text-gray-400 hover:text-white hover:bg-gray-800 p-1.5"
+        >
+          <Settings className="h-4 w-4" />
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onNotificationsClick}
+          className="text-gray-400 hover:text-white hover:bg-gray-800 p-1.5 relative"
+        >
+          <Bell className="h-4 w-4" />
+          <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+            0
+          </span>
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onUserClick}
+          className="text-gray-400 hover:text-white hover:bg-gray-800 p-1"
+        >
+          <Avatar className="h-6 w-6">
+            <AvatarImage src="/diverse-user-avatars.png" />
+            <AvatarFallback className="bg-gray-700 text-gray-300 text-xs">
+              <User className="h-3 w-3" />
+            </AvatarFallback>
+          </Avatar>
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onPremiumClick}
+          className="text-yellow-400 hover:text-yellow-300 hover:bg-gray-800 px-2 py-1.5 text-sm font-medium"
+        >
+          <Crown className="h-4 w-4 mr-1" />
+          Premium
+        </Button>
+      </div>
+    </nav>
+  );
+}
