@@ -59,7 +59,7 @@ export default function SplitLayout() {
         label: codeData.label,
       });
       // console.log("this is check this", response.data.data.stdout);
-      setresult(response.data.data.stdout);
+      setresult(response.data.data);
       // console.log(typeof response.data.data);
       // setsection("Testresult");
     } catch (error) {
