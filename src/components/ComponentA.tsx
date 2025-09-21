@@ -4,8 +4,10 @@ import { FaFlask } from "react-icons/fa6";
 import { FaClockRotateLeft } from "react-icons/fa6";
 import Descriptiontags from "./Descriptiontags";
 import { useState } from "react";
+import { GrScorecard } from "react-icons/gr";
+import Result from "./Result";
 
-export default function ComponentA({ data }) {
+export default function ComponentA({ data, finalExec }) {
   const [getCurrent, setCurrent] = useState("Description");
 
   const value = [
@@ -15,6 +17,14 @@ export default function ComponentA({ data }) {
       textColor1: "text-white",
       textColor2: "text-gray-400",
       logoColor1: "text-blue-400",
+      logoColor2: "text-gray-600",
+    },
+    {
+      name: "Result",
+      icons: <GrScorecard size={15} />,
+      textColor1: "text-white",
+      textColor2: "text-gray-400",
+      logoColor1: "text-red-500", // active (focused)
       logoColor2: "text-gray-600",
     },
     {
@@ -70,6 +80,7 @@ export default function ComponentA({ data }) {
         </div>
       )}
 
+      {getCurrent === "Result" && <Result data={finalExec} />}
       <div className="h-[5%] w-full bg-[#333333] rounded-b-3xl px-5 py-5"></div>
     </div>
   );

@@ -18,7 +18,7 @@ interface codeDataProp {
 export default function SplitLayout() {
   const axiosPrivate = useAxiosPrivate();
   const { id } = useParams(); // this will be the titleSlug
-  const [questionData, setQuestionData] = useState<any>();
+  const [finalExec, setFinalExec] = useState([]);
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState([]);
   const [data, setData] = useState({
@@ -62,7 +62,25 @@ export default function SplitLayout() {
       // console.log("this is check this", response.data.data.stdout);
       setresult(response.data.data);
       // console.log(typeof response.data.data);
-      // setsection("Testresult");
+      setsection("Testresult");
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const handleSubmit = async () => {
+    setLoading(true);
+    try {
+      const response = await axiosPrivate.post("/execute/submit", {
+        sourceCode: codeData.code,
+        languageCode: codeData.languageId,
+        questionId: data._id,
+        label: codeData.label,
+      });
+
+      setFinalExec(response.data.data);
+      setsection("Testresult");
     } catch (error) {
       console.log(error);
     } finally {
@@ -93,7 +111,10 @@ export default function SplitLayout() {
   }
   return (
     <>
-      <NavigationBar onPlayClick={() => handleRun()} />
+      <NavigationBar
+        onPlayClick={() => handleRun()}
+        onSubmitClick={() => handleSubmit()}
+      />
       <div className="h-screen w-screen bg-[#0F0F0F] p-2 overflow-y-hidden">
         {/* <NavBar /> */}
 
@@ -124,7 +145,7 @@ export default function SplitLayout() {
             cursor="col-resize"
             className="flex h-full"
           >
-            <ComponentA data={data.description} />
+            <ComponentA data={data.description} finalExec={finalExec} />
             {data.starterCode.length > 0 && (
               <ComponentB
                 preview={false}

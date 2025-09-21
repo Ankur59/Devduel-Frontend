@@ -27,7 +27,7 @@ interface TestResult {
 interface TestresultProps {
   result: TestResult[] | string;
   currentCase: number;
-  setCurrentCase: Dispatch<SetStateAction<number>>;
+  setCurrentCase: React.Dispatch<SetStateAction<number>>;
 }
 
 export default function Testresult({
@@ -43,6 +43,7 @@ export default function Testresult({
           {result}
         </div>
       )}
+      
       {/* Message if no result */}
       {result.length === 0 && (
         <p className="h-full w-full flex items-center">
