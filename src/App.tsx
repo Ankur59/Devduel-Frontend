@@ -18,19 +18,21 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={<Layout />}>
+
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<Login />} />
           <Route path="verify-email/:token" element={<VerifyEmail />} />
           <Route path="register" element={<Register />} />
+
           <Route element={<PersistLogin />}>
             <Route element={<RequireAuth />}>
               <Route path={"problem/:id"} element={<SplitLayout />} />
               <Route path="AddQuestion" element={<AddQuestions />} />
               <Route path="Dashboard" element={<Dashboard />} />
-              {/* <Route path="split" element={<SplitLayout />} /> */}
               <Route path="home" element={<Home />} />
             </Route>
           </Route>
+
         </Route>
       </Routes>
       <ToastContainer position="top-right" autoClose={3000} theme="dark" />

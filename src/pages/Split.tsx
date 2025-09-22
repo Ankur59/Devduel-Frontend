@@ -47,7 +47,7 @@ export default function SplitLayout() {
   const [codeData, setCodeData] = useState({
     languageId: 63,
     label: "JavaScript (Node.js)",
-    code: "",
+    code: data.solution.javascript || "",
   });
 
   const handleRun = async () => {
@@ -80,7 +80,6 @@ export default function SplitLayout() {
       });
 
       setFinalExec(response.data.data);
-      setsection("Testresult");
     } catch (error) {
       console.log(error);
     } finally {
