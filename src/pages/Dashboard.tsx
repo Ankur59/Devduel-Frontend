@@ -10,19 +10,26 @@ const Dashboard = () => {
   useEffect(() => {
     handleGetQuestions();
   }, []);
+
   return (
-    <div className="h-screen w-screen flex flex-col">
-      <NavBar />
-      <div className="flex-1 w-full flex items-center justify-center  flex-col">
-        <div className="h-[50%] w-[20%] bg-red"></div>
-        <div className="w-[60%] flex flex-col items-center overflow-y-scroll ">
+    <div className="flex flex-col min-h-screen w-screen bg-gray-900 text-white">
+      {/* The red div now has a fixed height and is part of the layout */}
+      <div className="h-[200px] w-full bg-red-600 flex items-center justify-center">
+        {/* Your content will go here */}
+        <h1 className="text-3xl font-bold">This is the Red Div</h1>
+      </div>
+
+      {/* This is the main content area that will scroll independently */}
+      <div className="flex-1 w-full flex items-center justify-center flex-col overflow-y-auto">
+        <div className="w-[60%] flex flex-col items-center min-h-fit">
           {loading ? (
             <HashLoader color="white" />
           ) : error ? (
-            <p>{error}</p>
+            <p className="text-red-400">{error}</p>
           ) : data ? (
             data.map((item, idx) => (
               <QuestionCard
+                key={idx}
                 acRate={item.acRate}
                 difficulty={item.difficulty}
                 id={idx}
@@ -31,7 +38,7 @@ const Dashboard = () => {
               />
             ))
           ) : (
-            <HashLoader />
+            <p>No data available.</p>
           )}
         </div>
       </div>
