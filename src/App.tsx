@@ -12,28 +12,32 @@ import SplitLayout from "./pages/Split.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
 import AddQuestions from "./pages/AddQuestions.tsx";
 import HomePage from "./pages/Landing.tsx";
+import CheckAuth from "./components/CheckAuth.tsx";
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Layout />}>
-
-          <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="verify-email/:token" element={<VerifyEmail />} />
-          <Route path="register" element={<Register />} />
-
-          <Route element={<PersistLogin />}>
+        {/*  */}
+        <Route element={<PersistLogin />}>
+          {/*  */}
+          <Route path="" element={<CheckAuth />}>
+            <Route path="" element={<HomePage />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="verify-email/:token" element={<VerifyEmail />} />
+            <Route path="register" element={<Register />} />
+          </Route>
+          {/*  */}
+          <Route path="/" element={<Layout />}>
             <Route element={<RequireAuth />}>
-              <Route path={"problem/:id"} element={<SplitLayout />} />
               <Route path="AddQuestion" element={<AddQuestions />} />
               <Route path="Dashboard" element={<Dashboard />} />
               <Route path="home" element={<Home />} />
             </Route>
+            {/*  */}
           </Route>
-
         </Route>
+        <Route path={"problem/:id"} element={<SplitLayout />} />
       </Routes>
       <ToastContainer position="top-right" autoClose={3000} theme="dark" />
     </>

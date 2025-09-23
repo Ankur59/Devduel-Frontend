@@ -19,6 +19,7 @@ const PersistLogin = () => {
         setIsLoading(false);
       }
     };
+    
     if (!auth.accessToken) {
       verifyRefreshToken();
     } else {
