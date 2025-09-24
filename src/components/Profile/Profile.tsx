@@ -6,6 +6,8 @@ import { FaRegCheckSquare } from "react-icons/fa";
 import { IoChatbubblesSharp } from "react-icons/io5";
 import { TiStarFullOutline } from "react-icons/ti";
 
+import Calender from "./Common/ActivityCalender";
+
 const Profile = () => {
   const statsData = [
     {
@@ -43,8 +45,8 @@ const Profile = () => {
       </div>
 
       {/* Container for the second ProfileCard */}
-      <div className="bg-[#282828] rounded-2xl p-2 flex flex-wrap">
-        {/* ProfileCard will determine this div's height */}
+      <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap">
+        <Calender />
       </div>
     </div>
   );
