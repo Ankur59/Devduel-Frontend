@@ -38,7 +38,7 @@ export default function Calendar() {
   const data = generateRandomData();
 
   return (
-    <div className="p-2 rounded-2xl bg-[#282828]">
+    <div className="p-2 rounded-2xl bg-[#282828] ">
       <ActivityCalendar
         data={data}
         theme={{
