@@ -10,12 +10,9 @@ import Languages from "./Common/Languages";
 
 import RadialBar from "../Charts/RadialBar/RadialBar";
 import Section from "./Common/Sections";
+import Skills from "./Common/Skills";
 
 const Profile = () => {
-  const easyData = [{ name: "Easy", solved: 5, total: 10, fill: "green" }];
-  const mediumData = [{ name: "Medium", solved: 3, total: 8, fill: "yellow" }];
-
-  const hardData = [{ name: "Hard", solved: 1, total: 5, fill: "red" }];
 
   const statsData = [
     {
@@ -60,13 +57,13 @@ const Profile = () => {
         <ProfileCard />
         <StatsCard data={statsData} />
         <Languages languages={languages} />
+        <Skills />
       </div>
 
       {/* Container for the second ProfileCard */}
       <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5">
         <RadialBar />
-        <Calender />{" "}
-        <Section/>
+        <Calender /> <Section />
       </div>
     </div>
   );
