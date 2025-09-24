@@ -13,6 +13,7 @@ import Dashboard from "./pages/Dashboard.tsx";
 import AddQuestions from "./pages/AddQuestions.tsx";
 import HomePage from "./pages/Landing.tsx";
 import CheckAuth from "./components/CheckAuth.tsx";
+import ProfilePage from "./pages/Profile.tsx";
 
 function App() {
   return (
@@ -29,9 +30,11 @@ function App() {
           </Route>
           {/*  */}
           <Route path="/" element={<Layout />}>
+            <Route path="profile" element={<ProfilePage />} />
             <Route element={<RequireAuth />}>
               <Route path="AddQuestion" element={<AddQuestions />} />
               <Route path="Dashboard" element={<Dashboard />} />
+
               <Route path="home" element={<Home />} />
             </Route>
             {/*  */}

@@ -27,7 +27,7 @@ const NavBar = () => {
 
   return (
     <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0">
-      <div className="pt-13">
+      <div className="pt-5">
         <nav className="w-[calc(100%-20px)] max-w-[1392px] flex p-4 justify-between mx-auto items-center self-stretch rounded-xl border border-[#26282c] bg-[#161718] backdrop-blur-[10px]">
           <div className="">
             <img
@@ -55,8 +55,13 @@ const NavBar = () => {
           </div>
           <div className="hidden md:flex items-center max-w-max h-full gap-10 px-6 ">
             <FaBell size={20} color="white" className="hover:cursor-pointer" />
-
-            <FaRegUserCircle size={25} />
+            <div
+              onClick={() => navigate("/profile")}
+              className="hover:cursor-pointer"
+            >
+              {" "}
+              <FaRegUserCircle size={25} />
+            </div>
           </div>
           <div className="flex md:hidden">
             <Hamburger toggled={isOpen} toggle={setOpen} size={23} />

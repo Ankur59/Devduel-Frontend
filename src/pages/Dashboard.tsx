@@ -12,7 +12,7 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen w-screen bg-gray-900 text-white">
+    <div className="flex flex-col min-h-screen w-screen bg-[#1A1A1A] text-white">
       {/* The red div now has a fixed height and is part of the layout */}
       <div className="h-[200px] w-full bg-red-600 flex items-center justify-center">
         {/* Your content will go here */}
