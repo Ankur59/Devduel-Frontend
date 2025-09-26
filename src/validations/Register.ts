@@ -11,6 +11,10 @@ export const registrationSchema = Yup.object({
     .required("Last name is required")
     .max(50, "Cannot exceed 50 letters"),
 
+  userName: Yup.string()
+    .trim()
+    .required("")
+    .max(50, "Cannot exceed 50 letters"),
   email: Yup.string()
     .trim()
     .email("Invalid email address")

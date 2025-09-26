@@ -7,7 +7,7 @@ const RegisterPage = () => {
       <div className="bg-black-800 items-center w-full h-full hidden justify-self-start justify-center md:block mx-4 my-4">
         <img
           src={login}
-          alt=""
+          alt="Some image"
           className="h-[95%] w-[95%] object-cover rounded-2xl my-3"
         />
       </div>

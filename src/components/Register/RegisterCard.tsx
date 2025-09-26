@@ -8,6 +8,7 @@ const RegistrationCard = () => {
       initialValues: {
         firstName: "",
         lastName: "",
+        userName: "",
         email: "",
         password: "",
       },
