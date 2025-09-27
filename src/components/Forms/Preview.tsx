@@ -24,7 +24,7 @@ const Preview = ({ getter }: PreviewProps) => {
         direction="vertical"
         sizes={[70, 30]}
         minSize={10}
-        gutter={(index, direction) => {
+        gutter={(_, direction) => {
           const el = document.createElement("div");
           el.className = `my-gutter ${direction}`;
           return el;
@@ -39,7 +39,7 @@ const Preview = ({ getter }: PreviewProps) => {
           sizes={[50, 50]}
           minSize={100}
           gutterSize={8}
-          gutter={(index, direction) => {
+          gutter={(_, direction) => {
             const el = document.createElement("div");
             el.className = `my-gutter ${direction}`;
             return el;

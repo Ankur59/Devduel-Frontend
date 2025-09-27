@@ -116,3 +116,5 @@ export default function ComponentA({ data, finalExec }: compAProps) {
     </div>
   );
 }
+
+export type { finalExec };

@@ -87,8 +87,8 @@ interface ApexChartOptions {
   };
   legend: {
     show: boolean;
-    position: 'bottom' | 'top' | 'left' | 'right';
-    horizontalAlign: 'center' | 'left' | 'right';
+    position: "bottom" | "top" | "left" | "right";
+    horizontalAlign: "center" | "left" | "right";
     fontSize: string;
     itemMargin: {
       horizontal: number;
@@ -100,7 +100,7 @@ interface ApexChartOptions {
     };
   };
   stroke: {
-    lineCap: 'round';
+    lineCap: "round";
   };
 }
 
@@ -117,11 +117,15 @@ interface QuestionChartsState {
 type QuestionChartsProps = object;
 
 // --- Main QuestionCharts Component (Typed Class Component) ---
-class QuestionCharts extends Component<QuestionChartsProps, QuestionChartsState> {
+class QuestionCharts extends Component<
+  QuestionChartsProps,
+  QuestionChartsState
+> {
   // Define instance property 'colors' with its type
   private colors: string[];
 
-  constructor(props: QuestionChartsProps) { // Type the constructor argument
+  constructor(props: QuestionChartsProps) {
+    // Type the constructor argument
     super(props);
 
     // 1. Define your data (same as before)
