@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type SetStateAction } from "react";
 import { GoPlus } from "react-icons/go";
 import { IoRemove } from "react-icons/io5";
 
@@ -7,8 +7,12 @@ interface chipsProps {
   setter: React.Dispatch<React.SetStateAction<string[]>>;
   getter: string[];
 }
-
-const handleChange = (data, getter, setter) => {
+interface changeProps {
+  data: string;
+  getter: string[];
+  setter: React.Dispatch<SetStateAction<string[]>>;
+}
+const handleChange = ({ data, getter, setter }: changeProps) => {
   if (getter.includes(data)) {
     setter(getter.filter((item) => item !== data));
   } else {
@@ -25,7 +29,7 @@ const Chips = ({ data, setter, getter }: chipsProps) => {
           : "bg-[#EFEFEF] text-[#5b5a5a]"
       } bg-[#278CDD]  font-bold rounded-2xl max-w-max gap-2 flex items-center hover:cursor-pointer`}
       title={getter.includes(data) ? "Click to Remove" : "Click to Add"}
-      onClick={() => handleChange(data, getter, setter)}
+      onClick={() => handleChange({ data, getter, setter })}
     >
       {data}
       {getter.includes(data) ? <IoRemove /> : <GoPlus color="black" />}

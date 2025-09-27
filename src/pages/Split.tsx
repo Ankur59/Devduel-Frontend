@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import LoadingScreen from "../components/Loading";
 import { NavigationBar } from "../components/ExecutionNavbar/Navigation";
+import { type TestResult } from "../components/ExecutionBottom/Testresult";
 
 interface codeDataProp {
   languageId: number;
@@ -25,7 +26,7 @@ export default function SplitLayout() {
     time: 0,
   });
   const [section, setsection] = useState("Testcase");
-  const [result, setresult] = useState([]);
+  const [result, setresult] = useState<TestResult>();
   const [data, setData] = useState({
     _id: "",
     QuestionId: "",
@@ -68,7 +69,7 @@ export default function SplitLayout() {
       console.log("shape of results", response.data.data);
       setresult(response.data.data);
       // console.log(typeof response.data.data);
-      // setsection("Testresult");   uncomment this
+      setsection("Testresult");
     } catch (error) {
       console.log(error);
     } finally {
@@ -162,11 +163,13 @@ export default function SplitLayout() {
           </Split>
 
           {/* BOTTOM panel */}
-          <ComponentC
-            testCase={data.publicTestCase}
-            section={section}
-            results={result}
-          />
+          {
+            <ComponentC
+              testCase={data.publicTestCase}
+              section={section}
+              results={result}
+            />
+          }
         </Split>
       </div>
     </>

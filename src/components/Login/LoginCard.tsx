@@ -6,6 +6,7 @@ import { useState } from "react";
 import useAuth from "../../hooks/useAuth";
 import { useLocation, useNavigate } from "react-router-dom";
 import { axiosPrivate } from "../../api/axios";
+import { AxiosError } from "axios";
 
 interface errorProps {
   message?: string;
@@ -55,8 +56,12 @@ const LoginCard = () => {
           });
           navigate(from, { replace: true });
         } catch (error) {
-          console.log("see this", error);
-          setError(error.response.data || { message: "Something went wrong" });
+          if (error instanceof AxiosError) {
+            console.log("see this", error);
+            setError(
+              error.response?.data || { message: "Something went wrong" }
+            );
+          }
         }
       },
       validationSchema: loginSchema,

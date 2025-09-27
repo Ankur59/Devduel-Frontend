@@ -1,8 +1,18 @@
+import type { finalData } from "@/types/questionFormInterface";
+import type { SetStateAction } from "react";
+import type React from "react";
+
+interface testCaseProps {
+  currentCase: number;
+  setCurrentCase: React.Dispatch<SetStateAction<number>>;
+  publicTestCase: finalData["publicTestCase"];
+}
+
 export default function TestCases({
   publicTestCase,
   currentCase,
   setCurrentCase,
-}) {
+}: testCaseProps) {
   return (
     <div className="bg-[#262626] text-white p-4 rounded-md">
       <div className="flex gap-2 mb-4">
@@ -26,7 +36,9 @@ export default function TestCases({
           idx === currentCase
             ? cases.params.map((item, idx) => (
                 <>
-                  <p className="text-sm text-gray-400">{item.param} =</p>
+                  <p className="text-sm text-gray-400" key={idx}>
+                    {item.param} =
+                  </p>
                   <div className="bg-[#3C3C3C] p-2 rounded hover:border hover:border-blue-500">
                     {(() => {
                       const parsedValue = JSON.parse(item.value);

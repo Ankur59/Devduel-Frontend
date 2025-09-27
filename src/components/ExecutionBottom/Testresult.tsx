@@ -190,3 +190,5 @@ export default function Testresult({
     </div>
   );
 }
+
+export type { TestResult };

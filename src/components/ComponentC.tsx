@@ -5,14 +5,14 @@ import { IoMdCheckboxOutline } from "react-icons/io";
 import Descriptiontags from "./Descriptiontags";
 import { useEffect, useState } from "react";
 import TestCases from "./TestCaseHeading";
-import Testresult from "./ExecutionBottom/Testresult";
-import type { finalData, publicTestCase } from "@/types/questionFormInterface";
-// interface compCProps {
-//   testCase: finalData["publicTestCase"];
-//   section: string;
-//   results?:
-// }
-export default function ComponentC({ testCase, section, results }) {
+import Testresult, { type TestResult } from "./ExecutionBottom/Testresult";
+import type { finalData } from "@/types/questionFormInterface";
+interface compCProps {
+  testCase: finalData["publicTestCase"];
+  section: string;
+  results?: TestResult | string;
+}
+export default function ComponentC({ testCase, section, results }: compCProps) {
   const [currentSection, setCurrentSection] = useState(section);
   const [currentCase, setCurrentCase] = useState(0);
   useEffect(() => {
@@ -66,7 +66,7 @@ export default function ComponentC({ testCase, section, results }) {
         />
       )}
 
-      {currentSection === "Testresult" && (
+      {currentSection === "Testresult" && results && (
         <Testresult
           currentCase={currentCase}
           setCurrentCase={setCurrentCase}

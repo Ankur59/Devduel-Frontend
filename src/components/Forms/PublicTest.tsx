@@ -1,7 +1,7 @@
 import { useEffect, useState, type SetStateAction } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
-import type { commonProps, finalData } from "../../types/questionFormInterface";
+import type { finalData } from "../../types/questionFormInterface";
 
 interface paramProps {
   name: string;

@@ -1,6 +1,6 @@
 import { BarLoader } from "react-spinners";
 
-const LoadingScreen = ({loading}) => {
+const LoadingScreen = ({ loading }: { loading: boolean }) => {
   if (!loading) {
     return null;
   }

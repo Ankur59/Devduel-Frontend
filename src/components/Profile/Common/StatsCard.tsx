@@ -15,7 +15,7 @@ const StatsCard = ({ data }: Statsprops) => {
     <div className="gap-2 p-2 flex flex-col">
       <div>Community Stats</div>
       {data.map((item, idx) => (
-        <div className="flex gap-2">
+        <div className="flex gap-2" key={idx}>
           <div className=" py-2">{item.icon}</div>
           <div className=" flex flex-col justify-between py-1">
             <div>

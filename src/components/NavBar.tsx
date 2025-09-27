@@ -1,6 +1,6 @@
 import logo from "../assets/images.png";
 import { FaBell } from "react-icons/fa";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { FaRegUserCircle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import Hamburger from "hamburger-react";
@@ -41,7 +41,7 @@ const NavBar = () => {
           </div>
           <div className="hidden md:flex md:gap-10 ">
             {Links.map((item, idx) => (
-              <div>
+              <div key={idx}>
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>

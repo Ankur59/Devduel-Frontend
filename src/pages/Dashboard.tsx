@@ -1,4 +1,3 @@
-import NavBar from "../components/NavBar";
 import QuestionCard from "../components/QuestionCard";
 import { HashLoader } from "react-spinners";
 import useFetchQuestions from "../hooks/useFetchQuestions";
@@ -25,7 +24,7 @@ const Dashboard = () => {
           {loading ? (
             <HashLoader color="white" />
           ) : error ? (
-            <p className="text-red-400">{error}</p>
+            <p className="text-red-400">{error?.message || "An error occurred."}</p>
           ) : data ? (
             data.map((item, idx) => (
               <QuestionCard

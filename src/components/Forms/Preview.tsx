@@ -8,12 +8,12 @@ interface PreviewProps {
   getter: finalData;
 }
 const Preview = ({ getter }: PreviewProps) => {
-  const [codeData, setCodeData] = useState({
+  const [, setCodeData] = useState({
     languageId: 63,
     label: "JavaScript (Node.js)",
     code: getter.solutions.javascript || "",
   });
-  const [section, setsection] = useState("Testcase");
+  const [section] = useState("Testcase");
   useEffect(() => {
     console.log(getter.Templates);
   }, [getter]);
@@ -56,11 +56,7 @@ const Preview = ({ getter }: PreviewProps) => {
         </Split>
 
         {/* BOTTOM panel */}
-        <ComponentC
-          testCase={getter.publicTestCase}
-         
-          section={section}
-        />
+        <ComponentC testCase={getter.publicTestCase} section={section} />
       </Split>
     </div>
   );

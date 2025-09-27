@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import { BarLoader } from "react-spinners";
 import broken from "../assets/Broken light bulb-pana.png";
 import security from "../assets/Security On-bro.png";
@@ -24,11 +24,13 @@ const VerifyEmail = () => {
         setMessage(res.data.message);
         setTimeout(() => navigate("/login"), 2000);
       } catch (err) {
-        setMessage("");
-        if (!err.response) {
-          setError("Network error: Please check your connection");
-        } else {
-          setError(err.response?.data?.message || "Verification failed");
+        if (err instanceof AxiosError) {
+          setMessage("");
+          if (!err.response) {
+            setError("Network error: Please check your connection");
+          } else {
+            setError(err.response?.data?.message || "Verification failed");
+          }
         }
       } finally {
         setLoading(false);
@@ -39,8 +41,8 @@ const VerifyEmail = () => {
   }, [token, navigate]);
   useEffect(() => {
     console.log(error);
-    console.log(message)
-  }, [error,message]);
+    console.log(message);
+  }, [error, message]);
 
   return (
     <div className="flex h-screen w-screen bg-[#fefce8] items-center">

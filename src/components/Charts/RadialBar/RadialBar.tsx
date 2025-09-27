@@ -1,6 +1,9 @@
-import { Component } from "react";
+import React, { Component } from "react";
+// Assuming 'react-apexcharts' has its own typings or you're using a common type library for 'Chart'
 import Chart from "react-apexcharts";
+// You might need to install: npm install @types/apexcharts @types/react-apexcharts
 
+// --- 1. Define Props for QuestionCard ---
 interface CardProps {
   label: string;
   solved: number;
@@ -8,8 +11,9 @@ interface CardProps {
   color: string;
 }
 
-// --- Reusable QuestionCard Component ---
-const QuestionCard = ({ label, solved, total, color }: CardProps) => {
+// --- Reusable QuestionCard Component (Typed Functional Component) ---
+// Use React.FC<CardProps> or (props: CardProps) => JSX.Element
+const QuestionCard: React.FC<CardProps> = ({ label, solved, total, color }) => {
   return (
     <div
       className="bg-[#343434] rounded-lg px-4 py-3 m-2 text-center" // Tailwind CSS for styling
@@ -32,31 +36,115 @@ const QuestionCard = ({ label, solved, total, color }: CardProps) => {
   );
 };
 
-// --- Main QuestionCharts Component ---
-class QuestionCharts extends Component {
-  constructor(props) {
+// --- 2. Define Types for QuestionCharts Component ---
+
+// A simple structure for solved/total pairs
+interface DifficultyData {
+  solved: number;
+  total: number;
+}
+
+// ApexCharts options structure (simplified for state)
+interface ApexChartOptions {
+  labels: string[];
+  colors: string[];
+  chart: {
+    animations: {
+      enabled: boolean;
+      easing: string;
+      speed: number;
+    };
+    toolbar: {
+      show: boolean;
+    };
+  };
+  plotOptions: {
+    radialBar: {
+      hollow: {
+        margin: number;
+        size: string;
+      };
+      track: {
+        background: string;
+        strokeWidth: string;
+        margin: number;
+      };
+      dataLabels: {
+        show: boolean;
+        name: {
+          offsetY: number;
+          show: boolean;
+          fontSize: string;
+        };
+        value: {
+          formatter: (val: number) => string; // Typed function signature
+          offsetY: number;
+          fontSize: string;
+          show: boolean;
+        };
+      };
+    };
+  };
+  legend: {
+    show: boolean;
+    position: 'bottom' | 'top' | 'left' | 'right';
+    horizontalAlign: 'center' | 'left' | 'right';
+    fontSize: string;
+    itemMargin: {
+      horizontal: number;
+      vertical: number;
+    };
+    labels: {
+      colors: string;
+      useSeriesColors: boolean;
+    };
+  };
+  stroke: {
+    lineCap: 'round';
+  };
+}
+
+// Define the State structure for QuestionCharts
+interface QuestionChartsState {
+  options: ApexChartOptions;
+  series: number[]; // Array of percentages
+  easy: DifficultyData;
+  medium: DifficultyData;
+  hard: DifficultyData;
+}
+
+// Define Props structure (empty in this case, but good practice)
+type QuestionChartsProps = object;
+
+// --- Main QuestionCharts Component (Typed Class Component) ---
+class QuestionCharts extends Component<QuestionChartsProps, QuestionChartsState> {
+  // Define instance property 'colors' with its type
+  private colors: string[];
+
+  constructor(props: QuestionChartsProps) { // Type the constructor argument
     super(props);
 
     // 1. Define your data (same as before)
-    const easySolved = 400; // Updated to match image
-    const easyTotal = 901; // Updated to match image
+    const easySolved = 400;
+    const easyTotal = 901;
     const easyPercentage = (easySolved / easyTotal) * 100;
 
-    const mediumSolved = 400; // Updated to match image
-    const mediumTotal = 1920; // Updated to match image
+    const mediumSolved = 400;
+    const mediumTotal = 1920;
     const mediumPercentage = (mediumSolved / mediumTotal) * 100;
 
-    const hardSolved = 90; // Updated to match image
-    const hardTotal = 870; // Updated to match image
+    const hardSolved = 90;
+    const hardTotal = 870;
     const hardPercentage = (hardSolved / hardTotal) * 100;
 
-    // Define colors once for consistency
+    // Define colors once for consistency and assign to the typed instance property
     this.colors = ["#1CBABA", "#FFB200", "#D23636"];
 
+    // Initialize state with the defined type structure
     this.state = {
       options: {
-        labels: ["Easy", "Med.", "Hard"], // Labels for the chart's rings/legend
-        colors: this.colors, // Use defined colors
+        labels: ["Easy", "Med.", "Hard"],
+        colors: this.colors,
         chart: {
           animations: {
             enabled: true,
@@ -64,7 +152,7 @@ class QuestionCharts extends Component {
             speed: 2000,
           },
           toolbar: {
-            show: false, // Hide default toolbar if not needed
+            show: false,
           },
         },
         plotOptions: {
@@ -86,28 +174,20 @@ class QuestionCharts extends Component {
                 fontSize: "14px",
               },
               value: {
-                formatter: function (val, opts) {
-                  // Access solved/total from component's state or props if needed
-                  // For this example, we'll keep it simple or align with card values
-                  const label = opts.w.config.labels[opts.seriesIndex];
-                  // This is a bit tricky to get the *exact* original solved/total
-                  // values dynamically from within the formatter if not pre-passed.
-                  // For simplicity, we'll just show the percentage here,
-                  // or you could pass an array of {solved, total} for direct lookup.
-                  return `${Math.round(val)}%`; // Shows percentage on the bar
+                formatter: function (val) {
+                  // val is a number
+                  return `${Math.round(val)}%`;
                 },
                 offsetY: -5,
                 fontSize: "16px",
                 show: true,
               },
-              // Removed 'total' data label as it can clutter with separate cards
-              // If you still want a 'Total' label, you can re-enable it and adjust.
             },
           },
         },
         legend: {
           show: true,
-          position: "bottom", // Moved legend to bottom for better layout with cards
+          position: "bottom",
           horizontalAlign: "center",
           fontSize: "14px",
           itemMargin: {
@@ -115,8 +195,8 @@ class QuestionCharts extends Component {
             vertical: 0,
           },
           labels: {
-            colors: "#fff", // White legend text for dark background
-            useSeriesColors: false, // Let custom color array handle it
+            colors: "#fff",
+            useSeriesColors: false,
           },
         },
         stroke: {

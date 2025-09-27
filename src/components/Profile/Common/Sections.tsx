@@ -1,7 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, type ReactNode } from "react";
 
+interface NavButtonProps {
+  label: string;
+  icon?: ReactNode;
+  isActive: boolean;
+  onClick: () => void;
+}
 // Reusable button component to avoid repetition
-const NavButton = ({ label, icon, isActive, onClick }) => (
+const NavButton = ({ label, icon, isActive, onClick }: NavButtonProps) => (
   <button
     className={`
       flex items-center gap-2
@@ -12,7 +18,7 @@ const NavButton = ({ label, icon, isActive, onClick }) => (
     `}
     onClick={onClick}
   >
-    <i className="h-4 w-4 bg-gray-500 rounded-sm"></i>{" "}
+    <i className="h-4 w-4 bg-gray-500 rounded-sm">{icon}</i>{" "}
     {/* Placeholder for an icon */}
     {label}
   </button>
