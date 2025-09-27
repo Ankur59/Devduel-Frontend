@@ -129,7 +129,7 @@ export default function SplitLayout() {
           direction="vertical"
           sizes={[70, 30]}
           minSize={60}
-          gutter={(index, direction) => {
+          gutter={(_, direction) => {
             const el = document.createElement("div");
             el.className = `my-gutter ${direction}`;
             return el;
@@ -144,7 +144,7 @@ export default function SplitLayout() {
             sizes={[50, 50]}
             minSize={100}
             gutterSize={8}
-            gutter={(index, direction) => {
+            gutter={(_, direction) => {
               const el = document.createElement("div");
               el.className = `my-gutter ${direction}`;
               return el;
