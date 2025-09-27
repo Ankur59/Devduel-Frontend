@@ -1,5 +1,5 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
+import useAuth from "../hooks/useAuth";
 
 interface QuestionCardProps {
   number: string;
@@ -16,10 +16,11 @@ const QuestionCard = ({
   acRate,
   difficulty,
 }: QuestionCardProps) => {
+  const { auth } = useAuth()!;
   // Conditionally format the difficulty string
   const displayDifficulty = difficulty === "Medium" ? "Med." : difficulty;
   const accuracy = acRate.toFixed(1);
-
+  console.log("this is auth", auth);
   // Determine the text color based on difficulty
   const difficultyColor =
     difficulty === "Hard"

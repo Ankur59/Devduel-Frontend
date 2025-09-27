@@ -1,5 +1,3 @@
-import type { Extension } from "@uiw/react-codemirror";
-
 interface languageProps {
   id: string;
   label: string;

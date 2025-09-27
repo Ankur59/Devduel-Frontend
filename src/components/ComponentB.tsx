@@ -1,24 +1,27 @@
-import { useState, useCallback, useEffect } from "react";
+import React, { useState, type SetStateAction } from "react";
 import CodeMirror from "@uiw/react-codemirror";
-import { javascript, javascriptLanguage } from "@codemirror/lang-javascript";
+import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
 import { EditorView } from "@codemirror/view";
-// import { languages } from "../EditorConfig/Languages";
 import { IoCodeSlash } from "react-icons/io5";
 import { Dropdown } from "primereact/dropdown";
 import { githubDark } from "@uiw/codemirror-theme-github";
-import type { languageProps } from "../types/languageInterface";
+import type { codeDataProp } from "../pages/Split";
 import customEditorTheme from "../EditorConfig/CustomStyles";
 import type { codeTemplate } from "../types/questionFormInterface";
 
-interface EditorProps{
-  preview:boolean,
-  data:codeTemplate[]
+interface EditorProps {
+  preview: boolean;
+  data: codeTemplate[];
+  setCodeData: React.Dispatch<SetStateAction<codeDataProp>>;
 }
 
-export default function EditorWithStats({ preview, data }: EditorProps) {
-
+export default function EditorWithStats({
+  preview,
+  data,
+  setCodeData,
+}: EditorProps) {
   const extensionObject = {
     javascript: javascript({ jsx: true }),
     python: python(),
@@ -26,24 +29,24 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
   };
   const [options, setoptions] = useState<codeTemplate>(data[0]);
 
-  const handleChange = (e) => {
-    setoptions(e.value);
-    console.log("this is e", e);
+  const handleChange = (e: codeTemplate) => {
+    console.log("this is eeeeeeee", e);
+    setoptions(e);
+    // console.log(e.value.judge0Id);
+    setCodeData((prev) => ({
+      ...prev,
+      languageId: e.judge0Id,
+      label: e.label,
+    }));
   };
-  useEffect(() => {
-    console.log("this", data);
-
-    return () => {};
-  }, []);
 
   return (
-    <div className="h-screen w-screen flex flex-col rounded-3xl  bg-[#1e1e1e] overflow-hidden ">
-      <div className="h-[7%] bg-[#333333] w-[100%] justify-between flex px-4 items-center rounded-t-3xl">
+    <div className="h-full w-full flex flex-col rounded-3xl  bg-[#1e1e1e] border border-gray-500">
+      <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
         <div className="flex justify-between items-center gap-2">
           <IoCodeSlash color="#60B229" size={23} />
           <p className=" text-xl">Code</p>
         </div>
-        <div></div>
       </div>
 
       <div className="px-2 py-1">
@@ -51,14 +54,17 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
           options={data}
           optionLabel="id"
           value={options}
-          onChange={(e) => handleChange(e)}
+          onChange={(e) => handleChange(e.value)}
           placeholder="Javascript"
           className="gap-2 px-2 py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded"
           panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"
         />
       </div>
 
-      <div className="w-[100%] h-[75%]  bg-[#262626] overflow-hidden shadow-lg flex flex-col ">
+      <div
+        className="w-[100%] h-[96%]  bg-[#262626]
+      rounded-b-3xl overflow-scroll shadow-lg flex flex-col "
+      >
         <CodeMirror
           value={options.boilerPlate}
           height="100%"
@@ -70,7 +76,12 @@ export default function EditorWithStats({ preview, data }: EditorProps) {
             EditorView.lineWrapping,
             customEditorTheme,
           ]}
-          // onChange={onchange}
+          onChange={(e) => {
+            setCodeData((prev) => ({
+              ...prev,
+              code: e,
+            }));
+          }}
         />
       </div>
     </div>

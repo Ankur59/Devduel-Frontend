@@ -1,4 +1,4 @@
-import NavBar from "../components/NavBar";
+
 import AddForm from "../components/AddForm";
 
 const AddQuestions = () => {

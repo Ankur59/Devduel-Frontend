@@ -1,21 +1,34 @@
 import type React from "react";
-import type { LanguageSupport } from "@codemirror/language";
+
+interface publicParams {
+  id: number;
+  param: string;
+  type: string;
+  value: string;
+}
+interface privateParams {
+  id: number;
+  type: string;
+  param: string;
+  value: string;
+}
 
 interface publicTestCase {
   id: number;
-  input: string;
+  params: publicParams[];
   output: string;
 }
 
 interface privateTestCase {
   id: number;
-  input: string;
+  params: privateParams[];
   output: string;
 }
 
 interface codeTemplate {
   id: "python" | "java" | "javascript";
   label: string;
+  _id?: string;
   // extension: LanguageSupport;
   judge0Id: number;
   boilerPlate: string;
@@ -25,7 +38,10 @@ interface Solutions {
   python: string;
   java: string;
 }
-
+interface params {
+  name: string;
+  type: string;
+}
 interface finalData {
   title: string;
   description: string;
@@ -37,7 +53,7 @@ interface finalData {
   companyTags: string[];
   functionName: string;
   solutions: Solutions;
-  params: string[];
+  params: params[];
   executionTime: number;
 }
 

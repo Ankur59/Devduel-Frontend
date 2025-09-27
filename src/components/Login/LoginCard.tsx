@@ -1,10 +1,12 @@
 import { useFormik } from "formik";
 import { loginSchema } from "../../validations/Login";
-import useAxiosPrivate from "../../hooks/useAxiosPrivate";
+
 import { useState } from "react";
 
 import useAuth from "../../hooks/useAuth";
 import { useLocation, useNavigate } from "react-router-dom";
+import { axiosPrivate } from "../../api/axios";
+import { AxiosError } from "axios";
 
 interface errorProps {
   message?: string;
@@ -15,10 +17,10 @@ interface errorProps {
 const LoginCard = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const axiosPrivate = useAxiosPrivate();
-  const from = location.state?.from?.pathname || "/Split";
+  // const axiosPrivate = useAxiosPrivate();
+  const from = location.state?.from?.pathname || "/dashboard";
   const [error, setError] = useState<errorProps>({});
-  const { setAuth, auth } = useAuth()!;
+  const { setAuth } = useAuth()!;
   // useEffect(() => {
   //   console.log(auth);
   // }, [auth]);
@@ -42,6 +44,7 @@ const LoginCard = () => {
               headers: { "Content-Type": "application/json" },
             }
           );
+          console.log("response", response);
           const data = response.data.data.userInfo;
           setAuth({
             user: {
@@ -53,11 +56,17 @@ const LoginCard = () => {
           });
           navigate(from, { replace: true });
         } catch (error) {
-          setError(error.response.data || { message: "Something went wrong" });
+          if (error instanceof AxiosError) {
+            console.log("see this", error);
+            setError(
+              error.response?.data || { message: "Something went wrong" }
+            );
+          }
         }
       },
       validationSchema: loginSchema,
     });
+  console.log("here", error);
   return (
     <form
       onSubmit={handleSubmit}

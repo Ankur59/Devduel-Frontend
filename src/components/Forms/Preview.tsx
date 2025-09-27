@@ -2,17 +2,29 @@ import ComponentC from "../ComponentC";
 import Split from "react-split";
 import ComponentA from "../ComponentA";
 import ComponentB from "../ComponentB";
-
-const Preview = ({ getter }) => {
-  console.log(getter)
+import { useEffect, useState } from "react";
+import type { finalData } from "../../types/questionFormInterface";
+interface PreviewProps {
+  getter: finalData;
+}
+const Preview = ({ getter }: PreviewProps) => {
+  const [, setCodeData] = useState({
+    languageId: 63,
+    label: "JavaScript (Node.js)",
+    code: getter.solutions.javascript || "",
+  });
+  const [section] = useState("Testcase");
+  useEffect(() => {
+    console.log(getter.Templates);
+  }, [getter]);
   return (
-    <div className="h-screen w-screen  p-2 overflow-y-hidden">
+    <div className="h-screen w-screen  p-2 overflow-y-hidden bg-[black]">
       {/* <NavBar /> */}
       <Split
         direction="vertical"
-        sizes={[90, 10]}
+        sizes={[70, 30]}
         minSize={10}
-        gutter={(index, direction) => {
+        gutter={(_, direction) => {
           const el = document.createElement("div");
           el.className = `my-gutter ${direction}`;
           return el;
@@ -27,20 +39,24 @@ const Preview = ({ getter }) => {
           sizes={[50, 50]}
           minSize={100}
           gutterSize={8}
-          gutter={(index, direction) => {
+          gutter={(_, direction) => {
             const el = document.createElement("div");
             el.className = `my-gutter ${direction}`;
             return el;
           }}
           cursor="col-resize"
-          className="flex h-full"
+          className="flex h-full rounded-3xl"
         >
           <ComponentA data={getter.description} />
-          <ComponentB preview={false} data={getter.Templates} />
+          <ComponentB
+            preview={true}
+            data={getter.Templates}
+            setCodeData={setCodeData}
+          />
         </Split>
 
         {/* BOTTOM panel */}
-        <ComponentC />
+        <ComponentC testCase={getter.publicTestCase} section={section} />
       </Split>
     </div>
   );

@@ -1,0 +1,28 @@
+interface languages {
+  name: string;
+}
+interface languageProps {
+  languages: languages[];
+}
+const Languages = ({ languages }: languageProps) => {
+  return (
+    <div className="gap-2 p-2 flex flex-col">
+      <div className=" flex justify-between">
+        <div>Languages</div>
+        <div>2 Problem Solved</div>
+      </div>
+      <div className="flex gap-2 flex-wrap">
+        {languages.map((item, idx) => (
+          <div
+            key={idx}
+            className="px-2 py-[1px] max-w-fit rounded-2xl bg-[#3D3D3D] flex items-center justify-center"
+          >
+            {item.name}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Languages;

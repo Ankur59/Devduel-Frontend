@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import type { commonProps } from "../../types/questionFormInterface";
 import Chips from "../Chips";
 import topics from "../../data/Topics";
@@ -18,7 +18,7 @@ const Tags = ({ setData, setter }: commonProps) => {
       companyTags: [...selectedCompanies],
       topics: [...selectedTopics],
     }));
-    setter("MetaData");
+    setter("Preview");
   };
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">
