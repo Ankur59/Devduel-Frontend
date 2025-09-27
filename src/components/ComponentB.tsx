@@ -1,10 +1,9 @@
-import React, { useState, useEffect, type SetStateAction } from "react";
+import React, { useState, type SetStateAction } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
 import { EditorView } from "@codemirror/view";
-// import { languages } from "../EditorConfig/Languages";
 import { IoCodeSlash } from "react-icons/io5";
 import { Dropdown } from "primereact/dropdown";
 import { githubDark } from "@uiw/codemirror-theme-github";
@@ -30,13 +29,14 @@ export default function EditorWithStats({
   };
   const [options, setoptions] = useState<codeTemplate>(data[0]);
 
-  const handleChange = (e) => {
-    setoptions(e.value);
-    console.log(e.value.judge0Id);
+  const handleChange = (e: codeTemplate) => {
+    console.log("this is eeeeeeee", e);
+    setoptions(e);
+    // console.log(e.value.judge0Id);
     setCodeData((prev) => ({
       ...prev,
-      languageId: e.value.judge0Id,
-      label: e.value.label,
+      languageId: e.judge0Id,
+      label: e.label,
     }));
   };
 
@@ -54,7 +54,7 @@ export default function EditorWithStats({
           options={data}
           optionLabel="id"
           value={options}
-          onChange={(e) => handleChange(e)}
+          onChange={(e) => handleChange(e.value)}
           placeholder="Javascript"
           className="gap-2 px-2 py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded"
           panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"

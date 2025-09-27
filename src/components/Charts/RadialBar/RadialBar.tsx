@@ -1,8 +1,15 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import Chart from "react-apexcharts";
 
+interface CardProps {
+  label: string;
+  solved: number;
+  total: number;
+  color: string;
+}
+
 // --- Reusable QuestionCard Component ---
-const QuestionCard = ({ label, solved, total, color }) => {
+const QuestionCard = ({ label, solved, total, color }: CardProps) => {
   return (
     <div
       className="bg-[#343434] rounded-lg px-4 py-3 m-2 text-center" // Tailwind CSS for styling

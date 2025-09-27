@@ -6,8 +6,39 @@ import Descriptiontags from "./Descriptiontags";
 import { useState } from "react";
 import { GrScorecard } from "react-icons/gr";
 import Result from "./Result";
-
-export default function ComponentA({ data, finalExec }) {
+interface params {
+  id: number;
+  param: string;
+  type: string;
+  value: string;
+  _id: string;
+}
+interface input {
+  id: number;
+  output: string;
+  _id: string;
+  params: params[];
+}
+interface output {
+  success: boolean;
+  expected: string;
+  function: string;
+  got: string;
+  input: input[];
+  passed: number;
+  total: number;
+}
+interface finalExec {
+  memory: string | number;
+  status: string;
+  output: output[];
+  time: number | string;
+}
+interface compAProps {
+  data: string;
+  finalExec?: finalExec;
+}
+export default function ComponentA({ data, finalExec }: compAProps) {
   const [getCurrent, setCurrent] = useState("Description");
 
   const value = [
@@ -80,7 +111,7 @@ export default function ComponentA({ data, finalExec }) {
         </div>
       )}
 
-      {getCurrent === "Result" && <Result data={finalExec} />}
+      {finalExec && getCurrent === "Result" && <Result data={finalExec} />}
       <div className="h-[5%] w-full bg-[#333333] rounded-b-3xl px-5 py-5"></div>
     </div>
   );

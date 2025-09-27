@@ -1,25 +1,41 @@
 import { useFormik } from "formik";
-import React from "react";
 import { registrationSchema } from "../../validations/Register"; // make sure you have this schema
+import { useState } from "react";
+import { axiosPrivate } from "../../api/axios";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { PuffLoader } from "react-spinners";
+import { AxiosError } from "axios";
 
 const RegistrationCard = () => {
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
     useFormik({
       initialValues: {
         firstName: "",
         lastName: "",
-        userName: "",
         email: "",
         password: "",
       },
-      onSubmit: (values) => {
-        const trimmed = {
-          firstName: values.firstName.trim(),
-          lastName: values.lastName.trim(),
-          email: values.email.trim(),
-          password: values.password.trim(),
-        };
-        console.log(trimmed);
+      onSubmit: async (values) => {
+        setLoading(true);
+        try {
+          const response = await axiosPrivate.post("/users/register", {
+            firstName: values.firstName.trim(),
+            lastName: values.lastName.trim(),
+            email: values.email.trim(),
+            password: values.password.trim(),
+          });
+          console.log("response", response.data.message);
+          toast.success(response.data.message);
+        } catch (error) {
+          if (error instanceof AxiosError) {
+            toast.error(error.response?.data.message);
+          }
+        } finally {
+          setLoading(false);
+        }
       },
       validationSchema: registrationSchema,
     });
@@ -125,13 +141,17 @@ const RegistrationCard = () => {
         </div>
 
         <button
+          disabled={loading}
           type="submit"
-          className="w-full py-1 bg-white text-black font-medium rounded cursor-pointer"
+          className="w-full py-1 bg-white text-black font-medium rounded cursor-pointer flex items-center justify-center"
         >
-          Submit
+          {loading ? <PuffLoader size={33} /> : "Submit"}
         </button>
         <div className="w-full items-center justify-center flex text-sm gap-1">
-          Already have an account? <p className="cursor-pointer">Login</p>
+          Already have an account?{" "}
+          <p className="cursor-pointer" onClick={() => navigate("/login")}>
+            Login
+          </p>
         </div>
       </div>
     </form>

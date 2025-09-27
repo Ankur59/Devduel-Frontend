@@ -1,7 +1,10 @@
-import React, { useState } from "react";
-import type { commonProps } from "../../types/questionFormInterface";
-
-const MetaData = ({ setData, setter }) => {
+import type { finalData } from "@/types/questionFormInterface";
+import { useState, type SetStateAction } from "react";
+interface metaDataProps {
+  setData: React.Dispatch<SetStateAction<finalData>>;
+  setter: React.Dispatch<SetStateAction<string>>;
+}
+const MetaData = ({ setData, setter }: metaDataProps) => {
   const [functionName, setFunctionName] = useState("");
   const [paramTypes, setParamTypes] = useState([{ name: "", type: "number" }]);
   const [executionTime, setExecutionTime] = useState(5);
@@ -16,8 +19,15 @@ const MetaData = ({ setData, setter }) => {
     "ListNode",
     "TreeNode",
   ];
-
-  const handleParamChange = (index, field, value) => {
+  const handleParamChange = ({
+    index,
+    field,
+    value,
+  }: {
+    index: number;
+    field: "name" | "type";
+    value: string;
+  }) => {
     const newParamTypes = [...paramTypes];
     newParamTypes[index][field] = value;
     setParamTypes(newParamTypes);
@@ -27,12 +37,12 @@ const MetaData = ({ setData, setter }) => {
     setParamTypes([...paramTypes, { name: "", type: "number" }]);
   };
 
-  const handleRemoveParam = (index) => {
+  const handleRemoveParam = (index: number) => {
     const newParamTypes = paramTypes.filter((_, i) => i !== index);
     setParamTypes(newParamTypes);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setData((prev) => ({
       ...prev,
@@ -84,7 +94,11 @@ const MetaData = ({ setData, setter }) => {
                   placeholder={`p${index + 1}`}
                   value={param.name}
                   onChange={(e) =>
-                    handleParamChange(index, "name", e.target.value)
+                    handleParamChange({
+                      index,
+                      field: "name",
+                      value: e.target.value,
+                    })
                   }
                   required
                   className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
@@ -95,7 +109,11 @@ const MetaData = ({ setData, setter }) => {
                 <select
                   value={param.type}
                   onChange={(e) =>
-                    handleParamChange(index, "type", e.target.value)
+                    handleParamChange({
+                      index,
+                      field: "type",
+                      value: e.target.value,
+                    })
                   }
                   className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
                 >

@@ -19,6 +19,7 @@ import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import PrivateTest from "./Forms/PrivateTest";
 import { PuffLoader } from "react-spinners";
 import { toast } from "react-toastify";
+import { AxiosError } from "axios";
 
 const AddForm = () => {
   const axiosPrivate = useAxiosPrivate();
@@ -65,8 +66,7 @@ const AddForm = () => {
           toast.success(response.statusText);
         }
       } catch (err) {
-        console.log("bad");
-        toast.error("Something Went Wrong");
+        if (err instanceof AxiosError) toast.error("Something Went Wrong");
       } finally {
         setLoading(false);
       }

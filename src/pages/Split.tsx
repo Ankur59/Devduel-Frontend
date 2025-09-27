@@ -18,7 +18,12 @@ interface codeDataProp {
 export default function SplitLayout() {
   const axiosPrivate = useAxiosPrivate();
   const { id } = useParams(); // this will be the titleSlug
-  const [finalExec, setFinalExec] = useState([]);
+  const [finalExec, setFinalExec] = useState({
+    memory: "",
+    status: "",
+    output: [],
+    time: 0,
+  });
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState([]);
   const [data, setData] = useState({
@@ -60,9 +65,10 @@ export default function SplitLayout() {
         label: codeData.label,
       });
       // console.log("this is check this", response.data.data.stdout);
+      console.log("shape of results", response.data.data);
       setresult(response.data.data);
       // console.log(typeof response.data.data);
-      setsection("Testresult");
+      // setsection("Testresult");   uncomment this
     } catch (error) {
       console.log(error);
     } finally {
@@ -79,6 +85,7 @@ export default function SplitLayout() {
         label: codeData.label,
       });
 
+      console.log(response.data.data, "seeee");
       setFinalExec(response.data.data);
     } catch (error) {
       console.log(error);

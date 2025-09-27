@@ -28,6 +28,7 @@ interface privateTestCase {
 interface codeTemplate {
   id: "python" | "java" | "javascript";
   label: string;
+  _id: string;
   // extension: LanguageSupport;
   judge0Id: number;
   boilerPlate: string;

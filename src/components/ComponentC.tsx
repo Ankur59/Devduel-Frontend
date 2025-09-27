@@ -3,14 +3,21 @@
 import { FaTerminal } from "react-icons/fa";
 import { IoMdCheckboxOutline } from "react-icons/io";
 import Descriptiontags from "./Descriptiontags";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TestCases from "./TestCaseHeading";
 import Testresult from "./ExecutionBottom/Testresult";
-
+import type { finalData, publicTestCase } from "@/types/questionFormInterface";
+// interface compCProps {
+//   testCase: finalData["publicTestCase"];
+//   section: string;
+//   results?:
+// }
 export default function ComponentC({ testCase, section, results }) {
   const [currentSection, setCurrentSection] = useState(section);
   const [currentCase, setCurrentCase] = useState(0);
-
+  useEffect(() => {
+    console.log("hghghgh", results);
+  }, [results]);
   const value = [
     {
       name: "Testcase",
