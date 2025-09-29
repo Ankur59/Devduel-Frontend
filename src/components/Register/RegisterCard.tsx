@@ -79,14 +79,13 @@ const RegistrationCard = () => {
         password: "",
       },
       onSubmit: async (values) => {
-        setLoading(true); // Correct use of loading state for form submission
+        setLoading(true);
         try {
           const response = await axiosPrivate.post("/users/register", {
             firstName: values.firstName.trim(),
             lastName: values.lastName.trim(),
             email: values.email.trim(),
             password: values.password.trim(),
-
             userName: values.userName.trim(),
           });
           console.log("response", response.data.message);
