@@ -1,5 +1,13 @@
 import profilepic from "../../../assets/istockphoto-1223671392-612x612.jpg";
-const ProfileCard = () => {
+import { useNavigate } from "react-router-dom";
+interface ProfileCardProps {
+  firstName: string;
+  lastName: string;
+  userName: string;
+}
+
+const ProfileCard = ({ firstName, lastName, userName }: ProfileCardProps) => {
+  const navigate = useNavigate();
   return (
     <div className="min-h-fit min-w-[279px] rounded-2xl flex flex-col p-2 gap-2">
       <div className="  flex gap-2 px-1.5 justify-start">
@@ -12,15 +20,23 @@ const ProfileCard = () => {
         </div>
         <div className="w-[60%] h-[98%]  p-1 relative overflow-hidden flex items-center justify-center  flex-col gap-2 ">
           <div className="h-[47%] w-[100%]  flex flex-col p-[2px] justify-center">
-            <div>Username</div>
-            <div>Some name</div>
+            <div>{userName}</div>
+            <div>
+              {firstName} {lastName}
+            </div>
           </div>
           <div className="h-[47%] w-[100%] flex flex-col p-[2px] justify-end">
             <div>Rank</div>
           </div>
         </div>
       </div>
-      <button className=" p-2 rounded-xl hover:cursor-pointer bg-[#283A2E] text-[#2BB85C]">
+      <div className="h-[47%] w-[100%] flex flex-col p-[2px] justify-end">
+        <div>Bio</div>
+      </div>
+      <button
+        className=" p-2 rounded-xl hover:cursor-pointer bg-[#283A2E] text-[#2BB85C]"
+        onClick={() => navigate("/EditProfile")}
+      >
         Edit Profile
       </button>
     </div>

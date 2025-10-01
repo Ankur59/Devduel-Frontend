@@ -122,7 +122,7 @@ export default function SplitLayout() {
         onPlayClick={() => handleRun()}
         onSubmitClick={() => handleSubmit()}
       />
-      <div className="h-screen w-screen bg-[#0F0F0F] p-2 overflow-y-hidden">
+      <div className="h-[93vh] w-screen bg-[#0F0F0F] p-2 overflow-y-hidden">
         {/* <NavBar /> */}
 
         <Split

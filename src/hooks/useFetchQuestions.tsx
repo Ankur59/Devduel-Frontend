@@ -7,14 +7,20 @@ import { AxiosError } from "axios";
 const useFetchQuestions = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<AxiosError | null>(null);
-  const [data, setData] = useState<questionsdata[]>();
+  const [data, setData] = useState<questionsdata[]>([]);
+  const [nextIndex, setNextIndex] = useState<number>(0);
   const axiosPrivate = useAxiosPrivate();
 
-  const handleGetQuestions = async () => {
+  const handleGetQuestions = async (filter) => {
     try {
       setLoading(true);
-      const response = await axiosPrivate.get("/questions/getallquestion");
-      setData(response.data.data);
+      const response = await axiosPrivate.get("/questions/getallquestion", {
+        params: {
+          ...(filter !== "All Topics" ? { filter: filter } : {}),
+        },
+      });
+      setData(response.data.data.questions);
+      setNextIndex(response.data.data.nextId);
     } catch (error) {
       if (error instanceof AxiosError) setError(error);
     } finally {
@@ -22,7 +28,15 @@ const useFetchQuestions = () => {
     }
   };
 
-  return { handleGetQuestions, loading, error, data };
+  return {
+    handleGetQuestions,
+    loading,
+    error,
+    data,
+    nextIndex,
+    setData,
+    setNextIndex,
+  };
 };
 
 export default useFetchQuestions;

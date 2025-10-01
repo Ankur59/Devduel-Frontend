@@ -58,19 +58,23 @@ const Profile = () => {
       name: "python",
     },
   ];
+
   return (
     <div className="w-[90%] min-w-[301px] lg:w-[70%] gap-2 min-h-screen flex flex-col lg:grid  lg:grid-cols-[2fr_3fr] p-2 self-start">
       {/* Container for the first ProfileCard */}
-
       <LoadingScreen loading={isLoading} />
       <div className="bg-[#282828] rounded-2xl p-2">
         {/* ProfileCard will determine this div's height */}
-        <ProfileCard />
+
+        <ProfileCard
+          firstName={data?.firstName || ""}
+          lastName={data?.lastName || ""}
+          userName={data?.userName || ""}
+        />
         <StatsCard data={statsData} />
         <Languages languages={languages} />
         <Skills />
       </div>
-
       {/* Container for the second ProfileCard */}
       <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5">
         <RadialBar />
