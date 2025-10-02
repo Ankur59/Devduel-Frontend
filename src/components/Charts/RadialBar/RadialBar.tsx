@@ -1,7 +1,7 @@
 import React, { Component } from "react";
-// Assuming 'react-apexcharts' has its own typings or you're using a common type library for 'Chart'
+
 import Chart from "react-apexcharts";
-// You might need to install: npm install @types/apexcharts @types/react-apexcharts
+
 
 // --- 1. Define Props for QuestionCard ---
 interface CardProps {

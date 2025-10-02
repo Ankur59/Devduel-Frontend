@@ -1,5 +1,6 @@
 import QuestionCard from "../components/QuestionCard";
-import { HashLoader, PropagateLoader } from "react-spinners";
+import { HashLoader } from "react-spinners";
+import { MdAutoGraph } from "react-icons/md";
 import useFetchQuestions from "../hooks/useFetchQuestions";
 import { useEffect, useState } from "react";
 import FilterButton from "../components/Buttons/FilterButton";
@@ -8,6 +9,8 @@ import { TbSortAscendingShapes } from "react-icons/tb";
 import { GrStorage } from "react-icons/gr";
 import { useInView } from "react-intersection-observer";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import { FaStar } from "react-icons/fa";
+import FeatureCard from "../components/UpcomingCards/Cards";
 
 const Dashboard = () => {
   const {
@@ -27,8 +30,7 @@ const Dashboard = () => {
     handleGetQuestions(filter);
   }, [filter]);
   const { ref, inView } = useInView({
-    /* Optional options */
-    threshold: 0,
+    threshold: 1,
   });
 
   const handleMoreLoading = (Topic: string) => {
@@ -79,13 +81,37 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white">
+    <div className="flex flex-col min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5">
       {/* The red div now has a fixed height and is part of the layout */}
-      <div className="h-[2000px] w-full bg-red-600 flex items-center justify-center">
-        {/* Your content will go here */}
-        <h1 className="text-3xl font-bold">This is the Red Div</h1>
+      <div className="w-[60%] gap-5 flex flex-col items-start min-h-fit ">
+        <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
+          <div>
+            <FaStar color="#FAC800" />
+          </div>
+          <div>Upcoming Features</div>
+        </div>
+        <div className="h-full w-full flex gap-5">
+          <FeatureCard
+            buttonLabel="Know more"
+            description="Join 1v1 arena to test your skills"
+            title="DSA Battles"
+          />
+          <FeatureCard
+            buttonLabel="Know more"
+            description="Analyze your code with AI and get suggestions"
+            title="AI Analyzer"
+          />
+        </div>
       </div>
 
+      <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit ">
+        <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
+          <div>
+            <MdAutoGraph color="#59A849" />
+          </div>
+          <div>Weekly Performance</div>
+        </div>
+      </div>
       {/* This is the main content area that will scroll independently */}
       <div className="flex-1 w-full flex items-center justify-center flex-col overflow-y-auto">
         <div className="w-[60%] flex flex-col items-center min-h-fit">
@@ -123,7 +149,7 @@ const Dashboard = () => {
           )}
         </div>
         <div className="m-5" ref={ref}>
-          <PropagateLoader color="white" size={10} />
+          {/* <PropagateLoader color="white" size={10} /> Uncomment this later*/}
         </div>
       </div>
     </div>
