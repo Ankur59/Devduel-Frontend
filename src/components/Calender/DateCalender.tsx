@@ -1,32 +1,70 @@
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import dayjs from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
+import Badge from "@mui/material/Badge";
 import isToday from "dayjs/plugin/isToday";
+import {
+  PickersDay,
+  type PickersDayProps,
+} from "@mui/x-date-pickers/PickersDay";
+import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
 
 dayjs.extend(isToday);
+interface calenderProps {
+  handleMonthChange: (newMonth: Dayjs) => void;
+  highlightedDays: number[];
+  loading: boolean;
+}
 
-const BasicDateCalendar = () => {
+function ServerDay(props: PickersDayProps & { highlightedDays?: number[] }) {
+  const { highlightedDays = [], day, outsideCurrentMonth, ...other } = props;
+
+  const isSelected =
+    !props.outsideCurrentMonth &&
+    highlightedDays.indexOf(props.day.date()) >= 0;
+
+  return (
+    <Badge
+      key={props.day.toString()}
+      overlap="circular"
+      badgeContent={isSelected ? "🔥" : ""}
+    >
+      <PickersDay
+        {...other}
+        outsideCurrentMonth={outsideCurrentMonth}
+        day={day}
+      />
+    </Badge>
+  );
+}
+
+const BasicDateCalendar = ({
+  handleMonthChange,
+  highlightedDays,
+  loading,
+}: calenderProps) => {
   const today = dayjs();
 
   // Logic to disable all dates except today
-  const shouldDisableDate = (date) => {
-    return !date.isSame(today, "day");
-  };
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DateCalendar
         defaultValue={today}
+        loading={loading}
+        renderLoading={() => <DayCalendarSkeleton />}
         views={["day"]}
-        shouldDisableDate={shouldDisableDate}
-        // 👇 ADD THIS PROP TO DISABLE THE NEXT MONTH BUTTON
-        slotProps={{
-          nextIconButton: {
-            disabled: true, // This disables the forward arrow
-          },
+        slots={{
+          day: ServerDay,
         }}
-        // The existing customization styles
+        slotProps={{
+          day: {
+            highlightedDays,
+          } as any,
+        }}
+        onMonthChange={handleMonthChange}
+        // shouldDisableDate={shouldDisableDate}
         sx={{
           // Header Styles (Month/Year Label and Arrows)
           "& .MuiPickersCalendarHeader-label": {

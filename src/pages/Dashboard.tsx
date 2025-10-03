@@ -2,7 +2,7 @@ import QuestionCard from "../components/QuestionCard";
 import { HashLoader } from "react-spinners";
 import { MdAutoGraph } from "react-icons/md";
 import useFetchQuestions from "../hooks/useFetchQuestions";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FilterButton from "../components/Buttons/FilterButton";
 import { FaBoxArchive } from "react-icons/fa6";
 import { TbSortAscendingShapes } from "react-icons/tb";
@@ -12,6 +12,11 @@ import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { FaStar } from "react-icons/fa";
 import FeatureCard from "../components/UpcomingCards/Cards";
 import BasicDateCalender from "../components/Calender/DateCalender";
+
+interface debounceCallsProps {
+  fn: (year: string, month: string) => void;
+  time: number;
+}
 
 const Dashboard = () => {
   const {
@@ -27,13 +32,46 @@ const Dashboard = () => {
 
   const [filter, setFilter] = useState<string>("All Topics");
   const [requested, setRequested] = useState(false);
+  const [calenderLoading, setCalenderLoading] = useState(false);
+  const timerId = useRef<number | null>(null);
+  const [calendarStreak, setCalendarStreak] = useState([]);
+
   useEffect(() => {
     handleGetQuestions(filter);
   }, [filter]);
+
   const { ref, inView } = useInView({
     threshold: 1,
   });
 
+  const debounceCalls = ({ fn, time }: debounceCallsProps) => {
+    
+  };
+
+  const handleStreakCall = async (year, month) => {
+    try {
+      setCalenderLoading(true);
+      const response = await axiosPrivate.post("/streak/getStreakData", {
+        year,
+        month,
+      });
+      const formatted = response.data.data.streak.map(
+        (item) => item.dayOfMonth
+      );
+      setCalendarStreak(formatted);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setCalenderLoading(false);
+    }
+  };
+
+  const handleMonthChange = (newMonth) => {
+    console.log("New month displayed:", newMonth.format("YYYY-MM-DD"));
+    const date = newMonth.format("YYYY-MM-DD").split("-");
+    console.log("this is date", date);
+    handleStreakCall(date[0], date[1]);
+  };
   const handleMoreLoading = (Topic: string) => {
     try {
       setRequested(true);
@@ -83,12 +121,12 @@ const Dashboard = () => {
 
   return (
     // Parent of the page things
-    <div className="flex flex-col min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5 ">
+    <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5">
       {/* Wrapper of all the things in the center */}
       <div className="min-w-[50%] flex flex-col items-center justify-center min-h-[100vh] gap-5 border-l-gray-500 border-r-gray-500 border-l border-r">
         {/*  */}
-        <div className="w-[100%] gap-5 flex flex-col  justify-center ">
-          <div className="w-[90%] px-4 py-2 flex flex-col gap-5">
+        <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
+          <div className="w-[90%]  px-4 py-2 flex flex-col gap-5">
             {/*  */}
             <div className="max-w-fit px-5 py-2 rounded-2xl  flex gap-2 items-center justify-center  text-[#d1cece] bg-[#313131] ">
               <div>
@@ -102,28 +140,33 @@ const Dashboard = () => {
                 description="Join 1v1 arena to test your skills"
                 title="DSA Battles"
               />
-              {/* <FeatureCard
+              <FeatureCard
                 buttonLabel="Know more"
                 description="Analyze your code with AI and get suggestions"
                 title="AI Analyzer"
-              /> */}
+              />
             </div>
 
             {/*  */}
           </div>
         </div>
-
-        <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit ">
-          <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
-            <div>
-              <MdAutoGraph color="#59A849" />
+        {/*  */}
+        <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
+          <div className="w-[90%]  px-4 py-2 flex flex-col gap-5">
+            <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit ">
+              <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
+                <div>
+                  <MdAutoGraph color="#59A849" />
+                </div>
+                <div>Weekly Performance</div>
+              </div>
             </div>
-            <div>Weekly Performance</div>
           </div>
         </div>
+        {/*  */}
         {/* This is the main content area that will scroll independently */}
         <div className="flex-1 w-full flex items-center justify-center flex-col overflow-y-auto">
-          <div className="w-[60%] flex flex-col items-center min-h-fit">
+          <div className="w-[90%] flex flex-col items-center min-h-fit">
             <div className=" flex w-[95%] gap-2 border-b-2 px-2 py-2 border-b-[#2C2C2C]">
               {filterData.map((item, idx) => (
                 <FilterButton
@@ -162,6 +205,13 @@ const Dashboard = () => {
             {/* <PropagateLoader color="white" size={10} /> Uncomment this later*/}
           </div>
         </div>
+      </div>
+      <div className="max-w-[30%] min-h-[100vh] ">
+        <BasicDateCalender
+          handleMonthChange={handleMonthChange}
+          highlightedDays={calendarStreak}
+          loading={calenderLoading}
+        />
       </div>
     </div>
   );
