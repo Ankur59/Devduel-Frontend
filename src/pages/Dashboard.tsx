@@ -13,11 +13,6 @@ import { FaStar } from "react-icons/fa";
 import FeatureCard from "../components/UpcomingCards/Cards";
 import BasicDateCalender from "../components/Calender/DateCalender";
 
-interface debounceCallsProps {
-  fn: (year: string, month: string) => void;
-  time: number;
-}
-
 const Dashboard = () => {
   const {
     handleGetQuestions,
@@ -44,18 +39,13 @@ const Dashboard = () => {
     threshold: 1,
   });
 
-  const debounceCalls = ({ fn, time }: debounceCallsProps) => {
-    
-  };
-
-  const handleStreakCall = async (year, month) => {
+  const handleStreakCall = async (year: string, month: string) => {
     try {
-      setCalenderLoading(true);
       const response = await axiosPrivate.post("/streak/getStreakData", {
         year,
         month,
       });
-      const formatted = response.data.data.streak.map(
+      const formatted = response.data.data?.streak?.map(
         (item) => item.dayOfMonth
       );
       setCalendarStreak(formatted);
@@ -66,12 +56,29 @@ const Dashboard = () => {
     }
   };
 
-  const handleMonthChange = (newMonth) => {
-    console.log("New month displayed:", newMonth.format("YYYY-MM-DD"));
-    const date = newMonth.format("YYYY-MM-DD").split("-");
-    console.log("this is date", date);
-    handleStreakCall(date[0], date[1]);
+  const debounceCalls = (
+    fn: (year: string, month: string) => Promise<void>,
+    time: number
+  ) => {
+    return function (...args: Parameters<typeof fn>): void {
+      if (timerId.current) {
+        clearTimeout(timerId.current);
+      }
+      setCalenderLoading(true);
+      const newTimerId = window.setTimeout(() => {
+        fn(...args);
+      }, time);
+      timerId.current = newTimerId;
+    };
   };
+
+  const debounceIt = debounceCalls(handleStreakCall, 1000);
+
+  // const handleMonthChange = (newMonth) => {
+  //   const date = newMonth.format("YYYY-MM-DD").split("-");
+  //   console.log("this is date", date);
+  //   handleStreakCall(date[0], date[1]);
+  // };
   const handleMoreLoading = (Topic: string) => {
     try {
       setRequested(true);
@@ -208,7 +215,7 @@ const Dashboard = () => {
       </div>
       <div className="max-w-[30%] min-h-[100vh] ">
         <BasicDateCalender
-          handleMonthChange={handleMonthChange}
+          handleMonthChange={debounceIt}
           highlightedDays={calendarStreak}
           loading={calenderLoading}
         />

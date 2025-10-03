@@ -1,7 +1,7 @@
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import dayjs, { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 import Badge from "@mui/material/Badge";
 import isToday from "dayjs/plugin/isToday";
 import {
@@ -11,11 +11,6 @@ import {
 import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
 
 dayjs.extend(isToday);
-interface calenderProps {
-  handleMonthChange: (newMonth: Dayjs) => void;
-  highlightedDays: number[];
-  loading: boolean;
-}
 
 function ServerDay(props: PickersDayProps & { highlightedDays?: number[] }) {
   const { highlightedDays = [], day, outsideCurrentMonth, ...other } = props;
@@ -38,7 +33,11 @@ function ServerDay(props: PickersDayProps & { highlightedDays?: number[] }) {
     </Badge>
   );
 }
-
+interface calenderProps {
+  handleMonthChange: (month: string, year: string) => void;
+  highlightedDays: number[];
+  loading: boolean;
+}
 const BasicDateCalendar = ({
   handleMonthChange,
   highlightedDays,
@@ -47,7 +46,10 @@ const BasicDateCalendar = ({
   const today = dayjs();
 
   // Logic to disable all dates except today
-
+  const handleChange = (newMonth) => {
+    const date = newMonth.format("YYYY-MM-DD").split("-");
+    handleMonthChange(date[0], date[1]);
+  };
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DateCalendar
@@ -63,7 +65,7 @@ const BasicDateCalendar = ({
             highlightedDays,
           } as any,
         }}
-        onMonthChange={handleMonthChange}
+        onMonthChange={handleChange}
         // shouldDisableDate={shouldDisableDate}
         sx={{
           // Header Styles (Month/Year Label and Arrows)
