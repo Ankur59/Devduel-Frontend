@@ -34,10 +34,10 @@ function App() {
             <Route path="profile" element={<ProfilePage />} />
             <Route path="/EditProfile" element={<EditProfile />} />
             <Route element={<RequireAuth />}>
-              <Route path="AddQuestion" element={<AddQuestions />} />
               <Route path="Dashboard" element={<Dashboard />} />
 
               <Route path="home" element={<Home />} />
+              <Route path="AddQuestion" element={<AddQuestions />} />
             </Route>
             {/*  */}
           </Route>

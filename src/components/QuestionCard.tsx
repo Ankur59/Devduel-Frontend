@@ -35,7 +35,7 @@ const QuestionCard = ({
     <div
       className={`w-[95%] max-h-max p-4 rounded-lg ${
         id % 2 === 0 ? "bg-[#1A1A1A]" : "bg-[#272727]"
-      } flex justify-between`}
+      } flex justify-between cursor-pointer`}
       onClick={() => navigate(`/problem/${title}`)}
     >
       <div className="gap-2 px-2 flex">

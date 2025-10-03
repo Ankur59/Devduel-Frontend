@@ -11,6 +11,7 @@ import { useInView } from "react-intersection-observer";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { FaStar } from "react-icons/fa";
 import FeatureCard from "../components/UpcomingCards/Cards";
+import BasicDateCalender from "../components/Calender/DateCalender";
 
 const Dashboard = () => {
   const {
@@ -81,75 +82,85 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5">
-      {/* The red div now has a fixed height and is part of the layout */}
-      <div className="w-[60%] gap-5 flex flex-col items-start min-h-fit ">
-        <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
-          <div>
-            <FaStar color="#FAC800" />
-          </div>
-          <div>Upcoming Features</div>
-        </div>
-        <div className="h-full w-full flex gap-5">
-          <FeatureCard
-            buttonLabel="Know more"
-            description="Join 1v1 arena to test your skills"
-            title="DSA Battles"
-          />
-          <FeatureCard
-            buttonLabel="Know more"
-            description="Analyze your code with AI and get suggestions"
-            title="AI Analyzer"
-          />
-        </div>
-      </div>
+    // Parent of the page things
+    <div className="flex flex-col min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5 ">
+      {/* Wrapper of all the things in the center */}
+      <div className="min-w-[50%] flex flex-col items-center justify-center min-h-[100vh] gap-5 border-l-gray-500 border-r-gray-500 border-l border-r">
+        {/*  */}
+        <div className="w-[100%] gap-5 flex flex-col  justify-center ">
+          <div className="w-[90%] px-4 py-2 flex flex-col gap-5">
+            {/*  */}
+            <div className="max-w-fit px-5 py-2 rounded-2xl  flex gap-2 items-center justify-center  text-[#d1cece] bg-[#313131] ">
+              <div>
+                <FaStar color="#FAC800" />
+              </div>
+              <div>Upcoming Features</div>
+            </div>
+            <div className="h-full w-full flex gap-5">
+              <FeatureCard
+                buttonLabel="Know more"
+                description="Join 1v1 arena to test your skills"
+                title="DSA Battles"
+              />
+              {/* <FeatureCard
+                buttonLabel="Know more"
+                description="Analyze your code with AI and get suggestions"
+                title="AI Analyzer"
+              /> */}
+            </div>
 
-      <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit ">
-        <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
-          <div>
-            <MdAutoGraph color="#59A849" />
+            {/*  */}
           </div>
-          <div>Weekly Performance</div>
         </div>
-      </div>
-      {/* This is the main content area that will scroll independently */}
-      <div className="flex-1 w-full flex items-center justify-center flex-col overflow-y-auto">
-        <div className="w-[60%] flex flex-col items-center min-h-fit">
-          <div className=" flex w-[95%] gap-2 border-b-2 px-2 py-2 border-b-[#2C2C2C]">
-            {filterData.map((item, idx) => (
-              <FilterButton
-                key={idx}
-                getter={filter}
-                setter={setFilter}
-                name={item.name}
-                logo={item.logo}
-                logocolor1={item.logocolor}
-              />
-            ))}
+
+        <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit ">
+          <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
+            <div>
+              <MdAutoGraph color="#59A849" />
+            </div>
+            <div>Weekly Performance</div>
           </div>
-          {loading ? (
-            <HashLoader color="white" />
-          ) : error ? (
-            <p className="text-red-400">
-              {error?.message || "An error occurred."}
-            </p>
-          ) : data ? (
-            data.map((item, idx) => (
-              <QuestionCard
-                key={idx}
-                acRate={item.acRate}
-                difficulty={item.difficulty}
-                id={idx}
-                number={item.questionId}
-                title={item.titleSlug}
-              />
-            ))
-          ) : (
-            <p>No data available.</p>
-          )}
         </div>
-        <div className="m-5" ref={ref}>
-          {/* <PropagateLoader color="white" size={10} /> Uncomment this later*/}
+        {/* This is the main content area that will scroll independently */}
+        <div className="flex-1 w-full flex items-center justify-center flex-col overflow-y-auto">
+          <div className="w-[60%] flex flex-col items-center min-h-fit">
+            <div className=" flex w-[95%] gap-2 border-b-2 px-2 py-2 border-b-[#2C2C2C]">
+              {filterData.map((item, idx) => (
+                <FilterButton
+                  key={idx}
+                  getter={filter}
+                  setter={setFilter}
+                  name={item.name}
+                  logo={item.logo}
+                  logocolor1={item.logocolor}
+                />
+              ))}
+            </div>
+
+            {loading ? (
+              <HashLoader color="white" />
+            ) : error ? (
+              <p className="text-red-400">
+                {error?.message || "An error occurred."}
+              </p>
+            ) : data ? (
+              data.map((item, idx) => (
+                <QuestionCard
+                  key={idx}
+                  acRate={item.acRate}
+                  difficulty={item.difficulty}
+                  id={idx}
+                  number={item.questionId}
+                  title={item.titleSlug}
+                />
+              ))
+            ) : (
+              <p>No data available.</p>
+            )}
+          </div>
+          <div className="m-5" ref={ref}>
+            {/* <PropagateLoader color="white" size={10} /> Uncomment this later*/}
+          </div>
         </div>
       </div>
     </div>
