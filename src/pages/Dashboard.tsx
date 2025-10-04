@@ -13,6 +13,7 @@ import { FaStar } from "react-icons/fa";
 import FeatureCard from "../components/UpcomingCards/Cards";
 import BasicDateCalender from "../components/Calender/DateCalender";
 import ModalComp from "../components/ListModal/Modal";
+import NewList from "@/components/NewListModal/NewListModal";
 
 const Dashboard = () => {
   const {
@@ -142,6 +143,8 @@ const Dashboard = () => {
         open={modalOpen}
         data={listNames}
       />
+
+      {/* <NewList /> */}
       {/* Wrapper of all the things in the center */}
       <button onClick={() => setModalOpen(true)}>Test Add</button>
       <div className="min-w-[70%] flex flex-col items-center justify-center min-h-[100vh] gap-5 ">
