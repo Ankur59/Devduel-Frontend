@@ -48,6 +48,12 @@ export default function SplitLayout() {
     topicsCovered: [],
     updatedAt: "",
   });
+  const [basicInfo, setBasicInfo] = useState({
+    difficulty: "",
+    title: "",
+    questionId: "",
+    tags: [],
+  });
 
   const [loading, setLoading] = useState(false);
   const [codeData, setCodeData] = useState({
@@ -102,7 +108,8 @@ export default function SplitLayout() {
           slug: id,
         },
       });
-      setData(response.data.data);
+      setData(response.data.data.Details);
+      setBasicInfo(response.data.data.BasicInfo);
     } catch (err) {
       console.log(err);
     } finally {
@@ -152,7 +159,11 @@ export default function SplitLayout() {
             cursor="col-resize"
             className="flex h-full"
           >
-            <ComponentA data={data.description} finalExec={finalExec} />
+            <ComponentA
+              data={data.description}
+              finalExec={finalExec}
+              basicInfo={basicInfo}
+            />
             {data.starterCode.length > 0 && (
               <ComponentB
                 preview={false}

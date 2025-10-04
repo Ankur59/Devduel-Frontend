@@ -100,7 +100,7 @@ const Dashboard = () => {
   };
   useEffect(() => {});
   useEffect(() => {
-    if (inView === true && requested === false) {
+    if (inView === true && requested === false && data.length > 0) {
       handleMoreLoading(filter);
     }
   }, [inView]); //for testing
@@ -128,9 +128,9 @@ const Dashboard = () => {
 
   return (
     // Parent of the page things
-    <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5">
+    <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5 ">
       {/* Wrapper of all the things in the center */}
-      <div className="min-w-[50%] flex flex-col items-center justify-center min-h-[100vh] gap-5 border-l-gray-500 border-r-gray-500 border-l border-r">
+      <div className="min-w-[70%] flex flex-col items-center justify-center min-h-[100vh] gap-5 ">
         {/*  */}
         <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
           <div className="w-[90%]  px-4 py-2 flex flex-col gap-5">
@@ -213,7 +213,7 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
-      <div className="max-w-[30%] min-h-[100vh] ">
+      <div className="max-w-[30%] h-full self-start">
         <BasicDateCalender
           handleMonthChange={debounceIt}
           highlightedDays={calendarStreak}

@@ -19,7 +19,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-
 .dark {
   /* Dark mode uses same tokens since we're designing for dark theme */
   --background: oklch(0.145 0 0);
@@ -134,7 +133,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-   --background: oklch(0.145 0 0); /* Dark background #1e1e1e */
+  --background: oklch(0.145 0 0); /* Dark background #1e1e1e */
   --foreground: oklch(0.985 0 0); /* White text */
   --card: oklch(0.205 0 0); /* Card background #2d2d2d */
   --card-foreground: oklch(0.985 0 0); /* Card text */
@@ -186,41 +185,37 @@ body {
   grid-column: 1 / -1; /* span full width */
   cursor: row-resize; /* horizontal resize cursor */
   height: 8px; /* thickness of gutter */
-  
 }
 
 .gutter-col {
   grid-column: 1 / -1; /* span full width */
   cursor: row-resize; /* horizontal resize cursor */
   height: 8px; /* thickness of gutter */
-
 }
 
 /* Example: first row gutter */
 .gutter-row-1 {
   grid-row: 2; /* position between row 1 and 2 */
   background-color: red;
-
 }
 .gutter-col-1 {
   grid-row: 2; /* position between row 1 and 2 */
   background-color: red;
-  
 }
 /* Column gutters (vertical resize) */
 
 .my-gutter {
   @apply bg-black;
   @apply cursor-ns-resize;
-  background-color:#0F0F0F;
+  background-color: #0f0f0f;
 }
 
 .question-description {
-  @apply h-[100%]
-  w-[98%]
+  @apply w-[98%]
   leading-8
   mx-5
-  my-10
+  mb-4
+
   text-white;
 }
 .question-description p {
@@ -354,6 +349,6 @@ button:hover .ql-stroke,
 .ql-code-block::after {
   content: "Block"; /* instead of {} */
   font-size: 12px;
-  
+
   font-weight: bold;
 }
