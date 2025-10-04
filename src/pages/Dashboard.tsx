@@ -1,5 +1,5 @@
 import QuestionCard from "../components/QuestionCard";
-import { HashLoader } from "react-spinners";
+import { PuffLoader } from "react-spinners";
 import { MdAutoGraph } from "react-icons/md";
 import useFetchQuestions from "../hooks/useFetchQuestions";
 import { useEffect, useRef, useState } from "react";
@@ -12,6 +12,7 @@ import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { FaStar } from "react-icons/fa";
 import FeatureCard from "../components/UpcomingCards/Cards";
 import BasicDateCalender from "../components/Calender/DateCalender";
+import ModalComp from "../components/ListModal/Modal";
 
 const Dashboard = () => {
   const {
@@ -23,6 +24,7 @@ const Dashboard = () => {
     setNextIndex,
     setData,
   } = useFetchQuestions();
+
   const axiosPrivate = useAxiosPrivate();
 
   const [filter, setFilter] = useState<string>("All Topics");
@@ -30,7 +32,12 @@ const Dashboard = () => {
   const [calenderLoading, setCalenderLoading] = useState(false);
   const timerId = useRef<number | null>(null);
   const [calendarStreak, setCalendarStreak] = useState([]);
+  const [modalOpen, setModalOpen] = useState(true);
+  const [listNames, setListNames] = useState(["No Lists Found"]);
 
+  useEffect(() => {
+    handleListNames();
+  }, []);
   useEffect(() => {
     handleGetQuestions(filter);
   }, [filter]);
@@ -73,12 +80,12 @@ const Dashboard = () => {
   };
 
   const debounceIt = debounceCalls(handleStreakCall, 1000);
+  // For lists names
+  const handleListNames = async () => {
+    const response = await axiosPrivate.get("/lists/getListNames");
+    setListNames(response.data.data);
+  };
 
-  // const handleMonthChange = (newMonth) => {
-  //   const date = newMonth.format("YYYY-MM-DD").split("-");
-  //   console.log("this is date", date);
-  //   handleStreakCall(date[0], date[1]);
-  // };
   const handleMoreLoading = (Topic: string) => {
     try {
       setRequested(true);
@@ -98,7 +105,6 @@ const Dashboard = () => {
       setRequested(false);
     }
   };
-  useEffect(() => {});
   useEffect(() => {
     if (inView === true && requested === false && data.length > 0) {
       handleMoreLoading(filter);
@@ -125,11 +131,19 @@ const Dashboard = () => {
       logocolor: "#6f42c1",
     },
   ];
-
+  const handleModalClose = () => {
+    setModalOpen(false);
+  };
   return (
     // Parent of the page things
     <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5 ">
+      <ModalComp
+        handleClose={handleModalClose}
+        open={modalOpen}
+        data={listNames}
+      />
       {/* Wrapper of all the things in the center */}
+      <button onClick={() => setModalOpen(true)}>Test Add</button>
       <div className="min-w-[70%] flex flex-col items-center justify-center min-h-[100vh] gap-5 ">
         {/*  */}
         <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
@@ -188,22 +202,40 @@ const Dashboard = () => {
             </div>
 
             {loading ? (
-              <HashLoader color="white" />
+              <div className="mt-4">
+                {" "}
+                <PuffLoader color="white" size={27} />
+              </div>
             ) : error ? (
               <p className="text-red-400">
                 {error?.message || "An error occurred."}
               </p>
             ) : data ? (
-              data.map((item, idx) => (
-                <QuestionCard
-                  key={idx}
-                  acRate={item.acRate}
-                  difficulty={item.difficulty}
-                  id={idx}
-                  number={item.questionId}
-                  title={item.titleSlug}
-                />
-              ))
+              <>
+                <div className="w-[95%] max-h-max p-4  bg-[#272727] flex justify-between cursor-pointer">
+                  <div className="gap-2 px-2 flex">
+                    <div>Id</div>
+                    <div>Title</div>
+                  </div>
+                  <div className="gap-5 px-2 flex">
+                    <div>Accuracy</div>
+                    <div className={` font-semibold`}>Level</div>
+                    <div className="cursor-pointer hover:bg-[gray] rounded-xl px-2">
+                      Add
+                    </div>
+                  </div>
+                </div>
+                {data.map((item, idx) => (
+                  <QuestionCard
+                    key={idx}
+                    acRate={item.acRate}
+                    difficulty={item.difficulty}
+                    id={idx}
+                    number={item.questionId}
+                    title={item.titleSlug}
+                  />
+                ))}
+              </>
             ) : (
               <p>No data available.</p>
             )}

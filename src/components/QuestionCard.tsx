@@ -1,5 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
+import { HiOutlineDotsHorizontal } from "react-icons/hi";
+import { MdFormatListBulletedAdd } from "react-icons/md";
+
 
 interface QuestionCardProps {
   number: string;
@@ -35,18 +38,29 @@ const QuestionCard = ({
     <div
       className={`w-[95%] max-h-max p-4 rounded-lg ${
         id % 2 === 0 ? "bg-[#1A1A1A]" : "bg-[#272727]"
-      } flex justify-between cursor-pointer`}
-      onClick={() => navigate(`/problem/${title}`)}
+      } flex justify-between `}
     >
       <div className="gap-2 px-2 flex">
         <div>{number}.</div>
-        <div>{title}</div>
+        <div
+          className="cursor-pointer"
+          onClick={() => navigate(`/problem/${title}`)}
+        >
+          {title}
+        </div>
       </div>
       <div className="gap-5 px-2 flex">
         <div>{accuracy}%</div>
         <div className={`${difficultyColor} font-semibold`}>
           {displayDifficulty}
         </div>
+
+        <button
+          className="cursor-pointer  rounded-xl px-2"
+          onClick={() => console.log("fff")}
+        >
+          <MdFormatListBulletedAdd color="#6ccb52" />
+        </button>
       </div>
     </div>
   );
