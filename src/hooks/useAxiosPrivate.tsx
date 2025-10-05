@@ -28,7 +28,7 @@ const useAxiosPrivate = () => {
           prevRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
           return axiosPrivate(prevRequest);
         }
-        Promise.reject(error);
+       return Promise.reject(error);
       }
     );
 

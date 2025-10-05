@@ -15,7 +15,7 @@ import FeatureCard from "../components/UpcomingCards/Cards";
 import BasicDateCalender from "../components/Calender/DateCalender";
 import ModalComp from "../components/ListModal/Modal";
 import NewModalComp from "../components/NewListModal/NewListModal";
-import { boolean } from "yup";
+
 import { AxiosError } from "axios";
 import { toast } from "react-toastify";
 interface newListProps {
@@ -42,12 +42,17 @@ const Dashboard = () => {
   const [calendarStreak, setCalendarStreak] = useState([]);
 
   // For Add to list modal
-  const [modalOpen, setModalOpen] = useState<boolean>(true);
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [listNames, setListNames] = useState(["No Lists Found"]);
+  const [addingListItem, setAddingItem] = useState(false);
+  const [selectedList, setSelectedList] = useState<string>("");
   //
+
+  const idRef = useRef<string | null>(null);
 
   // For new list modal
   const [newModalOpen, setNewModalOpen] = useState<boolean>(false);
+
   const [listInfo, setListInfo] = useState<newListProps>({
     title: "",
     description: "",
@@ -133,6 +138,7 @@ const Dashboard = () => {
       setRequested(false);
     }
   };
+
   useEffect(() => {
     if (inView === true && requested === false && data.length > 0) {
       handleMoreLoading(filter);
@@ -147,20 +153,18 @@ const Dashboard = () => {
         title: listInfo.title,
         description: listInfo.description,
       });
-      console.log(response.data.statusCode);
-      if (response.data.statusCode === 201) {
-        toast.success(response.data.message);
+      if (response?.data?.statusCode === 201) {
+        toast.success(response?.data?.message);
         setListInfo({ title: "", description: "" });
       }
     } catch (error) {
       if (error instanceof AxiosError) {
-        console.log("Error creating new list", error);
+        toast.error(error.response?.data.message || "cannot create list");
       }
     } finally {
       setListLoading(false);
     }
   };
-
 
   const filterData = [
     {
@@ -184,6 +188,30 @@ const Dashboard = () => {
   ];
   const handleModalClose = () => {
     setModalOpen(false);
+    idRef.current = null;
+    setSelectedList("");
+  };
+  const handleSendIdToList = (id: string) => {
+    idRef.current = id;
+    setModalOpen(true);
+  };
+  const handleNewListItem = async () => {
+    try {
+      setAddingItem(true);
+      const response = await axiosPrivate.post("/lists/addToList", {
+        listName: selectedList,
+        questionId: idRef.current,
+      });
+      if (response.data.statusCode === 200) {
+        toast.success(response.data.message);
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        toast.error(error.response?.data.message);
+      }
+    } finally {
+      setAddingItem(false);
+    }
   };
   return (
     // Parent of the page things
@@ -192,7 +220,11 @@ const Dashboard = () => {
         handleClose={handleModalClose}
         open={modalOpen}
         data={listNames}
+        setter={setSelectedList}
+        handleSubmit={handleNewListItem}
+        loading={addingListItem}
       />
+
       <NewModalComp
         open={newModalOpen}
         handleClose={() => setNewModalOpen(false)}
@@ -296,8 +328,10 @@ const Dashboard = () => {
                     acRate={item.acRate}
                     difficulty={item.difficulty}
                     id={idx}
+                    uniqueId={item._id}
                     number={item.questionId}
                     title={item.titleSlug}
+                    handleAddToList={handleSendIdToList}
                   />
                 ))}
               </>

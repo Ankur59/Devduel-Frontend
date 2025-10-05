@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type SetStateAction } from "react";
 import Modal from "@mui/material/Modal";
 import AddTolist from "./ModalContent/AddTolist";
 
@@ -6,9 +6,19 @@ interface ModalCompProps {
   open: boolean;
   handleClose: () => void;
   data: string[];
+  setter: React.Dispatch<SetStateAction<string>>;
+  handleSubmit: () => void;
+  loading: boolean;
 }
 
-const ModalComp: React.FC<ModalCompProps> = ({ open, handleClose, data }) => {
+const ModalComp: React.FC<ModalCompProps> = ({
+  open,
+  handleClose,
+  data,
+  setter,
+  handleSubmit,
+  loading,
+}) => {
   return (
     <Modal
       open={open}
@@ -17,7 +27,13 @@ const ModalComp: React.FC<ModalCompProps> = ({ open, handleClose, data }) => {
       aria-describedby="modal-modal-description"
       className="flex items-center justify-center"
     >
-      <AddTolist onclose={handleClose} data={data} />
+      <AddTolist
+        onclose={handleClose}
+        data={data}
+        handleSubmit={handleSubmit}
+        loading={loading}
+        setter={setter}
+      />
     </Modal>
   );
 };

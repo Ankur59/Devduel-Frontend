@@ -1,8 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
-import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import { MdFormatListBulletedAdd } from "react-icons/md";
-
 
 interface QuestionCardProps {
   number: string;
@@ -10,6 +8,8 @@ interface QuestionCardProps {
   acRate: number;
   difficulty: string;
   id: number;
+  uniqueId: string;
+  handleAddToList: (uniqueId: string) => void;
 }
 
 const QuestionCard = ({
@@ -18,12 +18,14 @@ const QuestionCard = ({
   title,
   acRate,
   difficulty,
+  uniqueId,
+  handleAddToList,
 }: QuestionCardProps) => {
   const { auth } = useAuth()!;
   // Conditionally format the difficulty string
   const displayDifficulty = difficulty === "Medium" ? "Med." : difficulty;
   const accuracy = acRate.toFixed(1);
-  console.log("this is auth", auth);
+  // console.log("this is auth", auth);
   // Determine the text color based on difficulty
   const difficultyColor =
     difficulty === "Hard"
@@ -57,7 +59,7 @@ const QuestionCard = ({
 
         <button
           className="cursor-pointer  rounded-xl px-2"
-          onClick={() => console.log("fff")}
+          onClick={() => handleAddToList(uniqueId)}
         >
           <MdFormatListBulletedAdd color="#6ccb52" />
         </button>
