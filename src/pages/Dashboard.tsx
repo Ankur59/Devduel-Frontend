@@ -18,6 +18,7 @@ import NewModalComp from "../components/NewListModal/NewListModal";
 
 import { AxiosError } from "axios";
 import { toast } from "react-toastify";
+import MyLists from "../components/ListsCard/ListCard";
 interface newListProps {
   title: string;
   description: string;
@@ -59,19 +60,39 @@ const Dashboard = () => {
   });
   const [listLoading, setListLoading] = useState<boolean>(false);
   //
+  const [listData, setListData] = useState([
+    {
+      title: "",
+      visiblity: "",
+      _id:""
+    },
+  ]);
 
   useEffect(() => {
     handleListNames();
+    handleAllList();
   }, []);
 
   useEffect(() => {
     handleGetQuestions(filter);
   }, [filter]);
 
+  const handleAllList = async () => {
+    try {
+      const response = await axiosPrivate.get("/lists/getAllList");
+      if (response.data.statusCode === 201) {
+        console.log("here", response.data);
+        setListData(response.data);
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        console.log("lklk", error);
+      }
+    }
+  };
   const { ref, inView } = useInView({
     threshold: 1,
   });
-
   const handleStreakCall = async (year: string, month: string) => {
     try {
       const response = await axiosPrivate.post("/streak/getStreakData", {
@@ -215,7 +236,7 @@ const Dashboard = () => {
   };
   return (
     // Parent of the page things
-    <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30 overflow-x-visible text-white items-center justify-center gap-5 ">
+    <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30  text-white items-center justify-center gap-5 ">
       <ModalComp
         handleClose={handleModalClose}
         open={modalOpen}
@@ -344,12 +365,18 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
-      <div className="hidden lg:flex max-w-[30%] h-full self-start">
-        <BasicDateCalender
-          handleMonthChange={debounceIt}
-          highlightedDays={calendarStreak}
-          loading={calenderLoading}
-        />
+      <div className="hidden lg:flex max-w-[30%] h-full self-start lg:flex-col gap-6 ">
+        <div className="bg-[#282828] rounded-xl">
+          <BasicDateCalender
+            handleMonthChange={debounceIt}
+            highlightedDays={calendarStreak}
+            loading={calenderLoading}
+          />
+        </div>
+        <div>
+          {" "}
+          <MyLists items={listData} />
+        </div>
       </div>
     </div>
   );
