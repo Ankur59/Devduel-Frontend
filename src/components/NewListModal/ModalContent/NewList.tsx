@@ -1,5 +1,6 @@
 import React, { type FormEvent, type SetStateAction } from "react";
 import { IoMdClose } from "react-icons/io";
+import { PuffLoader } from "react-spinners";
 interface fields {
   title: string;
   description: string;
@@ -8,9 +9,16 @@ interface newListProps {
   onClose: () => void;
   setter: React.Dispatch<SetStateAction<fields>>;
   getter: fields;
+  loading: boolean;
   handleSubmit: (e: FormEvent) => void;
 }
-const NewList = ({ onClose, setter, getter, handleSubmit }: newListProps) => {
+const NewList = ({
+  onClose,
+  setter,
+  getter,
+  handleSubmit,
+  loading,
+}: newListProps) => {
   return (
     <div className="px-3 w-100 py-3 bg-[#1A1A1A] rounded-xl border border-gray-500 gap-3 flex flex-col">
       <div className="w-full flex justify-between">
@@ -49,10 +57,13 @@ const NewList = ({ onClose, setter, getter, handleSubmit }: newListProps) => {
           />
         </div>
         <button
+          disabled={loading}
           type="submit"
-          className="w-full py-1 flex bg-[blue] items-center justify-center rounded"
+          className={`w-full py-1 flex ${
+            loading === true ? "bg-gray-600" : "bg-[blue]"
+          }  items-center justify-center rounded`}
         >
-          Create List
+          {loading ? <PuffLoader size={17} /> : "Create List"}
         </button>
       </form>
     </div>

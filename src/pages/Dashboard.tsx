@@ -17,6 +17,7 @@ import ModalComp from "../components/ListModal/Modal";
 import NewModalComp from "../components/NewListModal/NewListModal";
 import { boolean } from "yup";
 import { AxiosError } from "axios";
+import { toast } from "react-toastify";
 interface newListProps {
   title: string;
   description: string;
@@ -102,8 +103,15 @@ const Dashboard = () => {
   const debounceIt = debounceCalls(handleStreakCall, 1000);
   // For lists names
   const handleListNames = async () => {
-    const response = await axiosPrivate.get("/lists/getListNames");
-    setListNames(response.data.data);
+    try {
+      const response = await axiosPrivate.get("/lists/getListNames");
+      console.log("this are list names", response.data.message);
+      setListNames(response.data.message);
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        console.log("list name getting eror", error);
+      }
+    }
   };
 
   const handleMoreLoading = (Topic: string) => {
@@ -139,12 +147,21 @@ const Dashboard = () => {
         title: listInfo.title,
         description: listInfo.description,
       });
+      console.log(response.data.statusCode);
+      if (response.data.statusCode === 201) {
+        toast.success(response.data.message);
+        setListInfo({ title: "", description: "" });
+      }
     } catch (error) {
       if (error instanceof AxiosError) {
         console.log("Error creating new list", error);
       }
+    } finally {
+      setListLoading(false);
     }
   };
+
+
   const filterData = [
     {
       name: "All Topics",
@@ -182,6 +199,7 @@ const Dashboard = () => {
         getter={listInfo}
         setter={setListInfo}
         handleSubmit={handleNewListSubmit}
+        loading={listLoading}
       />
       {/* <NewList /> */}
       {/* Wrapper of all the things in the center */}
@@ -292,7 +310,7 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
-      <div className="max-w-[30%] h-full self-start">
+      <div className="hidden lg:flex max-w-[30%] h-full self-start">
         <BasicDateCalender
           handleMonthChange={debounceIt}
           highlightedDays={calendarStreak}

@@ -11,6 +11,7 @@ interface ModalCompProps {
   setter: React.Dispatch<SetStateAction<fields>>;
   getter: fields;
   handleSubmit: (e: FormEvent) => void;
+  loading: boolean;
 }
 
 const NewModalComp: React.FC<ModalCompProps> = ({
@@ -19,6 +20,7 @@ const NewModalComp: React.FC<ModalCompProps> = ({
   getter,
   setter,
   handleSubmit,
+  loading,
 }) => {
   return (
     <Modal
@@ -33,6 +35,7 @@ const NewModalComp: React.FC<ModalCompProps> = ({
         getter={getter}
         setter={setter}
         handleSubmit={handleSubmit}
+        loading={loading}
       />
     </Modal>
   );
