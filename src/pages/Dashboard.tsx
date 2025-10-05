@@ -2,8 +2,9 @@ import QuestionCard from "../components/QuestionCard";
 import { PuffLoader } from "react-spinners";
 import { MdAutoGraph } from "react-icons/md";
 import useFetchQuestions from "../hooks/useFetchQuestions";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import FilterButton from "../components/Buttons/FilterButton";
+import { FaPlus } from "react-icons/fa6";
 import { FaBoxArchive } from "react-icons/fa6";
 import { TbSortAscendingShapes } from "react-icons/tb";
 import { GrStorage } from "react-icons/gr";
@@ -13,8 +14,13 @@ import { FaStar } from "react-icons/fa";
 import FeatureCard from "../components/UpcomingCards/Cards";
 import BasicDateCalender from "../components/Calender/DateCalender";
 import ModalComp from "../components/ListModal/Modal";
-import NewList from "@/components/NewListModal/NewListModal";
-
+import NewModalComp from "../components/NewListModal/NewListModal";
+import { boolean } from "yup";
+import { AxiosError } from "axios";
+interface newListProps {
+  title: string;
+  description: string;
+}
 const Dashboard = () => {
   const {
     handleGetQuestions,
@@ -29,16 +35,29 @@ const Dashboard = () => {
   const axiosPrivate = useAxiosPrivate();
 
   const [filter, setFilter] = useState<string>("All Topics");
-  const [requested, setRequested] = useState(false);
-  const [calenderLoading, setCalenderLoading] = useState(false);
+  const [requested, setRequested] = useState<boolean>(false);
+  const [calenderLoading, setCalenderLoading] = useState<boolean>(false);
   const timerId = useRef<number | null>(null);
   const [calendarStreak, setCalendarStreak] = useState([]);
-  const [modalOpen, setModalOpen] = useState(true);
+
+  // For Add to list modal
+  const [modalOpen, setModalOpen] = useState<boolean>(true);
   const [listNames, setListNames] = useState(["No Lists Found"]);
+  //
+
+  // For new list modal
+  const [newModalOpen, setNewModalOpen] = useState<boolean>(false);
+  const [listInfo, setListInfo] = useState<newListProps>({
+    title: "",
+    description: "",
+  });
+  const [listLoading, setListLoading] = useState<boolean>(false);
+  //
 
   useEffect(() => {
     handleListNames();
   }, []);
+
   useEffect(() => {
     handleGetQuestions(filter);
   }, [filter]);
@@ -112,6 +131,20 @@ const Dashboard = () => {
     }
   }, [inView]); //for testing
 
+  const handleNewListSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    try {
+      setListLoading(true);
+      const response = await axiosPrivate.post("/lists/createList", {
+        title: listInfo.title,
+        description: listInfo.description,
+      });
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        console.log("Error creating new list", error);
+      }
+    }
+  };
   const filterData = [
     {
       name: "All Topics",
@@ -143,10 +176,21 @@ const Dashboard = () => {
         open={modalOpen}
         data={listNames}
       />
-
+      <NewModalComp
+        open={newModalOpen}
+        handleClose={() => setNewModalOpen(false)}
+        getter={listInfo}
+        setter={setListInfo}
+        handleSubmit={handleNewListSubmit}
+      />
       {/* <NewList /> */}
       {/* Wrapper of all the things in the center */}
-      <button onClick={() => setModalOpen(true)}>Test Add</button>
+      <button
+        onClick={() => setNewModalOpen(true)}
+        className="fixed right-15 bottom-10 px-2 py-2 rounded-full bg-[#3d7b55] cursor-pointer"
+      >
+        <FaPlus size={23} />
+      </button>
       <div className="min-w-[70%] flex flex-col items-center justify-center min-h-[100vh] gap-5 ">
         {/*  */}
         <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
