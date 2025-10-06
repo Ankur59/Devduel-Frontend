@@ -1,6 +1,5 @@
 import QuestionCard from "../components/QuestionCard";
 import { PuffLoader } from "react-spinners";
-import { MdAutoGraph } from "react-icons/md";
 import useFetchQuestions from "../hooks/useFetchQuestions";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import FilterButton from "../components/Buttons/FilterButton";
@@ -177,7 +176,6 @@ const Dashboard = () => {
       if (response?.data?.statusCode === 201) {
         toast.success(response?.data?.message);
         setListInfo({ title: "", description: "" });
-        
       }
     } catch (error) {
       if (error instanceof AxiosError) {
@@ -299,14 +297,7 @@ const Dashboard = () => {
         {/*  */}
         <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
           <div className="w-[90%]  px-4 py-2 flex flex-col gap-5">
-            <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit ">
-              <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
-                <div>
-                  <MdAutoGraph color="#59A849" />
-                </div>
-                <div>Weekly Performance</div>
-              </div>
-            </div>
+           
           </div>
         </div>
         {/*  */}
@@ -390,3 +381,27 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+
+
+
+
+
+
+
+
+
+
+ {
+   /* <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit "> */
+ }
+ {
+   /* <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
+                <div>
+                  <MdAutoGraph color="#59A849" />
+                </div>
+                <div>Weekly Performance</div>
+              </div> */
+ }
+ {
+   /* </div> */
+ }

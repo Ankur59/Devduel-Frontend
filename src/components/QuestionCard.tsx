@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import useAuth from "../hooks/useAuth";
 import { MdFormatListBulletedAdd } from "react-icons/md";
 
 interface QuestionCardProps {
@@ -9,7 +8,8 @@ interface QuestionCardProps {
   difficulty: string;
   id: number;
   uniqueId: string;
-  handleAddToList: (uniqueId: string) => void;
+  handleAddToList?: (uniqueId: string) => void;
+  isSolved?: boolean;
 }
 
 const QuestionCard = ({
@@ -20,8 +20,8 @@ const QuestionCard = ({
   difficulty,
   uniqueId,
   handleAddToList,
+  isSolved,
 }: QuestionCardProps) => {
-  const { auth } = useAuth()!;
   // Conditionally format the difficulty string
   const displayDifficulty = difficulty === "Medium" ? "Med." : difficulty;
   const accuracy = acRate.toFixed(1);
@@ -57,12 +57,14 @@ const QuestionCard = ({
           {displayDifficulty}
         </div>
 
-        <button
-          className="cursor-pointer  rounded-xl px-2"
-          onClick={() => handleAddToList(uniqueId)}
-        >
-          <MdFormatListBulletedAdd color="#6ccb52" />
-        </button>
+        {handleAddToList && (
+          <button
+            className="cursor-pointer  rounded-xl px-2"
+            onClick={() => handleAddToList(uniqueId)}
+          >
+            <MdFormatListBulletedAdd color="#6ccb52" />
+          </button>
+        )}
       </div>
     </div>
   );
