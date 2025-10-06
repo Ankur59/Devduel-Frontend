@@ -9,6 +9,7 @@ import {
   type PickersDayProps,
 } from "@mui/x-date-pickers/PickersDay";
 import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
+import { useEffect } from "react";
 
 dayjs.extend(isToday);
 
@@ -45,7 +46,12 @@ const BasicDateCalendar = ({
 }: calenderProps) => {
   const today = dayjs();
 
-  // Logic to disable all dates except today
+  console.log("this is today", today.format());
+
+  useEffect(() => {
+    const date = today.format().split("-");
+    handleMonthChange(date[0], date[1]);
+  }, []);
   const handleChange = (newMonth) => {
     const date = newMonth.format("YYYY-MM-DD").split("-");
     handleMonthChange(date[0], date[1]);

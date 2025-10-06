@@ -4,7 +4,7 @@ import { Lock, Globe } from "lucide-react";
 interface ListItem {
   _id: string;
   title: string;
-  visiblity: string;
+  visibility: string;
 }
 
 interface MyListsProps {
@@ -19,7 +19,7 @@ const MyLists: React.FC<MyListsProps> = ({ items }) => {
         {items.map((item, idx) => (
           <div
             key={idx}
-            className="flex items-center justify-between hover:bg-gray-700 p-3 rounded-lg cursor-pointer transition-colors"
+            className="flex items-center justify-between hover:bg-[#1A1A1A] p-3 rounded-lg cursor-pointer transition-colors"
           >
             <div className="flex items-center gap-3">
               <span className="text-xl">📄</span>
@@ -28,7 +28,7 @@ const MyLists: React.FC<MyListsProps> = ({ items }) => {
               </span>
             </div>
             <div className="text-gray-400">
-              {item.visiblity === "private" ? (
+              {item.visibility === "private" ? (
                 <Lock size={16} />
               ) : (
                 <Globe size={16} />

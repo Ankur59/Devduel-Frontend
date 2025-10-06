@@ -63,8 +63,8 @@ const Dashboard = () => {
   const [listData, setListData] = useState([
     {
       title: "",
-      visiblity: "",
-      _id:""
+      visibility: "",
+      _id: "",
     },
   ]);
 
@@ -81,8 +81,8 @@ const Dashboard = () => {
     try {
       const response = await axiosPrivate.get("/lists/getAllList");
       if (response.data.statusCode === 201) {
-        console.log("here", response.data);
-        setListData(response.data);
+        console.log("here", response.data.message);
+        setListData(response.data.message);
       }
     } catch (error) {
       if (error instanceof AxiosError) {
@@ -177,6 +177,7 @@ const Dashboard = () => {
       if (response?.data?.statusCode === 201) {
         toast.success(response?.data?.message);
         setListInfo({ title: "", description: "" });
+        
       }
     } catch (error) {
       if (error instanceof AxiosError) {
@@ -184,6 +185,7 @@ const Dashboard = () => {
       }
     } finally {
       setListLoading(false);
+      handleAllList();
     }
   };
 
@@ -234,6 +236,11 @@ const Dashboard = () => {
       setAddingItem(false);
     }
   };
+
+  const handleNewModalClose = () => {
+    setNewModalOpen(false);
+    setListInfo({ title: "", description: "" });
+  };
   return (
     // Parent of the page things
     <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30  text-white items-center justify-center gap-5 ">
@@ -248,7 +255,7 @@ const Dashboard = () => {
 
       <NewModalComp
         open={newModalOpen}
-        handleClose={() => setNewModalOpen(false)}
+        handleClose={handleNewModalClose}
         getter={listInfo}
         setter={setListInfo}
         handleSubmit={handleNewListSubmit}
