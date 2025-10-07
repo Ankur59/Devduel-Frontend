@@ -2,11 +2,12 @@ import QuestionCard from "../components/QuestionCard";
 import { PuffLoader } from "react-spinners";
 import useFetchQuestions from "../hooks/useFetchQuestions";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { RxLetterCaseUppercase } from "react-icons/rx";
+
+import { MdDataArray } from "react-icons/md";
 import FilterButton from "../components/Buttons/FilterButton";
 import { FaPlus } from "react-icons/fa6";
 import { FaBoxArchive } from "react-icons/fa6";
-import { TbSortAscendingShapes } from "react-icons/tb";
-import { GrStorage } from "react-icons/gr";
 import { useInView } from "react-intersection-observer";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { FaStar } from "react-icons/fa";
@@ -18,6 +19,8 @@ import NewModalComp from "../components/NewListModal/NewListModal";
 import { AxiosError } from "axios";
 import { toast } from "react-toastify";
 import MyLists from "../components/ListsCard/ListCard";
+import useQuestionLists from "@/hooks/useQuestionList";
+
 interface newListProps {
   title: string;
   description: string;
@@ -32,7 +35,8 @@ const Dashboard = () => {
     setNextIndex,
     setData,
   } = useFetchQuestions();
-
+  const { listNames, handleListNames, listData, handleAllList } =
+    useQuestionLists();
   const axiosPrivate = useAxiosPrivate();
 
   const [filter, setFilter] = useState<string>("All Topics");
@@ -43,7 +47,7 @@ const Dashboard = () => {
 
   // For Add to list modal
   const [modalOpen, setModalOpen] = useState<boolean>(false);
-  const [listNames, setListNames] = useState(["No Lists Found"]);
+  // const [listNames, setListNames] = useState(["No Lists Found"]);
   const [addingListItem, setAddingItem] = useState(false);
   const [selectedList, setSelectedList] = useState<string>("");
   //
@@ -59,36 +63,38 @@ const Dashboard = () => {
   });
   const [listLoading, setListLoading] = useState<boolean>(false);
   //
-  const [listData, setListData] = useState([
-    {
-      title: "",
-      visibility: "",
-      _id: "",
-    },
-  ]);
+  // const [listData, setListData] = useState([
+  //   {
+  //     title: "",
+  //     visibility: "",
+  //     _id: "",
+  //   },
+  // ]);
 
+  console.log("this is data", data);
   useEffect(() => {
     handleListNames();
     handleAllList();
   }, []);
 
   useEffect(() => {
+    console.log("called with this filter", filter);
     handleGetQuestions(filter);
   }, [filter]);
 
-  const handleAllList = async () => {
-    try {
-      const response = await axiosPrivate.get("/lists/getAllList");
-      if (response.data.statusCode === 201) {
-        console.log("here", response.data.message);
-        setListData(response.data.message);
-      }
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        console.log("lklk", error);
-      }
-    }
-  };
+  // const handleAllList = async () => {
+  //   try {
+  //     const response = await axiosPrivate.get("/lists/getAllList");
+  //     if (response.data.statusCode === 201) {
+  //       console.log("here", response.data.message);
+  //       setListData(response.data.message);
+  //     }
+  //   } catch (error) {
+  //     if (error instanceof AxiosError) {
+  //       console.log("lklk", error);
+  //     }
+  //   }
+  // };
   const { ref, inView } = useInView({
     threshold: 1,
   });
@@ -126,32 +132,31 @@ const Dashboard = () => {
   };
 
   const debounceIt = debounceCalls(handleStreakCall, 1000);
-  // For lists names
-  const handleListNames = async () => {
-    try {
-      const response = await axiosPrivate.get("/lists/getListNames");
-      console.log("this are list names", response.data.message);
-      setListNames(response.data.message);
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        console.log("list name getting eror", error);
-      }
-    }
-  };
 
-  const handleMoreLoading = (Topic: string) => {
+  // For lists names
+  // const handleListNames = async () => {
+  //   try {
+  //     const response = await axiosPrivate.get("/lists/getListNames");
+  //     setListNames(response.data.message);
+  //   } catch (error) {
+  //     if (error instanceof AxiosError) {
+  //       console.log("list name getting eror", error);
+  //     }
+  //   }
+  // };
+
+  const handleMoreLoading = async (Topic: string) => {
     try {
       setRequested(true);
-      setTimeout(async () => {
-        const response = await axiosPrivate.get("/questions/getallquestion", {
-          params: {
-            lastId: nextIndex,
-            ...(Topic !== "All Topics" ? { filter: filter } : {}),
-          },
-        });
-        setData((prev) => [...prev, ...response.data.data.questions]);
-        setNextIndex(response.data.data.nextId);
-      }, 1000);
+      const response = await axiosPrivate.get("/questions/getallquestion", {
+        params: {
+          lastId: nextIndex,
+          ...(Topic !== "All Topics" && { filter: filter }),
+        },
+      });
+      setData((prev) => [...prev, ...response.data.data.questions]);
+      setNextIndex(response.data.data.nextId);
+      // }, 1000);
     } catch (error) {
       console.log("ee", error);
     } finally {
@@ -195,14 +200,14 @@ const Dashboard = () => {
       logocolor: "#007bff",
     },
     {
-      name: "Algorithm",
-      logo: <TbSortAscendingShapes />,
+      name: "Arrays",
+      logo: <MdDataArray size={20} />,
       // A vibrant, energetic green
       logocolor: "#28a745",
     },
     {
-      name: "Database",
-      logo: <GrStorage />,
+      name: "Strings",
+      logo: <RxLetterCaseUppercase size={20} />,
       // A deep, trustworthy purple/indigo
       logocolor: "#6f42c1",
     },
@@ -296,9 +301,7 @@ const Dashboard = () => {
         </div>
         {/*  */}
         <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
-          <div className="w-[90%]  px-4 py-2 flex flex-col gap-5">
-           
-          </div>
+          <div className="w-[90%]  px-4 py-2 flex flex-col gap-5"></div>
         </div>
         {/*  */}
         {/* This is the main content area that will scroll independently */}
@@ -351,6 +354,7 @@ const Dashboard = () => {
                     number={item.questionId}
                     title={item.titleSlug}
                     handleAddToList={handleSendIdToList}
+                    isSolved={item.isSolved}
                   />
                 ))}
               </>
@@ -391,17 +395,26 @@ export default Dashboard;
 
 
 
- {
-   /* <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit "> */
- }
- {
-   /* <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
+
+
+
+
+
+
+
+
+
+{
+  /* <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit "> */
+}
+{
+  /* <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
                 <div>
                   <MdAutoGraph color="#59A849" />
                 </div>
                 <div>Weekly Performance</div>
               </div> */
- }
- {
-   /* </div> */
- }
+}
+{
+  /* </div> */
+}

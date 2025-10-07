@@ -16,7 +16,7 @@ const useFetchQuestions = () => {
       setLoading(true);
       const response = await axiosPrivate.get("/questions/getallquestion", {
         params: {
-          ...(filter !== "All Topics" ? { filter: filter } : {}),
+          ...(filter !== "All Topics" && { filter: filter }),
         },
       });
       setData(response.data.data.questions);

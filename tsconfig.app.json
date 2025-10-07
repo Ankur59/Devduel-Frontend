@@ -25,6 +25,7 @@
 
     /* Base URL and Paths for Module Resolution */
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": ["./src/*"]
     }

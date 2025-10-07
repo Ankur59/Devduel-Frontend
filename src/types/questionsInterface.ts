@@ -5,5 +5,6 @@ interface questionsdata {
   titleSlug: string;
   difficulty: string;
   acRate: number;
+  isSolved?: boolean;
 }
 export type { questionsdata };
