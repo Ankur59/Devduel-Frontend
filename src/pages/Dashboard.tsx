@@ -20,6 +20,7 @@ import { AxiosError } from "axios";
 import { toast } from "react-toastify";
 import MyLists from "../components/ListsCard/ListCard";
 import useQuestionLists from "@/hooks/useQuestionList";
+import useStreakCalender from "@/hooks/useStreakCalender";
 
 interface newListProps {
   title: string;
@@ -37,13 +38,19 @@ const Dashboard = () => {
   } = useFetchQuestions();
   const { listNames, handleListNames, listData, handleAllList } =
     useQuestionLists();
+  const {
+    handleStreakCall,
+    calendarStreak,
+    calenderLoading,
+    setCalendarLoading,
+  } = useStreakCalender();
+
   const axiosPrivate = useAxiosPrivate();
 
   const [filter, setFilter] = useState<string>("All Topics");
   const [requested, setRequested] = useState<boolean>(false);
-  const [calenderLoading, setCalenderLoading] = useState<boolean>(false);
+
   const timerId = useRef<number | null>(null);
-  const [calendarStreak, setCalendarStreak] = useState([]);
 
   // For Add to list modal
   const [modalOpen, setModalOpen] = useState<boolean>(false);
@@ -62,14 +69,6 @@ const Dashboard = () => {
     description: "",
   });
   const [listLoading, setListLoading] = useState<boolean>(false);
-  //
-  // const [listData, setListData] = useState([
-  //   {
-  //     title: "",
-  //     visibility: "",
-  //     _id: "",
-  //   },
-  // ]);
 
   console.log("this is data", data);
   useEffect(() => {
@@ -82,38 +81,25 @@ const Dashboard = () => {
     handleGetQuestions(filter);
   }, [filter]);
 
-  // const handleAllList = async () => {
-  //   try {
-  //     const response = await axiosPrivate.get("/lists/getAllList");
-  //     if (response.data.statusCode === 201) {
-  //       console.log("here", response.data.message);
-  //       setListData(response.data.message);
-  //     }
-  //   } catch (error) {
-  //     if (error instanceof AxiosError) {
-  //       console.log("lklk", error);
-  //     }
-  //   }
-  // };
   const { ref, inView } = useInView({
     threshold: 1,
   });
-  const handleStreakCall = async (year: string, month: string) => {
-    try {
-      const response = await axiosPrivate.post("/streak/getStreakData", {
-        year,
-        month,
-      });
-      const formatted = response.data.data?.streak?.map(
-        (item) => item.dayOfMonth
-      );
-      setCalendarStreak(formatted);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setCalenderLoading(false);
-    }
-  };
+  // const handleStreakCall = async (year: string, month: string) => {
+  //   try {
+  //     const response = await axiosPrivate.post("/streak/getStreakData", {
+  //       year,
+  //       month,
+  //     });
+  //     const formatted = response.data.data?.streak?.map(
+  //       (item) => item.dayOfMonth
+  //     );
+  //     setCalendarStreak(formatted);
+  //   } catch (error) {
+  //     console.log(error);
+  //   } finally {
+  //     setCalenderLoading(false);
+  //   }
+  // };
 
   const debounceCalls = (
     fn: (year: string, month: string) => Promise<void>,
@@ -123,7 +109,7 @@ const Dashboard = () => {
       if (timerId.current) {
         clearTimeout(timerId.current);
       }
-      setCalenderLoading(true);
+      setCalendarLoading(true);
       const newTimerId = window.setTimeout(() => {
         fn(...args);
       }, time);
@@ -132,18 +118,6 @@ const Dashboard = () => {
   };
 
   const debounceIt = debounceCalls(handleStreakCall, 1000);
-
-  // For lists names
-  // const handleListNames = async () => {
-  //   try {
-  //     const response = await axiosPrivate.get("/lists/getListNames");
-  //     setListNames(response.data.message);
-  //   } catch (error) {
-  //     if (error instanceof AxiosError) {
-  //       console.log("list name getting eror", error);
-  //     }
-  //   }
-  // };
 
   const handleMoreLoading = async (Topic: string) => {
     try {
@@ -385,24 +359,6 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 {
   /* <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit "> */
