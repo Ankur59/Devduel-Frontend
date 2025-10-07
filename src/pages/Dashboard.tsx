@@ -21,6 +21,7 @@ import { toast } from "react-toastify";
 import MyLists from "../components/ListsCard/ListCard";
 import useQuestionLists from "@/hooks/useQuestionList";
 import useStreakCalender from "@/hooks/useStreakCalender";
+import useDebounce from "@/hooks/useDebounce";
 
 interface newListProps {
   title: string;
@@ -42,15 +43,12 @@ const Dashboard = () => {
     handleStreakCall,
     calendarStreak,
     calenderLoading,
-    setCalendarLoading,
   } = useStreakCalender();
 
   const axiosPrivate = useAxiosPrivate();
-
+  const { debounceCalls } = useDebounce();
   const [filter, setFilter] = useState<string>("All Topics");
   const [requested, setRequested] = useState<boolean>(false);
-
-  const timerId = useRef<number | null>(null);
 
   // For Add to list modal
   const [modalOpen, setModalOpen] = useState<boolean>(false);
@@ -70,7 +68,6 @@ const Dashboard = () => {
   });
   const [listLoading, setListLoading] = useState<boolean>(false);
 
-  console.log("this is data", data);
   useEffect(() => {
     handleListNames();
     handleAllList();
@@ -84,38 +81,22 @@ const Dashboard = () => {
   const { ref, inView } = useInView({
     threshold: 1,
   });
-  // const handleStreakCall = async (year: string, month: string) => {
-  //   try {
-  //     const response = await axiosPrivate.post("/streak/getStreakData", {
-  //       year,
-  //       month,
-  //     });
-  //     const formatted = response.data.data?.streak?.map(
-  //       (item) => item.dayOfMonth
-  //     );
-  //     setCalendarStreak(formatted);
-  //   } catch (error) {
-  //     console.log(error);
-  //   } finally {
-  //     setCalenderLoading(false);
-  //   }
-  // };
 
-  const debounceCalls = (
-    fn: (year: string, month: string) => Promise<void>,
-    time: number
-  ) => {
-    return function (...args: Parameters<typeof fn>): void {
-      if (timerId.current) {
-        clearTimeout(timerId.current);
-      }
-      setCalendarLoading(true);
-      const newTimerId = window.setTimeout(() => {
-        fn(...args);
-      }, time);
-      timerId.current = newTimerId;
-    };
-  };
+  // const debounceCalls = (
+  //   fn: (year: string, month: string) => Promise<void>,
+  //   time: number
+  // ) => {
+  //   return function (...args: Parameters<typeof fn>): void {
+  //     if (timerId.current) {
+  //       clearTimeout(timerId.current);
+  //     }
+  //     setCalendarLoading(true);
+  //     const newTimerId = window.setTimeout(() => {
+  //       fn(...args);
+  //     }, time);
+  //     timerId.current = newTimerId;
+  //   };
+  // };
 
   const debounceIt = debounceCalls(handleStreakCall, 1000);
 
