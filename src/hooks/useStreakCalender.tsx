@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import useAxiosPrivate from "./useAxiosPrivate";
 
 const useStreakCalender = () => {
@@ -6,7 +6,6 @@ const useStreakCalender = () => {
 
   const [calenderLoading, setCalendarLoading] = useState<boolean>(false);
   const [calendarStreak, setCalendarStreak] = useState([]);
-
 
   const handleStreakCall = async (year: string, month: string) => {
     try {
@@ -25,6 +24,24 @@ const useStreakCalender = () => {
     }
   };
 
+  const timerId = useRef<number | null>(null);
+
+  const debounceCalls = (
+    fn: (year: string, month: string) => Promise<void>,
+    time: number
+  ) => {
+    return function (...args: Parameters<typeof fn>): void {
+      if (timerId.current) {
+        clearTimeout(timerId.current);
+      }
+      setCalendarLoading(true);
+      const newTimerId = window.setTimeout(() => {
+        fn(...args);
+      }, time);
+      timerId.current = newTimerId;
+    };
+  };
+  const debouncedStreakCall = debounceCalls(handleStreakCall, 1000);
 
   return {
     handleStreakCall,
@@ -32,6 +49,8 @@ const useStreakCalender = () => {
     setCalendarLoading,
     calendarStreak,
     setCalendarStreak,
+    debounceCalls,
+    debouncedStreakCall,
   };
 };
 

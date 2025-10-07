@@ -21,7 +21,6 @@ import { toast } from "react-toastify";
 import MyLists from "../components/ListsCard/ListCard";
 import useQuestionLists from "@/hooks/useQuestionList";
 import useStreakCalender from "@/hooks/useStreakCalender";
-import useDebounce from "@/hooks/useDebounce";
 
 interface newListProps {
   title: string;
@@ -37,16 +36,17 @@ const Dashboard = () => {
     setNextIndex,
     setData,
   } = useFetchQuestions();
+
   const { listNames, handleListNames, listData, handleAllList } =
     useQuestionLists();
-  const {
-    handleStreakCall,
-    calendarStreak,
-    calenderLoading,
-  } = useStreakCalender();
+
+  const { handleStreakCall, calendarStreak, debounceCalls, calenderLoading } =
+    useStreakCalender();
+
+  // const { } = useDebounce();
 
   const axiosPrivate = useAxiosPrivate();
-  const { debounceCalls } = useDebounce();
+
   const [filter, setFilter] = useState<string>("All Topics");
   const [requested, setRequested] = useState<boolean>(false);
 
@@ -81,22 +81,6 @@ const Dashboard = () => {
   const { ref, inView } = useInView({
     threshold: 1,
   });
-
-  // const debounceCalls = (
-  //   fn: (year: string, month: string) => Promise<void>,
-  //   time: number
-  // ) => {
-  //   return function (...args: Parameters<typeof fn>): void {
-  //     if (timerId.current) {
-  //       clearTimeout(timerId.current);
-  //     }
-  //     setCalendarLoading(true);
-  //     const newTimerId = window.setTimeout(() => {
-  //       fn(...args);
-  //     }, time);
-  //     timerId.current = newTimerId;
-  //   };
-  // };
 
   const debounceIt = debounceCalls(handleStreakCall, 1000);
 
@@ -199,6 +183,7 @@ const Dashboard = () => {
     setNewModalOpen(false);
     setListInfo({ title: "", description: "" });
   };
+
   return (
     // Parent of the page things
     <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30  text-white items-center justify-center gap-5 ">
