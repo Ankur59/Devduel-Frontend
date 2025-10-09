@@ -142,7 +142,7 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
               {basicInfo.isSolved ? "Solved" : "Not Solved"}
             </div>
           </div>
-          <div className="max-w-[900px] mx-5 flex items-center relative">
+          <div className="max-w-[900px] mx-5 flex items-center relative gap-3">
             <div
               className={`px-2 py-2 bg-[#1D1F20] text-white ${
                 basicInfo.difficulty === "Hard"
@@ -154,7 +154,7 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
             >
               {basicInfo.difficulty}
             </div>
-            <div onClick={() => scrollTo(companyRef)}>Company</div>
+            <div onClick={() => scrollTo(companyRef)}>Companies</div>
             <div onClick={() => scrollTo(topicsRef)}>Topics</div>
           </div>
 

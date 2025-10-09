@@ -41,7 +41,13 @@ export default function TestCases({
                   </p>
                   <div className="bg-[#3C3C3C] p-2 rounded hover:border hover:border-blue-500">
                     {(() => {
-                      const parsedValue = JSON.parse(item.value);
+                      let parsedValue;
+                      try {
+                        parsedValue = JSON.parse(item.value);
+                      } catch {
+                        parsedValue = item.value || "not found";
+                      }
+
                       if (Array.isArray(parsedValue)) {
                         return item.value;
                       } else if (

@@ -10,6 +10,7 @@ import LoadingScreen from "../components/Loading";
 import { NavigationBar } from "../components/ExecutionNavbar/Navigation";
 import { type TestResult } from "../components/ExecutionBottom/Testresult";
 import { type QuestionProp } from "../components/ComponentA";
+import { type codeTemplate } from "@/types/questionFormInterface";
 
 interface codeDataProp {
   languageId: number;
@@ -28,6 +29,7 @@ export default function SplitLayout() {
   });
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState<TestResult>();
+
   const [data, setData] = useState({
     _id: "",
     QuestionId: "",
@@ -49,21 +51,32 @@ export default function SplitLayout() {
     topicsCovered: [],
     updatedAt: "",
   });
+  const [codeTemplate, setCodeTemplate] = useState<codeTemplate>({
+    id: "javascript",
+    label: "loading",
+    // extension: LanguageSupport;
+    judge0Id: 63,
+    boilerPlate: "loading",
+  });
   const [basicInfo, setBasicInfo] = useState<QuestionProp>({
-    difficulty: "",
-    title: "",
-    questionId: "",
-    tags: [],
+    difficulty: "unknown",
+    title: "Not Found",
+    questionId: "0",
+    tags: ["Not found"],
     isSolved: false,
     companyTags: ["No tags"],
   });
-
   const [loading, setLoading] = useState(false);
+
   const [codeData, setCodeData] = useState({
     languageId: 63,
     label: "JavaScript (Node.js)",
-    code: data.solution.javascript || "",
+    code: "",
   });
+
+  useEffect(() => {
+    console.log("this is code data", codeData);
+  }, [codeData]);
 
   const handleRun = async () => {
     setLoading(true);
@@ -78,6 +91,7 @@ export default function SplitLayout() {
       console.log("shape of results", response.data.data);
       setresult(response.data.data);
       // console.log(typeof response.data.data);
+
       setsection("Testresult");
     } catch (error) {
       console.log(error);
@@ -89,7 +103,7 @@ export default function SplitLayout() {
     setLoading(true);
     try {
       const response = await axiosPrivate.post("/execute/submit", {
-        sourceCode: codeData.code,
+        sourceCode: data.solution.javascript,
         languageCode: codeData.languageId,
         questionId: data._id,
         label: codeData.label,
@@ -112,6 +126,11 @@ export default function SplitLayout() {
         },
       });
       setData(response.data.data.Details);
+      setCodeData((prev) => ({
+        ...prev,
+        code: response.data.data.Details.starterCode[0].boilerPlate,
+      }));
+      setCodeTemplate(response.data.data.Details.starterCode[0]);
       setBasicInfo(response.data.data.BasicInfo);
     } catch (err) {
       console.log(err);
@@ -170,8 +189,11 @@ export default function SplitLayout() {
             {data.starterCode.length > 0 && (
               <ComponentB
                 preview={false}
+                code={codeData.code}
                 data={data.starterCode}
                 setCodeData={setCodeData}
+                options={codeTemplate}
+                setoptions={setCodeTemplate}
               />
             )}
           </Split>
