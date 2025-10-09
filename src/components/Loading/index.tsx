@@ -1,4 +1,4 @@
-import { BarLoader, PuffLoader } from "react-spinners";
+import { PropagateLoader } from "react-spinners";
 
 const LoadingScreen = ({ loading }: { loading: boolean }) => {
   if (!loading) {
@@ -6,7 +6,7 @@ const LoadingScreen = ({ loading }: { loading: boolean }) => {
   }
   return (
     <div className="fixed inset-0 flex items-center justify-center backdrop-blur-md bg-black/30 z-50">
-      <PuffLoader color="#ffffff" size={6}/>
+      <PropagateLoader color="#ffffff" size={16} />
     </div>
   );
 };

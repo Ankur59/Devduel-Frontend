@@ -9,6 +9,7 @@ import Result from "./Result";
 import { MdLabel } from "react-icons/md";
 import Collapsible from "react-collapsible";
 import { FaBuilding } from "react-icons/fa";
+import Solution from "./Forms/Solution";
 interface params {
   id: number;
   param: string;
@@ -274,6 +275,8 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
       )}
 
       {finalExec && getCurrent === "Result" && <Result data={finalExec} />}
+
+      {getCurrent === "Solutions" && <Solution />}
 
       <div className="h-[5%] w-full bg-[#333333] rounded-b-3xl px-5 py-5"></div>
     </div>

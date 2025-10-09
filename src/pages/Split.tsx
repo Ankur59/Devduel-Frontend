@@ -141,11 +141,12 @@ export default function SplitLayout() {
     handleRequest();
   }, []);
 
-  if (loading === true) {
-    return <LoadingScreen loading={loading} />;
-  }
+  // if (loading === true) {
+  //   return <LoadingScreen loading={loading} />;
+  // }
   return (
     <>
+      {loading && <LoadingScreen loading={loading} />}
       <NavigationBar
         onPlayClick={() => handleRun()}
         onSubmitClick={() => handleSubmit()}
@@ -156,7 +157,7 @@ export default function SplitLayout() {
         <Split
           direction="vertical"
           sizes={[70, 30]}
-          minSize={60}
+          minSize={100}
           gutter={(_, direction) => {
             const el = document.createElement("div");
             el.className = `my-gutter ${direction}`;
@@ -170,7 +171,7 @@ export default function SplitLayout() {
           <Split
             direction="horizontal"
             sizes={[50, 50]}
-            minSize={100}
+            minSize={300}
             gutterSize={8}
             gutter={(_, direction) => {
               const el = document.createElement("div");
