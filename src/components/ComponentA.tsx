@@ -27,7 +27,7 @@ interface output {
   expected: string;
   function: string;
   got: string;
-  input: input[];
+  input: input;
   passed: number;
   total: number;
 }

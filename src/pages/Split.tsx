@@ -87,7 +87,6 @@ export default function SplitLayout() {
         questionId: data._id,
         label: codeData.label,
       });
-      // console.log("this is check this", response.data.data.stdout);
       console.log("shape of results", response.data.data);
       setresult(response.data.data);
       // console.log(typeof response.data.data);
@@ -103,7 +102,7 @@ export default function SplitLayout() {
     setLoading(true);
     try {
       const response = await axiosPrivate.post("/execute/submit", {
-        sourceCode: data.solution.javascript,
+        sourceCode: codeData.code,
         languageCode: codeData.languageId,
         questionId: data._id,
         label: codeData.label,
