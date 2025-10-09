@@ -9,6 +9,7 @@ import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import LoadingScreen from "../components/Loading";
 import { NavigationBar } from "../components/ExecutionNavbar/Navigation";
 import { type TestResult } from "../components/ExecutionBottom/Testresult";
+import { type QuestionProp } from "../components/ComponentA";
 
 interface codeDataProp {
   languageId: number;
@@ -48,11 +49,13 @@ export default function SplitLayout() {
     topicsCovered: [],
     updatedAt: "",
   });
-  const [basicInfo, setBasicInfo] = useState({
+  const [basicInfo, setBasicInfo] = useState<QuestionProp>({
     difficulty: "",
     title: "",
     questionId: "",
     tags: [],
+    isSolved: false,
+    companyTags: ["No tags"],
   });
 
   const [loading, setLoading] = useState(false);

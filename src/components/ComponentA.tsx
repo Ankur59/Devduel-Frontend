@@ -3,11 +3,12 @@ import { IoMdBook } from "react-icons/io";
 import { FaFlask } from "react-icons/fa6";
 import { FaClockRotateLeft } from "react-icons/fa6";
 import Descriptiontags from "./Descriptiontags";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { GrScorecard } from "react-icons/gr";
 import Result from "./Result";
 import { MdLabel } from "react-icons/md";
 import Collapsible from "react-collapsible";
+import { FaBuilding } from "react-icons/fa";
 interface params {
   id: number;
   param: string;
@@ -41,6 +42,8 @@ interface QuestionProp {
   title: string;
   questionId: string;
   tags: string[];
+  isSolved: boolean;
+  companyTags: string[];
 }
 interface compAProps {
   data: string;
@@ -50,7 +53,19 @@ interface compAProps {
 export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
   const [getCurrent, setCurrent] = useState("Description");
   const [topicsOpen, setTopicsOpen] = useState<boolean>(false);
+  const [companyOpen, setCompanyOpen] = useState(false);
 
+  const topicsRef = useRef<HTMLDivElement>(
+    null
+  ) as React.RefObject<HTMLDivElement>;
+
+  const companyRef = useRef<HTMLDivElement>(
+    null
+  ) as React.RefObject<HTMLDivElement>;
+
+  const scrollTo = (ref: React.RefObject<HTMLDivElement>) => {
+    ref.current?.scrollIntoView({ behavior: "smooth" });
+  };
   const value = [
     {
       name: "Description",
@@ -117,9 +132,15 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
           {/*  */}
           <div className="max-w-[900px] mx-5 flex justify-between items-center relative">
             <div className="font-bold text-2xl">
-              {basicInfo.questionId}.{basicInfo.title}
+              {basicInfo.questionId || 0}.{basicInfo.title || "Question title"}
             </div>
-            <div className="text-green-500">Solved</div>
+            <div
+              className={`${
+                basicInfo.isSolved === true ? "text-green-500" : "text-red-500"
+              }`}
+            >
+              {basicInfo.isSolved ? "Solved" : "Not Solved"}
+            </div>
           </div>
           <div className="max-w-[900px] mx-5 flex items-center relative">
             <div
@@ -133,26 +154,32 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
             >
               {basicInfo.difficulty}
             </div>
+            <div onClick={() => scrollTo(companyRef)}>Company</div>
+            <div onClick={() => scrollTo(topicsRef)}>Topics</div>
           </div>
 
           <div
             className="question-description max-w-[800px] max-h-fit w-full flex flex-col"
             dangerouslySetInnerHTML={{ __html: data }}
           />
+
           <Collapsible
-            open={true}
+            open={false}
             trigger={
-              <div className="flex items-center justify-between bg-[#2222323] max-w-[900px] px-2 py-1 rounded font-bold cursor-pointer mx-auto  border-t border-t-[#454545]">
+              <div
+                ref={topicsRef}
+                className="flex items-center  justify-between bg-[#2222323]  px-2 py-1 rounded font-bold cursor-pointer mx-auto  border-t border-t-[#454545]"
+              >
                 <span className="flex items-center gap-1">
                   <div>
                     <MdLabel />
                   </div>
-                  <div className="font-normal">Tags</div>
+                  <div className="font-normal">Topics</div>
                 </span>
 
                 <span
                   className={`transform transition-transform duration-300 ${
-                    topicsOpen ? "rotate-180" : "rotate-0"
+                    topicsOpen ? "rotate-0" : "rotate-180"
                   }`}
                 >
                   <svg
@@ -178,9 +205,68 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
             contentInnerClassName="gap-2 flex px-5 flex-wrap"
             transitionTime={150}
           >
-            <div>
+            <div className="flex gap-3">
               {basicInfo.tags.map((item, idx) => (
-                <div key={idx} className="text-gray-400 text-[">{item}</div>
+                <div
+                  key={idx}
+                  className="text-gray-200 bg-[#353535]  border border-[#6a7282] px-3 rounded-2xl"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+          </Collapsible>
+
+          <Collapsible
+            open={false}
+            trigger={
+              <div
+                ref={companyRef}
+                className="flex mt-2 items-center justify-between bg-[#2222323]  px-2 py-1 rounded font-bold cursor-pointer mx-auto  border-t border-t-[#454545] "
+              >
+                <span className="flex items-center gap-2">
+                  <div>
+                    <FaBuilding />
+                  </div>
+                  <div className="font-normal">Companies</div>
+                </span>
+
+                <span
+                  className={`transform transition-transform duration-300 ${
+                    companyOpen ? "rotate-0" : "rotate-180"
+                  }`}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1.3em"
+                    height="1.3em"
+                    fill="currentColor"
+                    className="origin-center transition-transform rotate-180"
+                    data-darkreader-inline-fill=""
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.293 9.293a1 1 0 111.414 1.414l-5 5a1 1 0 01-1.414 0l-5-5a1 1 0 011.414-1.414L12 13.586l4.293-4.293z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                </span>
+              </div>
+            }
+            onOpen={() => setCompanyOpen(true)}
+            onClose={() => setCompanyOpen(false)}
+            contentInnerClassName="gap-2 flex px-5 flex-wrap"
+            transitionTime={150}
+          >
+            <div className="flex gap-3">
+              {basicInfo.companyTags.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="text-gray-200 bg-[#353535]  border border-[#6a7282] px-3 rounded-2xl"
+                >
+                  {item}
+                </div>
               ))}
             </div>
           </Collapsible>
@@ -194,4 +280,4 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
   );
 }
 
-export type { finalExec };
+export type { finalExec, QuestionProp };
