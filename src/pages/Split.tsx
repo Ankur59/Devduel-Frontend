@@ -141,12 +141,13 @@ export default function SplitLayout() {
     handleRequest();
   }, []);
 
-  // if (loading === true) {
-  //   return <LoadingScreen loading={loading} />;
-  // }
+  // if using loading in return then the component b is taking more space and gutter is not appearing solve it
+  if (loading === true) {
+    return <LoadingScreen loading={loading} />;
+  }
   return (
     <>
-      {loading && <LoadingScreen loading={loading} />}
+      {/* {loading && <LoadingScreen loading={loading} />} */}
       <NavigationBar
         onPlayClick={() => handleRun()}
         onSubmitClick={() => handleSubmit()}
@@ -171,7 +172,7 @@ export default function SplitLayout() {
           <Split
             direction="horizontal"
             sizes={[50, 50]}
-            minSize={300}
+            minSize={50}
             gutterSize={8}
             gutter={(_, direction) => {
               const el = document.createElement("div");
@@ -179,12 +180,13 @@ export default function SplitLayout() {
               return el;
             }}
             cursor="col-resize"
-            className="flex h-full"
+            className="flex h-full "
           >
             <ComponentA
               data={data.description}
               finalExec={finalExec}
               basicInfo={basicInfo}
+              solutions={data.solution}
             />
             {data.starterCode.length > 0 && (
               <ComponentB

@@ -290,7 +290,7 @@ body {
 }
 
 /* Example: Styling on hover or active state */
-/* Don't mess with any of these styles with backup */
+/* Don't mess with any of these styles without backup */
 .ql-toolbar .ql-stroke {
   fill: none;
   stroke: #fff !important;

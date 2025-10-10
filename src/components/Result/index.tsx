@@ -3,7 +3,7 @@ interface ResultProps {
   data: finalExec | string;
 }
 const Result = ({ data }: ResultProps) => {
-  console.log("coming", data);
+  // console.log("coming", data);
   return (
     <div className="h-full w-full min-w-2.5 justify-center bg-[#262626]  px-10 overflow-y-scroll overflow-x-hidden py-[15px]">
       {typeof data != "string" && data.output.length === 0 && (

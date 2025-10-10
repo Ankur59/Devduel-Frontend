@@ -9,7 +9,8 @@ import Result from "./Result";
 import { MdLabel } from "react-icons/md";
 import Collapsible from "react-collapsible";
 import { FaBuilding } from "react-icons/fa";
-import Solution from "./Forms/Solution";
+import Editorial from "./Editorial";
+import CodeSolution, { type solution } from "./Solutions";
 interface params {
   id: number;
   param: string;
@@ -50,8 +51,14 @@ interface compAProps {
   data: string;
   finalExec?: finalExec;
   basicInfo: QuestionProp;
+  solutions: solution;
 }
-export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
+export default function ComponentA({
+  data,
+  finalExec,
+  basicInfo,
+  solutions,
+}: compAProps) {
   const [getCurrent, setCurrent] = useState("Description");
   const [topicsOpen, setTopicsOpen] = useState<boolean>(false);
   const [companyOpen, setCompanyOpen] = useState(false);
@@ -129,7 +136,7 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
       </div>
 
       {getCurrent === "Description" && (
-        <div className="h-[90%] w-full flex gap-2 bg-[#222323] text-white px-1 overflow-y-scroll overflow-x-hidden py-[15px] flex-col">
+        <div className="h-[95%] w-full flex gap-2 bg-[#222323] text-white px-1 overflow-y-scroll overflow-x-hidden py-[15px] flex-col">
           {/*  */}
           <div className="max-w-[900px] mx-5 flex justify-between items-center relative">
             <div className="font-bold text-2xl">
@@ -275,10 +282,11 @@ export default function ComponentA({ data, finalExec, basicInfo }: compAProps) {
       )}
 
       {finalExec && getCurrent === "Result" && <Result data={finalExec} />}
-
-      {getCurrent === "Solutions" && <Solution />}
-
-      <div className="h-[5%] w-full bg-[#333333] rounded-b-3xl px-5 py-5"></div>
+      {getCurrent === "Editorial" && <Editorial />}
+      {/* Here give the new solution component or use this solution component */}
+      {getCurrent === "Solutions" && <CodeSolution data={solutions} />}
+      {/* 
+      <div className="h-[5%] w-full bg-[#333333] rounded-b-3xl px-5 py-5"></div> */}
     </div>
   );
 }
