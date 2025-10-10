@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type SetStateAction } from "react";
+import React, { useEffect, type SetStateAction } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";

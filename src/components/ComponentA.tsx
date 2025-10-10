@@ -3,7 +3,7 @@ import { IoMdBook } from "react-icons/io";
 import { FaFlask } from "react-icons/fa6";
 import { FaClockRotateLeft } from "react-icons/fa6";
 import Descriptiontags from "./Descriptiontags";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GrScorecard } from "react-icons/gr";
 import Result from "./Result";
 import { MdLabel } from "react-icons/md";
@@ -11,6 +11,7 @@ import Collapsible from "react-collapsible";
 import { FaBuilding } from "react-icons/fa";
 import Editorial from "./Editorial";
 import CodeSolution, { type solution } from "./Solutions";
+import Submissions, { type submissionData } from "./Submissions/Submissions";
 interface params {
   id: number;
   param: string;
@@ -52,17 +53,21 @@ interface compAProps {
   finalExec?: finalExec;
   basicInfo: QuestionProp;
   solutions: solution;
+  questionId: string;
 }
 export default function ComponentA({
   data,
   finalExec,
   basicInfo,
   solutions,
+  questionId,
 }: compAProps) {
   const [getCurrent, setCurrent] = useState("Description");
   const [topicsOpen, setTopicsOpen] = useState<boolean>(false);
   const [companyOpen, setCompanyOpen] = useState(false);
-
+  const [submissionInfo, setSubmissionInfo] = useState<submissionData[] | null>(
+    null
+  );
   const topicsRef = useRef<HTMLDivElement>(
     null
   ) as React.RefObject<HTMLDivElement>;
@@ -116,7 +121,9 @@ export default function ComponentA({
       logoColor2: "text-gray-600",
     },
   ];
-
+  useEffect(() => {
+    console.log("fffff", questionId);
+  }, [questionId]);
   return (
     <div className="h-full w-full border border-gray-500 rounded-3xl overflow-hidden">
       <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
@@ -285,8 +292,13 @@ export default function ComponentA({
       {getCurrent === "Editorial" && <Editorial />}
       {/* Here give the new solution component or use this solution component */}
       {getCurrent === "Solutions" && <CodeSolution data={solutions} />}
-      {/* 
-      <div className="h-[5%] w-full bg-[#333333] rounded-b-3xl px-5 py-5"></div> */}
+      {getCurrent === "Submission" && (
+        <Submissions
+          questionId={questionId}
+          getter={submissionInfo}
+          setter={setSubmissionInfo}
+        />
+      )}
     </div>
   );
 }

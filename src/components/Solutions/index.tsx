@@ -69,7 +69,7 @@ const CodeSolution = ({ data }: solutionProps) => {
     "&.cm-editor.cm-focused": { outline: "none" }, // remove blue focus outline
   });
   return (
-    <div className="px-3 py-2 h-[90%] flex flex-col overflow-y-scroll bg-[#222323]">
+    <div className="px-3 py-2 h-[95%] flex flex-col overflow-y-scroll bg-[#222323]">
       <div className="h-full px-2 py-2 max-w-fit max-h-fit flex items-start gap-2">
         <LangChip
           label="Javascript"

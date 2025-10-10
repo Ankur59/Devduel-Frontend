@@ -67,7 +67,7 @@ export default function SplitLayout() {
     companyTags: ["No tags"],
   });
   const [loading, setLoading] = useState(false);
-
+  console.log("this is id", data._id);
   const [codeData, setCodeData] = useState({
     languageId: 63,
     label: "JavaScript (Node.js)",
@@ -84,7 +84,7 @@ export default function SplitLayout() {
       const response = await axiosPrivate.post("/execute/runcode", {
         sourceCode: codeData.code,
         languageCode: codeData.languageId,
-        questionId: data._id,
+        questionId: data.QuestionId,
         label: codeData.label,
       });
       console.log("shape of results", response.data.data);
@@ -104,7 +104,7 @@ export default function SplitLayout() {
       const response = await axiosPrivate.post("/execute/submit", {
         sourceCode: codeData.code,
         languageCode: codeData.languageId,
-        questionId: data._id,
+        questionId: data.QuestionId,
         label: codeData.label,
       });
 
@@ -187,6 +187,7 @@ export default function SplitLayout() {
               finalExec={finalExec}
               basicInfo={basicInfo}
               solutions={data.solution}
+              questionId={data.QuestionId}
             />
             {data.starterCode.length > 0 && (
               <ComponentB
