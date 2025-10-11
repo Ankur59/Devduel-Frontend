@@ -1,13 +1,13 @@
 import useAxiosPrivate from "@/hooks/useAxiosPrivate";
 import { AxiosError } from "axios";
 import React, { useEffect, type SetStateAction } from "react";
-import SubmissionsCard from "./SubmissionsCard";
+import SubmissionsCard from "./SubmissionsCards";
 
 interface submissionData {
   timeTaken: string;
   memoryUsed: string;
   language: string;
-  isPassed: true;
+  isPassed: boolean;
   createdAt: string;
 }
 
@@ -19,9 +19,9 @@ interface SubmissionProps {
 const Submissions = ({ questionId, setter, getter }: SubmissionProps) => {
   const axiosPrivate = useAxiosPrivate();
 
-  useEffect(() => {
-    console.log("seeeeee", questionId);
-  }, [questionId]);
+  // useEffect(() => {
+  //   console.log("seeeeee", questionId);
+  // }, [questionId]);
 
   useEffect(() => {
     const handleGetSubmission = async () => {
@@ -34,7 +34,6 @@ const Submissions = ({ questionId, setter, getter }: SubmissionProps) => {
             },
           }
         );
-        console.log(response.data.message.submissions);
         setter(response.data.message.submissions);
       } catch (error) {
         if (error instanceof AxiosError) {
