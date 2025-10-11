@@ -1,3 +1,4 @@
+import { axiosPrivate } from "@/api/axios";
 import ActivityCalendar from "react-activity-calendar";
 const year = 2025;
 // Helper function to generate random data for a full year
@@ -5,13 +6,13 @@ const generateRandomData = () => {
   const data = [];
   const year = 2025; // You can change the year here
   const startDate = new Date(year, 0, 1); // January 1st of the specified year
-  const endDate = new Date(year, 11, 31); // December 31st of the specified year
+  const endDate = new Date(year, 9, 31); // December 31st of the specified year
 
   for (let d = startDate; d <= endDate; d.setDate(d.getDate() + 1)) {
     const dateString = d.toISOString().split("T")[0];
     const count = Math.floor(Math.random() * 10); // Random activity count between 0 and 9
     let level;
-
+    console.log("this is count", data);
     // Determine the level based on the count
     if (count === 0) {
       level = 0;
@@ -36,6 +37,18 @@ const generateRandomData = () => {
 
 export default function Calendar() {
   const data = generateRandomData();
+
+  const handleGetActivities = () => {
+    try {
+      const response = axiosPrivate.get("/activity/getAllActivity",{
+        params: {
+          year: year,
+        },
+      });
+    } catch (error) {
+      if (error instanceof Error) console.log(error.message);
+    }
+  };
 
   return (
     <div className="p-2 rounded-2xl bg-[#282828] ">

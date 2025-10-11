@@ -76,9 +76,10 @@ const Profile = () => {
         <Skills />
       </div>
       {/* Container for the second ProfileCard */}
-      <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5">
+      <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5 ">
         <RadialBar />
-        <Calender /> <Section />
+        <Calender /> 
+        <Section />
       </div>
     </div>
   );

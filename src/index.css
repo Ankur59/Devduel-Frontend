@@ -352,3 +352,36 @@ button:hover .ql-stroke,
 
   font-weight: bold;
 }
+
+
+
+/* Activity calender styles */
+.my-calendar rect {
+  stroke: #fff; /* border between squares */
+  stroke-width: 1px;
+  transition: transform 0.2s;
+ padding: 2px;
+ 
+}
+
+.my-calendar rect:hover {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.my-calendar .react-activity-calendar-label-month {
+  font-weight: bold;
+  color: #555;
+}
+
+.my-calendar .react-activity-calendar-label-weekday {
+  font-size: 0.7rem;
+  color: #888;
+}
+.my-calendar g[data-month] {
+  transform: translateX(8px);
+}
+
+.my-calendar g[data-month]:first-child {
+  transform: translateX(0); /* don't shift the first month */
+}
