@@ -1,63 +1,105 @@
-import { axiosPrivate } from "@/api/axios";
 import ActivityCalendar from "react-activity-calendar";
-const year = 2025;
-// Helper function to generate random data for a full year
-const generateRandomData = () => {
-  const data = [];
-  const year = 2025; // You can change the year here
-  const startDate = new Date(year, 0, 1); // January 1st of the specified year
-  const endDate = new Date(year, 9, 31); // December 31st of the specified year
+import { Tooltip as MuiTooltip } from "@mui/material";
+import { Dropdown } from "primereact/dropdown";
+import { useEffect } from "react";
+import useAxiosPrivate from "@/hooks/useAxiosPrivate";
 
-  for (let d = startDate; d <= endDate; d.setDate(d.getDate() + 1)) {
-    const dateString = d.toISOString().split("T")[0];
-    const count = Math.floor(Math.random() * 10); // Random activity count between 0 and 9
-    let level;
-    console.log("this is count", data);
-    // Determine the level based on the count
-    if (count === 0) {
-      level = 0;
-    } else if (count > 0 && count <= 2) {
-      level = 1;
-    } else if (count > 2 && count <= 5) {
-      level = 2;
-    } else if (count > 5 && count <= 8) {
-      level = 3;
-    } else {
-      level = 4;
+export default function Calendar({
+  year,
+  selectedYear,
+  setSelectedYear,
+  fullActivity,
+  setFullactivity,
+}) {
+  const axiosPrivate = useAxiosPrivate();
+  const generateRandomData = async (year: number) => {
+    const startDate = new Date(year, 0, 1);
+    const endDate = new Date(year, 11, 1);
+    const streakData = await handleGetActivities();
+    console.log("please show this in console", streakData);
+    const data = [];
+    for (
+      let d = startDate;
+      d <= endDate;
+      d = new Date(d.getFullYear(), d.getMonth() + 1, 1)
+    ) {
+      const endDate = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+
+      data.push({
+        date: d.toISOString().split("T")[0],
+        count: 0,
+        level: 0,
+      });
+      data.push({
+        date: endDate.toISOString().split("T")[0],
+        count: 0,
+        level: 0,
+      });
+      console.log(d < endDate);
     }
+    const final = [...data, ...streakData];
+    console.log("this is final", data);
+    console.log("this is streakdata", streakData);
+    return final;
+  };
 
-    data.push({
-      date: dateString,
-      count: count,
-      level: level,
-    });
-  }
-  return data;
-};
-
-export default function Calendar() {
-  const data = generateRandomData();
-
-  const handleGetActivities = () => {
+  const handleGetActivities = async () => {
     try {
-      const response = axiosPrivate.get("/activity/getAllActivity",{
+      const response = await axiosPrivate.get("/activity/getAllActivity", {
         params: {
-          year: year,
+          year: selectedYear.year,
         },
       });
+      // console.log(response.data.message.data);
+      if (response.status === 200) return response.data.message.data;
+      else {
+        return [];
+      }
     } catch (error) {
-      if (error instanceof Error) console.log(error.message);
+      if (error instanceof Error) {
+        console.log(error.message);
+        return [];
+      }
     }
   };
 
+  useEffect(() => {
+    console.log(selectedYear);
+    const handleFinalCall = async () => {
+      setFullactivity(await generateRandomData(selectedYear.year));
+    };
+    handleFinalCall();
+    handleGetActivities();
+  }, [selectedYear]);
+
   return (
     <div className="p-2 rounded-2xl bg-[#282828] ">
+      <Dropdown
+        options={year}
+        value={selectedYear}
+        optionLabel="year"
+        placeholder="2025"
+        onChange={(e) => setSelectedYear(e.value)}
+        className="gap-2 px-2 py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded"
+        panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"
+      />
+
       <ActivityCalendar
-        data={data}
+        data={fullActivity}
+        loading={fullActivity.length > 0 ? false : true}
         theme={{
           light: ["#ebedf0", "#c6e48b", "#7bc96f", "#239a3b", "#196127"],
-          dark: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
+          dark: ["#3d3d3d", "#0e4429", "#006d32", "#26a641", "#39d353"],
         }}
+        blockRadius={3}
+        blockMargin={5}
+        renderBlock={(block, activity) => (
+          <MuiTooltip
+            title={`${activity.count} activities on ${activity.date}`}
+          >
+            {block}
+          </MuiTooltip>
+        )}
         labels={{
           months: [
             "Jan",
@@ -85,3 +127,21 @@ export default function Calendar() {
     </div>
   );
 }
+
+// const handleGetActivities = async () => {
+//   try {
+//     const response = await axiosPrivate.get("/activity/getAllActivity", {
+//       params: {
+//         year: year,
+//         day: "",
+//         month: "",
+//       },
+//     });
+//     console.log(response);
+//   } catch (error) {
+//     if (error instanceof Error) console.log(error.message);
+//   }
+// };
+// useEffect(() => {
+//   handleGetActivities();
+// }, []);

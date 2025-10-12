@@ -74,9 +74,9 @@ export default function SplitLayout() {
     code: "",
   });
 
-  useEffect(() => {
-    console.log("this is code data", codeData);
-  }, [codeData]);
+  // useEffect(() => {
+  //   console.log("this is code data", codeData);
+  // }, [codeData]);
 
   const handleRun = async () => {
     setLoading(true);

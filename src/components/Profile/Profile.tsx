@@ -15,8 +15,12 @@ import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProfile } from "../../services/profileService";
 import LoadingScreen from "../Loading";
+import { useState } from "react";
 
 const Profile = () => {
+  const [years] = useState([{ year: 2025 }, { year: 1978 }]);
+  const [selectedYear, setSelectedYear] = useState({ year: 2025 });
+  const [fullActivity, setFullactivity] = useState([]);
   const axiosPrivate = useAxiosPrivate();
 
   const { data, isLoading } = useQuery({
@@ -62,7 +66,7 @@ const Profile = () => {
   return (
     <div className="w-[90%] min-w-[301px] lg:w-[70%] gap-2 min-h-screen flex flex-col lg:grid  lg:grid-cols-[2fr_3fr] p-2 self-start">
       {/* Container for the first ProfileCard */}
-      <LoadingScreen loading={isLoading} />
+      {/* <LoadingScreen loading={isLoading} /> */}
       <div className="bg-[#282828] rounded-2xl p-2">
         {/* ProfileCard will determine this div's height */}
 
@@ -78,7 +82,13 @@ const Profile = () => {
       {/* Container for the second ProfileCard */}
       <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5 ">
         <RadialBar />
-        <Calender /> 
+        <Calender
+          year={years}
+          selectedYear={selectedYear}
+          setSelectedYear={setSelectedYear}
+          fullActivity={fullActivity}
+          setFullactivity={setFullactivity}
+        />
         <Section />
       </div>
     </div>
