@@ -4,6 +4,18 @@ import { Dropdown } from "primereact/dropdown";
 import { useEffect } from "react";
 import useAxiosPrivate from "@/hooks/useAxiosPrivate";
 
+// Utility function to get YYYY-MM-DD string using LOCAL date components
+// This prevents the date from rolling back when converting from UTC+05:30 to UTC.
+const getLocalDateString = (date) => {
+  // Get the local year, month, and day
+  const year = date.getFullYear();
+  // getMonth() is 0-indexed (Jan=0, Feb=1, etc.), so add 1
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
 export default function Calendar({
   year,
   selectedYear,
@@ -12,35 +24,58 @@ export default function Calendar({
   setFullactivity,
 }) {
   const axiosPrivate = useAxiosPrivate();
+
   const generateRandomData = async (year: number) => {
     const startDate = new Date(year, 0, 1);
     const endDate = new Date(year, 11, 1);
+
     const streakData = await handleGetActivities();
-    console.log("please show this in console", streakData);
+    const groupedData = streakData.reduce((acc, item) => {
+      const date = new Date(item.date);
+      const month = date.getMonth();
+
+      if (!acc[month]) acc[month] = [];
+      acc[month].push(item);
+      return acc;
+    }, {});
+    console.log("this is grouped data", groupedData);
     const data = [];
+
     for (
       let d = startDate;
       d <= endDate;
       d = new Date(d.getFullYear(), d.getMonth() + 1, 1)
     ) {
-      const endDate = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+      const endOfMonthDate = new Date(d.getFullYear(), d.getMonth() + 1, 0);
 
+      const startDateString = getLocalDateString(d);
+      const endDateString = getLocalDateString(endOfMonthDate);
       data.push({
-        date: d.toISOString().split("T")[0],
+        date: startDateString,
         count: 0,
         level: 0,
       });
       data.push({
-        date: endDate.toISOString().split("T")[0],
+        date: endDateString,
         count: 0,
         level: 0,
       });
-      console.log(d < endDate);
     }
+    if (groupedData.length !== 0) {
+      data.map((item, idx) => {
+        const existInGroup = groupedData[idx * 2];
+        console.log(idx);
+        console.log("coming here", groupedData[idx]);
+
+        if (groupedData[idx]) {
+          data.splice(idx * 2 + 1, 0, ...groupedData[idx]);
+        }
+      });
+    }
+    console.log("it will not work as its the rule", data);
     const final = [...data, ...streakData];
-    console.log("this is final", data);
-    console.log("this is streakdata", streakData);
-    return final;
+    console.log(data);
+    return data;
   };
 
   const handleGetActivities = async () => {
@@ -127,21 +162,3 @@ export default function Calendar({
     </div>
   );
 }
-
-// const handleGetActivities = async () => {
-//   try {
-//     const response = await axiosPrivate.get("/activity/getAllActivity", {
-//       params: {
-//         year: year,
-//         day: "",
-//         month: "",
-//       },
-//     });
-//     console.log(response);
-//   } catch (error) {
-//     if (error instanceof Error) console.log(error.message);
-//   }
-// };
-// useEffect(() => {
-//   handleGetActivities();
-// }, []);
