@@ -1,20 +1,21 @@
 import ActivityCalendar from "react-activity-calendar";
 import { Tooltip as MuiTooltip } from "@mui/material";
 import { Dropdown } from "primereact/dropdown";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import useAxiosPrivate from "@/hooks/useAxiosPrivate";
-
-// Utility function to get YYYY-MM-DD string using LOCAL date components
-// This prevents the date from rolling back when converting from UTC+05:30 to UTC.
-const getLocalDateString = (date) => {
-  // Get the local year, month, and day
-  const year = date.getFullYear();
-  // getMonth() is 0-indexed (Jan=0, Feb=1, etc.), so add 1
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-};
+import getLocalDateString from "../helpers/dateToLocalString";
+interface activityProps {
+  date: string;
+  count: number;
+  level: number;
+}
+interface calendarProps {
+  year: { year: number }[];
+  selectedYear: { year: number };
+  setSelectedYear: React.Dispatch<React.SetStateAction<{ year: number }>>;
+  fullActivity: activityProps[];
+  setFullactivity: React.Dispatch<React.SetStateAction<activityProps[]>>;
+}
 
 export default function Calendar({
   year,
@@ -22,7 +23,7 @@ export default function Calendar({
   setSelectedYear,
   fullActivity,
   setFullactivity,
-}) {
+}: calendarProps) {
   const axiosPrivate = useAxiosPrivate();
 
   const generateRandomData = async (year: number) => {
@@ -39,7 +40,7 @@ export default function Calendar({
       return acc;
     }, {});
     console.log("this is grouped data", groupedData);
-    const data = [];
+    const data: activityProps[] = [];
 
     for (
       let d = startDate;
@@ -63,18 +64,12 @@ export default function Calendar({
     }
     if (groupedData.length !== 0) {
       data.map((item, idx) => {
-        const existInGroup = groupedData[idx * 2];
-        console.log(idx);
-        console.log("coming here", groupedData[idx]);
 
         if (groupedData[idx]) {
           data.splice(idx * 2 + 1, 0, ...groupedData[idx]);
         }
       });
     }
-    console.log("it will not work as its the rule", data);
-    const final = [...data, ...streakData];
-    console.log(data);
     return data;
   };
 
@@ -99,12 +94,10 @@ export default function Calendar({
   };
 
   useEffect(() => {
-    console.log(selectedYear);
     const handleFinalCall = async () => {
       setFullactivity(await generateRandomData(selectedYear.year));
     };
     handleFinalCall();
-    handleGetActivities();
   }, [selectedYear]);
 
   return (
@@ -151,7 +144,7 @@ export default function Calendar({
             "Dec",
           ],
           weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-          totalCount: `{{count}} activities in ${year}`,
+          totalCount: `{{count}} activities in ${selectedYear.year}`,
 
           legend: {
             less: "Less",
