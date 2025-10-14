@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { RxActivityLog } from "react-icons/rx";
 import { FaClipboardList } from "react-icons/fa";
 import { AiOutlineSolution } from "react-icons/ai";
@@ -27,58 +27,43 @@ const NavButton = ({ label, icon, isActive, onClick }: NavButtonProps) => (
 );
 
 // Components for conditional rendering
-const RecentACContent = () => (
-  <div className="flex flex-col items-center justify-center p-8 text-center text-gray-500">
-    <div className="text-xl font-bold">Recent AC Content</div>
-    <p>This is the content for the "Recent AC" view.</p>
-  </div>
-);
-
-const ListContent = () => (
-  <div className="flex flex-col items-center justify-center p-8 text-center text-gray-500">
-    <div className="text-6xl font-black mb-4 tracking-widest text-gray-700">
-      Nuw
-    </div>
-    <p className="text-xl">No Public lists</p>
-    <button className="mt-6 px-6 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors">
-      View all lists
-    </button>
-  </div>
-);
-
-const SolutionsContent = () => (
-  <div className="flex flex-col items-center justify-center p-8 text-center text-gray-500">
-    <div className="text-xl font-bold">Solutions Content</div>
-    <p>Explore different solutions here.</p>
-  </div>
-);
-
-const DiscussContent = () => (
-  <div className="flex flex-col items-center justify-center p-8 text-center text-gray-500">
-    <div className="text-xl font-bold">Discuss Content</div>
-    <p>Join the discussion and connect with others.</p>
+const RecentACContent = ({ sectionData, loading }) => (
+  <div className="flex flex-col w-full p-2 items-center justify-center text-center text-gray-500">
+    {!loading
+      ? sectionData.map((data, idx) => (
+          <div
+            className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white"
+            key={idx}
+          >
+            <p>{data.questionId.title }</p>
+            <div className="flex justify-between gap-10">
+              <p>{data.isPassed ? "Success" : "Failed"}</p>
+              <p>{data.createdAt.split("T")[0]}</p>
+            </div>
+          </div>
+        ))
+      : null}
   </div>
 );
 
 // Main component
-const Section = ({activeView, setActiveView}) => {
+const Section = ({ activeView, setActiveView, sectionData, loading }) => {
   // const [activeView, setActiveView] = useState("List");
 
   const renderContent = () => {
     switch (activeView) {
       case "Recent AC":
-        return <RecentACContent />;
-      case "List":
-        return <ListContent />;
-      case "Solutions":
-        return <SolutionsContent />;
-      case "Discuss":
-        return <DiscussContent />;
+        return <RecentACContent sectionData={sectionData} loading={loading} />;
+      // case "List":
+      //   return <ListContent />;
+      // case "Solutions":
+      //   return <SolutionsContent />;
+      // case "Discuss":
+      //   return <DiscussContent />;
       default:
         return null;
     }
   };
-
   return (
     <div className="min-h-screen bg-[#282828] rounded-2xl text-white flex flex-col">
       <header className="flex items-center justify-between p-4 bg-[#282828] border-b border-gray-700 rounded-t-2xl">
@@ -109,9 +94,9 @@ const Section = ({activeView, setActiveView}) => {
         </nav>
       </header>
 
-      <main className="flex-grow flex items-center justify-center">
-        {renderContent()}
-      </main>
+   
+        <main className="flex-grow flex items-start">{renderContent()}</main>
+
     </div>
   );
 };

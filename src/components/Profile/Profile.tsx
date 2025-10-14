@@ -23,6 +23,8 @@ const Profile = () => {
   const [fullActivity, setFullactivity] = useState([]);
   const [chartData, setChartData] = useState([]);
   const [activeView, setActiveView] = useState("Recent AC");
+  const [sectionData, setSectionData] = useState([]);
+  const [sectionLoading, setSectionLoading] = useState(false);
   const axiosPrivate = useAxiosPrivate();
 
   const { data, isLoading } = useQuery({
@@ -47,13 +49,15 @@ const Profile = () => {
   useEffect(() => {
     const handleGetSectionData = async () => {
       try {
-        const response = await axiosPrivate.get(
-          `/activity/getSectionData/${activeView}`
-        );
-        console.log(response.data.data);
-        setFullactivity(response.data.data);
+        setSectionLoading(true);
+        const response = await axiosPrivate.get(`/activityTab/${activeView}`);
+        console.log("fgfgfg", response.data.data);
+        const arr = Object.values(response.data.data)[0];
+        setSectionData(arr);
       } catch (error) {
         console.log(error);
+      } finally {
+        setSectionLoading(false);
       }
     };
     handleGetSectionData();
@@ -120,7 +124,12 @@ const Profile = () => {
           fullActivity={fullActivity}
           setFullactivity={setFullactivity}
         />
-        <Section activeView={activeView} setActiveView={setActiveView} />
+        <Section
+          activeView={activeView}
+          setActiveView={setActiveView}
+          sectionData={sectionData}
+          loading={sectionLoading}
+        />
       </div>
     </div>
   );
