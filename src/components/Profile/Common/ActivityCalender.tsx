@@ -64,7 +64,6 @@ export default function Calendar({
     }
     if (groupedData.length !== 0) {
       data.map((item, idx) => {
-
         if (groupedData[idx]) {
           data.splice(idx * 2 + 1, 0, ...groupedData[idx]);
         }
@@ -101,7 +100,7 @@ export default function Calendar({
   }, [selectedYear]);
 
   return (
-    <div className="bg-[#1A1A1A] rounded-2xl p-2 flex-1 overflow-x-auto">
+    <div className="bg-[#1A1A1A] rounded-2xl p-2 flex items-center flex-col">
       <Dropdown
         options={year}
         value={selectedYear}
@@ -120,7 +119,7 @@ export default function Calendar({
           dark: ["#3d3d3d", "#0e4429", "#006d32", "#26a641", "#39d353"],
         }}
         blockRadius={3}
-        blockMargin={5}
+        blockMargin={6}
         renderBlock={(block, activity) => (
           <MuiTooltip
             title={`${activity.count} activities on ${activity.date}`}

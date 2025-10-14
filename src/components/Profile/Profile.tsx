@@ -15,18 +15,33 @@ import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProfile } from "../../services/profileService";
 import LoadingScreen from "../Loading";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const Profile = () => {
   const [years] = useState([{ year: 2025 }, { year: 1978 }]);
   const [selectedYear, setSelectedYear] = useState({ year: 2025 });
   const [fullActivity, setFullactivity] = useState([]);
+  const [chartData, setChartData] = useState([]);
   const axiosPrivate = useAxiosPrivate();
 
   const { data, isLoading } = useQuery({
     queryKey: ["profile", "currentUser"],
     queryFn: () => fetchProfile(axiosPrivate),
   });
+
+  useEffect(() => {
+    const fetchSolvedQuestions = async () => {
+      console.log("going");
+      try {
+        const response = await axiosPrivate.get("/activity/getSolvedQuestions");
+        console.log(response.data.data);
+        setChartData(response.data.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchSolvedQuestions();
+  }, []);
   const statsData = [
     {
       name: "Views",
@@ -81,7 +96,7 @@ const Profile = () => {
       </div>
       {/* Container for the second ProfileCard */}
       <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5 overflow-x-scroll">
-        <RadialBar />
+        <RadialBar data={chartData}/>
         <Calender
           year={years}
           selectedYear={selectedYear}
