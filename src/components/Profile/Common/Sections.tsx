@@ -35,7 +35,7 @@ const RecentACContent = ({ sectionData, loading }) => (
             className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white"
             key={idx}
           >
-            <p>{data.questionId.title }</p>
+            <p>{data.questionId?.title || "ggg"}</p>
             <div className="flex justify-between gap-10">
               <p>{data.isPassed ? "Success" : "Failed"}</p>
               <p>{data.createdAt.split("T")[0]}</p>
@@ -94,9 +94,7 @@ const Section = ({ activeView, setActiveView, sectionData, loading }) => {
         </nav>
       </header>
 
-   
-        <main className="flex-grow flex items-start">{renderContent()}</main>
-
+      <main className="flex-grow flex items-start">{renderContent()}</main>
     </div>
   );
 };
