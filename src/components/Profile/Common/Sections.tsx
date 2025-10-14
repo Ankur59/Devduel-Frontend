@@ -1,4 +1,7 @@
 import { useState, type ReactNode } from "react";
+import { RxActivityLog } from "react-icons/rx";
+import { FaClipboardList } from "react-icons/fa";
+import { AiOutlineSolution } from "react-icons/ai";
 
 interface NavButtonProps {
   label: string;
@@ -18,8 +21,7 @@ const NavButton = ({ label, icon, isActive, onClick }: NavButtonProps) => (
     `}
     onClick={onClick}
   >
-    <i className="h-4 w-4 bg-gray-500 rounded-sm">{icon}</i>{" "}
-    {/* Placeholder for an icon */}
+    <i className="">{icon}</i> {/* Placeholder for an icon */}
     {label}
   </button>
 );
@@ -59,8 +61,8 @@ const DiscussContent = () => (
 );
 
 // Main component
-const Section = () => {
-  const [activeView, setActiveView] = useState("List");
+const Section = ({activeView, setActiveView}) => {
+  // const [activeView, setActiveView] = useState("List");
 
   const renderContent = () => {
     switch (activeView) {
@@ -82,29 +84,29 @@ const Section = () => {
       <header className="flex items-center justify-between p-4 bg-[#282828] border-b border-gray-700 rounded-t-2xl">
         <nav className="flex items-center space-x-2">
           <NavButton
+            icon=<RxActivityLog color="red" />
             label="Recent AC"
             isActive={activeView === "Recent AC"}
             onClick={() => setActiveView("Recent AC")}
           />
           <NavButton
+            icon=<FaClipboardList color="blue" />
             label="List"
             isActive={activeView === "List"}
             onClick={() => setActiveView("List")}
           />
           <NavButton
+            icon=<AiOutlineSolution color="green" />
             label="Solutions"
             isActive={activeView === "Solutions"}
             onClick={() => setActiveView("Solutions")}
           />
-          <NavButton
+          {/* <NavButton
             label="Discuss"
             isActive={activeView === "Discuss"}
             onClick={() => setActiveView("Discuss")}
-          />
+          /> */}
         </nav>
-        <span className="text-blue-400 hover:text-blue-300 cursor-pointer">
-          View all &gt;
-        </span>
       </header>
 
       <main className="flex-grow flex items-center justify-center">

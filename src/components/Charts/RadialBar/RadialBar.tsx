@@ -52,11 +52,14 @@ const QuestionCharts: React.FC<{ data: QuestionData[] }> = ({ data }) => {
         track: { background: "#E8EAEC", strokeWidth: "100%", margin: 5 },
         dataLabels: {
           show: true,
+
           name: { offsetY: 20, show: true, fontSize: "14px" },
           value: {
-            formatter: (val: number) => `${Math.round(val)}%`,
+            formatter: (val: number) => `${Math.round(val)} %`,
             offsetY: -5,
             fontSize: "16px",
+            color: "#ffffff",
+
             show: true,
           },
         },
