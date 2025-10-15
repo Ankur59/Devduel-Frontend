@@ -1,12 +1,21 @@
+
 import profilepic from "../../../assets/istockphoto-1223671392-612x612.jpg";
 import { useNavigate } from "react-router-dom";
+
 interface ProfileCardProps {
   firstName: string;
   lastName: string;
   userName: string;
+
+  bio: string;
 }
 
-const ProfileCard = ({ firstName, lastName, userName }: ProfileCardProps) => {
+const ProfileCard = ({
+  bio,
+  firstName,
+  lastName,
+  userName,
+}: ProfileCardProps) => {
   const navigate = useNavigate();
   return (
     <div className="min-h-fit min-w-[279px] rounded-2xl flex flex-col p-2 gap-2">
@@ -31,7 +40,7 @@ const ProfileCard = ({ firstName, lastName, userName }: ProfileCardProps) => {
         </div>
       </div>
       <div className="h-[47%] w-[100%] flex flex-col p-[2px] justify-end">
-        <div>Bio</div>
+        <div>{bio}</div>
       </div>
       <button
         className=" p-2 rounded-xl hover:cursor-pointer bg-[#283A2E] text-[#2BB85C]"

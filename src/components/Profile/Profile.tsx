@@ -125,6 +125,7 @@ const Profile = () => {
           firstName={data?.firstName || ""}
           lastName={data?.lastName || ""}
           userName={data?.userName || ""}
+          bio={data?.bio || ""}
         />
         <Social data={socials} />
         <StatsCard data={statsData} />
