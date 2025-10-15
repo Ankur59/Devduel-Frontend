@@ -20,13 +20,13 @@ const ProfileCard = ({ firstName, lastName, userName }: ProfileCardProps) => {
         </div>
         <div className="w-[60%] h-[98%]  p-1 relative overflow-hidden flex items-center justify-center  flex-col gap-2 ">
           <div className="h-[47%] w-[100%]  flex flex-col p-[2px] justify-center">
-            <div>{userName}</div>
             <div>
               {firstName} {lastName}
             </div>
+            <div className="text-sm text-[#959595]">{userName}</div>
           </div>
           <div className="h-[47%] w-[100%] flex flex-col p-[2px] justify-end">
-            <div>Rank</div>
+            <div>Rank:</div>
           </div>
         </div>
       </div>

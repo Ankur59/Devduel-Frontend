@@ -1,8 +1,9 @@
 import ProfileCard from "./Common/ProfileCard";
 import StatsCard from "./Common/StatsCard";
-import { FaEye } from "react-icons/fa";
+import { FaEye, FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaRegCheckSquare } from "react-icons/fa";
 import { IoChatbubblesSharp } from "react-icons/io5";
+import { TbBrandLeetcode } from "react-icons/tb";
 import { TiStarFullOutline } from "react-icons/ti";
 
 import Calender from "./Common/ActivityCalender";
@@ -15,7 +16,9 @@ import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import { useQuery } from "@tanstack/react-query";
 import { fetchProfile } from "../../services/profileService";
 import LoadingScreen from "../Loading";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import Social from "./Common/Social";
+import { BsTwitterX } from "react-icons/bs";
 
 const Profile = () => {
   const [years] = useState([{ year: 2025 }, { year: 1978 }]);
@@ -31,7 +34,24 @@ const Profile = () => {
     queryKey: ["profile", "currentUser"],
     queryFn: () => fetchProfile(axiosPrivate),
   });
-
+  const socials: { icon: ReactNode; name: string }[] = [
+    {
+      icon: <TbBrandLeetcode color="#f5b100" />,
+      name: data?.leetcode || "Not Provided",
+    },
+    {
+      icon: <FaGithub color="white" />,
+      name: data?.github || "Not Provided",
+    },
+    {
+      icon: <FaLinkedin color="#0A66C2" />,
+      name: data?.linkedIn || "Not Provided",
+    },
+    {
+      icon: <BsTwitterX color="black" />,
+      name: data?.twitter || "Not Provided",
+    },
+  ];
   useEffect(() => {
     const fetchSolvedQuestions = async () => {
       console.log("going");
@@ -45,7 +65,7 @@ const Profile = () => {
     };
     fetchSolvedQuestions();
   }, []);
-
+  console.log("ghgh", data);
   useEffect(() => {
     const handleGetSectionData = async () => {
       try {
@@ -62,6 +82,7 @@ const Profile = () => {
     };
     handleGetSectionData();
   }, [activeView]);
+
   const statsData = [
     {
       name: "Views",
@@ -93,29 +114,28 @@ const Profile = () => {
     {
       name: "javascript",
     },
-    {
-      name: "python",
-    },
   ];
 
   return (
     <div className="w-[90%] min-w-[301px] lg:w-[80%] gap-2 min-h-screen mt-23 flex flex-col lg:grid  lg:grid-cols-[1fr_3fr] p-2 self-start">
       {/* Container for the first ProfileCard */}
-      {/* <LoadingScreen loading={isLoading} /> */}
-      <div className="bg-[#282828] rounded-2xl p-2">
-        {/* ProfileCard will determine this div's height */}
-
+      <LoadingScreen loading={isLoading} />
+      <div className="bg-[#282828] rounded-2xl p-2 max-h-fit">
         <ProfileCard
           firstName={data?.firstName || ""}
           lastName={data?.lastName || ""}
           userName={data?.userName || ""}
         />
+        <Social data={socials} />
         <StatsCard data={statsData} />
-        <Languages languages={languages} />
+        <Languages
+          languages={languages}
+          data={data?.details?.questionSolved?.length}
+        />
         <Skills />
       </div>
       {/* Container for the second ProfileCard */}
-      <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5 overflow-x-hidden">
+      <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5 overflow-x-hidden max-h-fit ">
         <RadialBar data={chartData} />
         <Calender
           year={years}

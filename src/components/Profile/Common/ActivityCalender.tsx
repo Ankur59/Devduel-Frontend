@@ -100,7 +100,7 @@ export default function Calendar({
   }, [selectedYear]);
 
   return (
-    <div className="bg-[#1A1A1A] rounded-2xl p-2 flex items-center flex-col pl-10">
+    <div className="bg-[#282828] rounded-2xl p-2 flex items-center flex-col pl-10">
       <div className="w-full ">
         <Dropdown
           options={year}

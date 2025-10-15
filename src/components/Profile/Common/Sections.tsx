@@ -1,7 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { FiLock } from "react-icons/fi";
 import { RxActivityLog } from "react-icons/rx";
 import { FaClipboardList } from "react-icons/fa";
 import { AiOutlineSolution } from "react-icons/ai";
+import { useNavigate } from "react-router-dom";
 
 interface NavButtonProps {
   label: string;
@@ -29,16 +31,34 @@ const NavButton = ({ label, icon, isActive, onClick }: NavButtonProps) => (
 // Components for conditional rendering
 const RecentACContent = ({ sectionData, loading }) => (
   <div className="flex flex-col w-full p-2 items-center justify-center text-center text-gray-500">
+    <div className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white px-10">
+      <p>Question</p>
+      <div className="flex justify-between gap-13">
+        {/* <p>Visiblity</p> */}
+
+        <p>Status</p>
+        <p>Date</p>
+      </div>
+    </div>
     {!loading
       ? sectionData.map((data, idx) => (
           <div
             className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white"
             key={idx}
           >
-            <p>{data.questionId?.title || "ggg"}</p>
+            <p>{data.questionId?.title}</p>
             <div className="flex justify-between gap-10">
-              <p>{data.isPassed ? "Success" : "Failed"}</p>
-              <p>{data.createdAt.split("T")[0]}</p>
+              <p>
+                {data.isPassed === true ? (
+                  <span className="text-[#72d554] font-bold">Success</span>
+                ) : (
+                  data.isPassed === false &&
+                  data.isPassed !== undefined && (
+                    <span className="text-[#f5b100] font-bold">Failed</span>
+                  )
+                )}
+              </p>
+              <p>{data.createdAt?.split("T")[0]}</p>
             </div>
           </div>
         ))
@@ -46,16 +66,54 @@ const RecentACContent = ({ sectionData, loading }) => (
   </div>
 );
 
+const ListContent = ({ sectionData, loading }) => {
+  const navigate = useNavigate();
+  return (
+    <div className="flex flex-col w-full p-2 items-center justify-center text-center text-gray-500 cursor-pointer">
+      <div className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 px-5 text-white ">
+        <p>Title</p>
+        <div className="flex justify-between gap-4">
+          <p>Visiblity</p>
+
+          <p>Created At</p>
+          <p>Count</p>
+        </div>
+      </div>
+      {!loading
+        ? sectionData.map((data, idx) => (
+            <div
+              className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white px-5"
+              key={idx}
+              onClick={() => navigate(`/lists/${data._id}`)}
+            >
+              <p>{data.title}</p>
+              <div className="flex justify-between gap-10">
+                <p>
+                  {data.visibility === "private" ? (
+                    <FiLock color="red" />
+                  ) : (
+                    <FiLock color="green" />
+                  )}
+                </p>
+
+                <p>{data.createdAt?.split("T")[0]}</p>
+                <p>{data.problems?.length}</p>
+              </div>
+            </div>
+          ))
+        : null}
+    </div>
+  );
+};
 // Main component
 const Section = ({ activeView, setActiveView, sectionData, loading }) => {
   // const [activeView, setActiveView] = useState("List");
-
   const renderContent = () => {
     switch (activeView) {
       case "Recent AC":
         return <RecentACContent sectionData={sectionData} loading={loading} />;
-      // case "List":
-      //   return <ListContent />;
+      case "List":
+        return <ListContent sectionData={sectionData} loading={loading} />;
       // case "Solutions":
       //   return <SolutionsContent />;
       // case "Discuss":
@@ -80,12 +138,12 @@ const Section = ({ activeView, setActiveView, sectionData, loading }) => {
             isActive={activeView === "List"}
             onClick={() => setActiveView("List")}
           />
-          <NavButton
+          {/* <NavButton
             icon=<AiOutlineSolution color="green" />
             label="Solutions"
             isActive={activeView === "Solutions"}
             onClick={() => setActiveView("Solutions")}
-          />
+          /> */}
           {/* <NavButton
             label="Discuss"
             isActive={activeView === "Discuss"}
