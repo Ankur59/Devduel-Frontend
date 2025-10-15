@@ -123,7 +123,7 @@ const Section = ({ activeView, setActiveView, sectionData, loading }) => {
     }
   };
   return (
-    <div className="min-h-screen bg-[#282828] rounded-2xl text-white flex flex-col">
+    <div className="pb-6 h-fit bg-[#282828] rounded-2xl text-white flex flex-col">
       <header className="flex items-center justify-between p-4 bg-[#282828] border-b border-gray-700 rounded-t-2xl">
         <nav className="flex items-center space-x-2">
           <NavButton

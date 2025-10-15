@@ -65,7 +65,9 @@ const Profile = () => {
     };
     fetchSolvedQuestions();
   }, []);
+
   console.log("ghgh", data);
+  
   useEffect(() => {
     const handleGetSectionData = async () => {
       try {

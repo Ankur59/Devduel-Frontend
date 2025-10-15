@@ -1,5 +1,6 @@
 import useAxiosPrivate from "@/hooks/useAxiosPrivate";
 import React, { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface ProfileData {
   firstName: string;
@@ -15,6 +16,9 @@ interface ProfileData {
 }
 
 const EditProfilePage: React.FC = () => {
+  const queryClient = useQueryClient();
+const cachedUser = queryClient.getQueryData(["profile", "currentUser"]);
+  console.log("this is cached data", cachedUser);
   const [formData, setFormData] = useState<ProfileData>({
     firstName: "John",
     lastName: "Doe",
