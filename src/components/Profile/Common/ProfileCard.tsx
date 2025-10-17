@@ -2,7 +2,10 @@ import profilepic from "../../../assets/istockphoto-1223671392-612x612.jpg";
 import { useNavigate } from "react-router-dom";
 import { MdOutlineAddToPhotos } from "react-icons/md";
 import React, { useRef, useState } from "react";
-import { IoMdCloseCircle } from "react-icons/io";
+import { toast } from "react-toastify";
+import useAxiosPrivate from "@/hooks/useAxiosPrivate";
+import LoadingScreen from "@/components/Loading";
+import { AxiosError } from "axios";
 
 interface ProfileCardProps {
   firstName: string;
@@ -19,16 +22,58 @@ const ProfileCard = ({
   userName,
 }: ProfileCardProps) => {
   const navigate = useNavigate();
+  const axiosPrivate = useAxiosPrivate();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
 
   const [previewImage, setPreviewImage] = useState<string | null>(null);
 
+  const [profileChanging, setProfileChanging] = useState(false);
+
   const handleSelectClick = () => {
     fileInputRef.current?.click();
   };
 
+  const sendToBackend = async (formData) => {
+    try {
+      setProfileChanging(true);
+      const response = await axiosPrivate.post(
+        "/profile/UploadProfilePic",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+      console.log(response.status);
+      console.log(response);
+      if (response.status === 200) {
+        toast.success(response.data?.message?.message || "Success");
+        setSelectedImage(null);
+        setPreviewImage(null);
+      }
+      
+      console.log(response);
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        console.log(error);
+        toast.error(error.response?.data.message);
+      }
+    } finally {
+      setProfileChanging(false);
+    }
+  };
+  const handleUploadImage = async () => {
+    if (selectedImage) {
+      const formdata = new FormData();
+      formdata.append("profileImage", selectedImage);
+      await sendToBackend(formdata);
+    } else {
+      toast.error("No Image selected");
+    }
+  };
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -41,6 +86,7 @@ const ProfileCard = ({
     <div className="min-h-fit min-w-[279px] rounded-2xl flex flex-col p-2 gap-2">
       <div className="  flex gap-2 px-1.5 justify-start">
         <div className="min-w-fit p-1 overflow-hidden flex items-center justify-center relative group">
+          <LoadingScreen loading={profileChanging} />
           {previewImage ? (
             <img
               src={previewImage}
@@ -85,7 +131,10 @@ const ProfileCard = ({
       </div>
       {selectedImage && (
         <div className="py-2 gap-2 flex">
-          <button className="px-2 rounded-xl py-1 bg-[#36901d] cursor-pointer">
+          <button
+            className="px-2 rounded-xl py-1 bg-[#36901d] cursor-pointer"
+            onClick={() => handleUploadImage()}
+          >
             Save
           </button>
           <button

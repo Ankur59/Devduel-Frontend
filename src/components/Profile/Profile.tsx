@@ -67,7 +67,7 @@ const Profile = () => {
   }, []);
 
   console.log("ghgh", data);
-  
+
   useEffect(() => {
     const handleGetSectionData = async () => {
       try {
