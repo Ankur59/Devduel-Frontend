@@ -1,8 +1,7 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode, type SetStateAction } from "react";
 import { FiLock } from "react-icons/fi";
 import { RxActivityLog } from "react-icons/rx";
 import { FaClipboardList } from "react-icons/fa";
-import { AiOutlineSolution } from "react-icons/ai";
 import { useNavigate } from "react-router-dom";
 
 interface NavButtonProps {
@@ -10,6 +9,37 @@ interface NavButtonProps {
   icon?: ReactNode;
   isActive: boolean;
   onClick: () => void;
+}
+
+interface Question {
+  _id: string;
+  title: string;
+  difficulty: string;
+}
+
+interface Submission {
+  _id: string;
+  isPassed: boolean;
+  createdAt: string; // or Date if you parse it
+  questionId: Question;
+}
+
+interface RecentACProps {
+  sectionData: Submission[];
+  loading: boolean;
+}
+
+interface listData {
+  createdAt: string;
+  title: string;
+  visibility: string;
+  problems: string[];
+  _id: string;
+}
+
+interface listContentProps {
+  sectionData: listData[];
+  loading: boolean;
 }
 // Reusable button component to avoid repetition
 const NavButton = ({ label, icon, isActive, onClick }: NavButtonProps) => (
@@ -29,7 +59,7 @@ const NavButton = ({ label, icon, isActive, onClick }: NavButtonProps) => (
 );
 
 // Components for conditional rendering
-const RecentACContent = ({ sectionData, loading }) => (
+const RecentACContent = ({ sectionData, loading }: RecentACProps) => (
   <div className="flex flex-col w-full p-2 items-center justify-center text-center text-gray-500">
     <div className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white px-10">
       <p>Question</p>
@@ -66,7 +96,7 @@ const RecentACContent = ({ sectionData, loading }) => (
   </div>
 );
 
-const ListContent = ({ sectionData, loading }) => {
+const ListContent = ({ sectionData, loading }: listContentProps) => {
   const navigate = useNavigate();
   return (
     <div className="flex flex-col w-full p-2 items-center justify-center text-center text-gray-500 cursor-pointer">
@@ -105,19 +135,39 @@ const ListContent = ({ sectionData, loading }) => {
     </div>
   );
 };
+
+interface sectionProps {
+  activeView: string;
+  setActiveView: React.Dispatch<SetStateAction<string>>;
+  sectionData: listData[] | Submission[];
+  loading: boolean;
+}
+
 // Main component
-const Section = ({ activeView, setActiveView, sectionData, loading }) => {
+const Section = ({
+  activeView,
+  setActiveView,
+  sectionData,
+  loading,
+}: sectionProps) => {
   // const [activeView, setActiveView] = useState("List");
+  console.log(sectionData);
   const renderContent = () => {
     switch (activeView) {
       case "Recent AC":
-        return <RecentACContent sectionData={sectionData} loading={loading} />;
+        return (
+          <RecentACContent
+            sectionData={sectionData as Submission[]}
+            loading={loading}
+          />
+        );
       case "List":
-        return <ListContent sectionData={sectionData} loading={loading} />;
-      // case "Solutions":
-      //   return <SolutionsContent />;
-      // case "Discuss":
-      //   return <DiscussContent />;
+        return (
+          <ListContent
+            sectionData={sectionData as listData[]}
+            loading={loading}
+          />
+        );
       default:
         return null;
     }
@@ -138,17 +188,6 @@ const Section = ({ activeView, setActiveView, sectionData, loading }) => {
             isActive={activeView === "List"}
             onClick={() => setActiveView("List")}
           />
-          {/* <NavButton
-            icon=<AiOutlineSolution color="green" />
-            label="Solutions"
-            isActive={activeView === "Solutions"}
-            onClick={() => setActiveView("Solutions")}
-          /> */}
-          {/* <NavButton
-            label="Discuss"
-            isActive={activeView === "Discuss"}
-            onClick={() => setActiveView("Discuss")}
-          /> */}
         </nav>
       </header>
 

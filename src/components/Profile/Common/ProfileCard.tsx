@@ -24,7 +24,7 @@ const ProfileCard = ({
 }: ProfileCardProps) => {
   const navigate = useNavigate();
   const axiosPrivate = useAxiosPrivate();
-  const  logout  = useLogout();
+  const logout = useLogout();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
@@ -37,8 +37,9 @@ const ProfileCard = ({
     fileInputRef.current?.click();
   };
 
-  const sendToBackend = async (formData) => {
+  const sendToBackend = async (formData: FormData) => {
     try {
+      console.log("thissss", formData);
       setProfileChanging(true);
       const response = await axiosPrivate.post(
         "/profile/UploadProfilePic",
@@ -68,6 +69,7 @@ const ProfileCard = ({
       const formdata = new FormData();
       formdata.append("profileImage", selectedImage);
       await sendToBackend(formdata);
+      console.log("jajaja", formdata);
     } else {
       toast.error("No Image selected");
     }
