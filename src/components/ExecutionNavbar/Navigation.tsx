@@ -2,15 +2,10 @@
 
 import {
   ChevronLeft,
-  Menu,
-  ChevronRight,
-  Shuffle,
+
   Play,
   Upload,
-  Share2,
-  Database,
-  Settings,
-  Bell,
+
   User,
   Crown,
 } from "lucide-react";
@@ -35,16 +30,8 @@ interface NavigationBarProps {
 
 export function NavigationBar({
   onBackClick,
-  onMenuClick,
-  onNavigateLeft,
-  onNavigateRight,
-  onShuffleClick,
   onPlayClick,
   onSubmitClick,
-  onShareClick,
-  onDatabaseClick,
-  onSettingsClick,
-  onNotificationsClick,
   onUserClick,
   onPremiumClick,
 }: NavigationBarProps) {

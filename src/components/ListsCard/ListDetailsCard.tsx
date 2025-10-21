@@ -1,7 +1,24 @@
 import { CiViewList } from "react-icons/ci";
 import { FaPlay } from "react-icons/fa";
-
-const ListDetailsCard = ({ data }) => {
+interface problems {
+  _id: string;
+  questionId: string;
+  title: string;
+  titleSlug: string;
+  difficulty: "Easy" | "Medium" | "Hard";
+  acRate: number;
+  tags: string[];
+  __v: number;
+}
+interface data {
+  title: string;
+  description: string;
+  problems: problems[];
+}
+interface listCardProps {
+  data: data;
+}
+const ListDetailsCard = ({ data }: listCardProps) => {
   return (
     <div className="bg-[#262626] px-5 py-5 w-fit  rounded-xl flex flex-col gap-4 ">
       <div className="pr-20">
@@ -35,4 +52,5 @@ const ListDetailsCard = ({ data }) => {
   );
 };
 
+export type { data };
 export default ListDetailsCard;

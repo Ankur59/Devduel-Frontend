@@ -47,7 +47,7 @@ const Preview = ({ getter }: PreviewProps) => {
           cursor="col-resize"
           className="flex h-full rounded-3xl"
         >
-          <ComponentA data={getter.description} />
+          <ComponentA data={getter.description} solutions={getter.solutions}  />
           <ComponentB
             preview={true}
             data={getter.Templates}

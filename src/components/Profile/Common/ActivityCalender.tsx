@@ -4,11 +4,13 @@ import { Dropdown } from "primereact/dropdown";
 import React, { useEffect } from "react";
 import useAxiosPrivate from "@/hooks/useAxiosPrivate";
 import getLocalDateString from "../helpers/dateToLocalString";
+
 interface activityProps {
   date: string;
   count: number;
   level: number;
 }
+
 interface calendarProps {
   year: { year: number }[];
   selectedYear: { year: number };
@@ -16,6 +18,16 @@ interface calendarProps {
   fullActivity: activityProps[];
   setFullactivity: React.Dispatch<React.SetStateAction<activityProps[]>>;
 }
+
+interface details {
+  date: string;
+  count: number;
+  level: number;
+}
+
+type AccPops = {
+  [K in 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 as number]?: details[];
+};
 
 export default function Calendar({
   year,
@@ -30,16 +42,17 @@ export default function Calendar({
     const startDate = new Date(year, 0, 1);
     const endDate = new Date(year, 11, 1);
 
-    const streakData = await handleGetActivities();
-    const groupedData = streakData.reduce((acc, item) => {
+    const streakData: details[] = await handleGetActivities();
+
+    const groupedData = streakData.reduce<AccPops>((acc, item) => {
       const date = new Date(item.date);
       const month = date.getMonth();
-
+      console.log("acc", acc);
       if (!acc[month]) acc[month] = [];
-      acc[month].push(item);
+      acc[month]!.push(item);
+
       return acc;
-    }, {});
-    console.log("this is grouped data", groupedData);
+    }, {} as AccPops);
     const data: activityProps[] = [];
 
     for (
@@ -62,7 +75,8 @@ export default function Calendar({
         level: 0,
       });
     }
-    if (groupedData.length !== 0) {
+    // console.log("hghgh", groupedData);
+    if (Object.keys(groupedData).length !== 0) {
       data.map((item, idx) => {
         if (groupedData[idx]) {
           data.splice(idx * 2 + 1, 0, ...groupedData[idx]);

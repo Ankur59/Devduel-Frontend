@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import useAxiosPrivate from "@/hooks/useAxiosPrivate";
 import LoadingScreen from "@/components/Loading";
 import { AxiosError } from "axios";
+import useLogout from "@/hooks/useLogout";
 
 interface ProfileCardProps {
   firstName: string;
@@ -23,6 +24,7 @@ const ProfileCard = ({
 }: ProfileCardProps) => {
   const navigate = useNavigate();
   const axiosPrivate = useAxiosPrivate();
+  const  logout  = useLogout();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
@@ -47,15 +49,11 @@ const ProfileCard = ({
           },
         }
       );
-      console.log(response.status);
-      console.log(response);
       if (response.status === 200) {
         toast.success(response.data?.message?.message || "Success");
         setSelectedImage(null);
         setPreviewImage(null);
       }
-      
-      console.log(response);
     } catch (error) {
       if (error instanceof AxiosError) {
         console.log(error);
@@ -156,6 +154,12 @@ const ProfileCard = ({
         onClick={() => navigate("/EditProfile")}
       >
         Edit Profile
+      </button>
+      <button
+        className=" p-2 rounded-xl hover:cursor-pointer bg-[#3a2828] text-[#b82b2b] font-bold"
+        onClick={logout}
+      >
+        Logout
       </button>
     </div>
   );

@@ -51,9 +51,9 @@ interface QuestionProp {
 interface compAProps {
   data: string;
   finalExec?: finalExec;
-  basicInfo: QuestionProp;
+  basicInfo?: QuestionProp;
   solutions: solution;
-  questionId: string;
+  questionId?: string;
 }
 export default function ComponentA({
   data,
@@ -147,27 +147,28 @@ export default function ComponentA({
           {/*  */}
           <div className="max-w-[900px] mx-5 flex justify-between items-center relative">
             <div className="font-bold text-2xl">
-              {basicInfo.questionId || 0}.{basicInfo.title || "Question title"}
+              {basicInfo?.questionId || 0}.
+              {basicInfo?.title || "Question title"}
             </div>
             <div
               className={`${
-                basicInfo.isSolved === true ? "text-green-500" : "text-red-500"
+                basicInfo?.isSolved === true ? "text-green-500" : "text-red-500"
               }`}
             >
-              {basicInfo.isSolved ? "Solved" : "Not Solved"}
+              {basicInfo?.isSolved ? "Solved" : "Not Solved"}
             </div>
           </div>
           <div className="max-w-[900px] mx-5 flex items-center relative gap-3">
             <div
               className={`px-2.5 py-1 bg-[#333333] rounded-2xl text-white ${
-                basicInfo.difficulty === "Hard"
+                basicInfo?.difficulty === "Hard"
                   ? "text-red-600"
-                  : basicInfo.difficulty === "Medium"
+                  : basicInfo?.difficulty === "Medium"
                   ? "text-yellow-500"
-                  : basicInfo.difficulty === "Easy" && "text-green-500"
+                  : basicInfo?.difficulty === "Easy" && "text-green-500"
               }`}
             >
-              {basicInfo.difficulty}
+              {basicInfo?.difficulty}
             </div>
             <div onClick={() => scrollTo(companyRef)}>Companies</div>
             <div onClick={() => scrollTo(topicsRef)}>Topics</div>
@@ -221,7 +222,7 @@ export default function ComponentA({
             transitionTime={150}
           >
             <div className="flex gap-3">
-              {basicInfo.tags.map((item, idx) => (
+              {basicInfo?.tags.map((item, idx) => (
                 <div
                   key={idx}
                   className="text-gray-200 bg-[#353535]  border border-[#6a7282] px-3 rounded-2xl"
@@ -275,7 +276,7 @@ export default function ComponentA({
             transitionTime={150}
           >
             <div className="flex gap-3">
-              {basicInfo.companyTags.map((item, idx) => (
+              {basicInfo?.companyTags.map((item, idx) => (
                 <div
                   key={idx}
                   className="text-gray-200 bg-[#353535]  border border-[#6a7282] px-3 rounded-2xl"
@@ -292,13 +293,14 @@ export default function ComponentA({
       {getCurrent === "Editorial" && <Editorial />}
       {/* Here give the new solution component or use this solution component */}
       {getCurrent === "Solutions" && <CodeSolution data={solutions} />}
-      {getCurrent === "Submission" && (
-        <Submissions
-          questionId={questionId}
-          getter={submissionInfo}
-          setter={setSubmissionInfo}
-        />
-      )}
+      {getCurrent === "Submission" &&
+        questionId && (
+          <Submissions
+            questionId={questionId}
+            getter={submissionInfo}
+            setter={setSubmissionInfo}
+          />
+        )}
     </div>
   );
 }

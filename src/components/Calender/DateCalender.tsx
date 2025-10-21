@@ -9,7 +9,7 @@ import {
   type PickersDayProps,
 } from "@mui/x-date-pickers/PickersDay";
 import { DayCalendarSkeleton } from "@mui/x-date-pickers/DayCalendarSkeleton";
-import { useEffect } from "react";
+import { useEffect, type ComponentProps } from "react";
 
 dayjs.extend(isToday);
 
@@ -52,10 +52,15 @@ const BasicDateCalendar = ({
     const date = today.format().split("-");
     handleMonthChange(date[0], date[1]);
   }, []);
-  const handleChange = (newMonth) => {
-    const date = newMonth.format("YYYY-MM-DD").split("-");
+
+  type MonthInstance = ReturnType<typeof dayjs>;
+  type HandleChangeFn = (newMonth: MonthInstance) => void;
+
+  const handleChange: HandleChangeFn = (newMonth) => {
+    const date: string[] = newMonth.format("YYYY-MM-DD").split("-");
     handleMonthChange(date[0], date[1]);
   };
+
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DateCalendar
@@ -69,7 +74,7 @@ const BasicDateCalendar = ({
         slotProps={{
           day: {
             highlightedDays,
-          } as any,
+          } as ComponentProps<typeof ServerDay>,
         }}
         onMonthChange={handleChange}
         // shouldDisableDate={shouldDisableDate}

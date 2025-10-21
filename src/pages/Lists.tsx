@@ -1,16 +1,19 @@
 import QuestionCard from "../components/QuestionCard";
-import ListDetailsCard from "../components/ListsCard/ListDetailsCard";
+import ListDetailsCard, {
+  type data,
+} from "../components/ListsCard/ListDetailsCard";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { AxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { type questionsdata } from "../types/questionsInterface";
-
+import { PuffLoader } from "react-spinners";
 const Lists = () => {
-  const [listData, setListData] = useState({});
+  const [listData, setListData] = useState<data | null>(null);
   const [problems, setProblems] = useState<questionsdata[]>([]);
   const axiosPrivate = useAxiosPrivate();
   const { id } = useParams();
+
   useEffect(() => {
     const getListDetails = async () => {
       try {
@@ -38,7 +41,13 @@ const Lists = () => {
     <div className="min-h-screen w-screen justify-center bg-[#1A1A1A] flex pt-30">
       <div className="min-w-[60%] max-w-fit h-full  flex">
         <div className="h-full max-w-fit  px-3 py-3">
-          <ListDetailsCard data={listData} />
+          {listData ? (
+            <ListDetailsCard data={listData} />
+          ) : (
+            <div>
+              <PuffLoader />
+            </div>
+          )}
         </div>
         <div className="h-full w-full  px-3 py-3">
           {" "}
