@@ -21,6 +21,7 @@ import { toast } from "react-toastify";
 import MyLists from "../components/ListsCard/ListCard";
 import useQuestionLists from "@/hooks/useQuestionList";
 import useStreakCalender from "@/hooks/useStreakCalender";
+import useAuth from "@/hooks/useAuth";
 
 interface newListProps {
   title: string;
@@ -44,7 +45,7 @@ const Dashboard = () => {
     useStreakCalender();
 
   // const { } = useDebounce();
-
+  const { auth } = useAuth()!;
   const axiosPrivate = useAxiosPrivate();
 
   const [filter, setFilter] = useState<string>("All Topics");
@@ -53,6 +54,9 @@ const Dashboard = () => {
   // For Add to list modal
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   // const [listNames, setListNames] = useState(["No Lists Found"]);
+  useEffect(() => {
+    console.log("this is auth.......", auth);
+  }, [auth]);
   const [addingListItem, setAddingItem] = useState(false);
   const [selectedList, setSelectedList] = useState<string>("");
   //
@@ -186,7 +190,7 @@ const Dashboard = () => {
 
   return (
     // Parent of the page things
-    <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30  text-white items-center justify-center gap-5 ">
+    <div className="flex flex-col lg:flex-row min-h-screen  w-[calc(100vw-20px)]  bg-[#1A1A1A] pt-30  text-white items-center justify-center gap-1 [scrollbar-gutter:stable]">
       <ModalComp
         handleClose={handleModalClose}
         open={modalOpen}
