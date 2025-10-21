@@ -2,6 +2,9 @@ import { useRef, useState } from "react";
 import useAxiosPrivate from "./useAxiosPrivate";
 
 const useStreakCalender = () => {
+  interface dayOfMonth {
+    dayOfMonth: number;
+  }
   const axiosPrivate = useAxiosPrivate();
 
   const [calenderLoading, setCalendarLoading] = useState<boolean>(false);
@@ -14,7 +17,7 @@ const useStreakCalender = () => {
         month,
       });
       const formatted = response.data.data?.streak?.map(
-        (item) => item.dayOfMonth
+        (item: dayOfMonth) => item.dayOfMonth
       );
       setCalendarStreak(formatted);
     } catch (error) {

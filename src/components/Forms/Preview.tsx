@@ -1,18 +1,18 @@
 import ComponentC from "../ComponentC";
 import Split from "react-split";
 import ComponentA from "../ComponentA";
-import ComponentB from "../ComponentB";
+// import ComponentB from "../ComponentB";
 import { useEffect, useState } from "react";
 import type { finalData } from "../../types/questionFormInterface";
 interface PreviewProps {
   getter: finalData;
 }
 const Preview = ({ getter }: PreviewProps) => {
-  const [, setCodeData] = useState({
-    languageId: 63,
-    label: "JavaScript (Node.js)",
-    code: getter.solutions.javascript || "",
-  });
+  // const [, setCodeData] = useState({
+  //   languageId: 63,
+  //   label: "JavaScript (Node.js)",
+  //   code: getter.solutions.javascript || "",
+  // });
   const [section] = useState("Testcase");
   useEffect(() => {
     console.log(getter.Templates);
@@ -48,11 +48,11 @@ const Preview = ({ getter }: PreviewProps) => {
           className="flex h-full rounded-3xl"
         >
           <ComponentA data={getter.description} solutions={getter.solutions}  />
-          <ComponentB
+          {/* <ComponentB
             preview={true}
             data={getter.Templates}
             setCodeData={setCodeData}
-          />
+          /> */}
         </Split>
 
         {/* BOTTOM panel */}

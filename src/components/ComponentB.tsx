@@ -14,7 +14,7 @@ import type { codeTemplate } from "../types/questionFormInterface";
 interface EditorProps {
   preview: boolean;
   data: codeTemplate[];
-  code: string;
+  code?: string;
   setCodeData: React.Dispatch<SetStateAction<codeDataProp>>;
   options: codeTemplate;
   setoptions: React.Dispatch<SetStateAction<codeTemplate>>;

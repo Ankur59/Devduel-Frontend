@@ -11,7 +11,7 @@ const useFetchQuestions = () => {
   const [nextIndex, setNextIndex] = useState<number>(0);
   const axiosPrivate = useAxiosPrivate();
 
-  const handleGetQuestions = async (filter) => {
+  const handleGetQuestions = async (filter: string) => {
     try {
       setLoading(true);
       const response = await axiosPrivate.get("/questions/getallquestion", {

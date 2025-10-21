@@ -77,7 +77,7 @@ export default function Calendar({
     }
     // console.log("hghgh", groupedData);
     if (Object.keys(groupedData).length !== 0) {
-      data.map((item, idx) => {
+      data.map((_, idx) => {
         if (groupedData[idx]) {
           data.splice(idx * 2 + 1, 0, ...groupedData[idx]);
         }
