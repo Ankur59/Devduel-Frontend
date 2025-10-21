@@ -195,5 +195,5 @@ const Section = ({
     </div>
   );
 };
-
+export type { listData, Submission };
 export default Section;

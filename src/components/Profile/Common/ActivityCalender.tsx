@@ -5,7 +5,7 @@ import React, { useEffect } from "react";
 import useAxiosPrivate from "@/hooks/useAxiosPrivate";
 import getLocalDateString from "../helpers/dateToLocalString";
 
-interface activityProps {
+export interface activityProps {
   date: string;
   count: number;
   level: number;

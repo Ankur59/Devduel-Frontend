@@ -19,14 +19,16 @@ import LoadingScreen from "../Loading";
 import { useEffect, useState, type ReactNode } from "react";
 import Social from "./Common/Social";
 import { BsTwitterX } from "react-icons/bs";
+import { type activityProps } from "./Common/ActivityCalender";
+import { type listData, type Submission } from "./Common/Sections";
 
 const Profile = () => {
   const [years] = useState([{ year: 2025 }, { year: 1978 }]);
   const [selectedYear, setSelectedYear] = useState({ year: 2025 });
-  const [fullActivity, setFullactivity] = useState([]);
+  const [fullActivity, setFullactivity] = useState<activityProps[]>([]);
   const [chartData, setChartData] = useState([]);
   const [activeView, setActiveView] = useState("Recent AC");
-  const [sectionData, setSectionData] = useState([]);
+  const [sectionData, setSectionData] = useState<listData[] | Submission[]>([]);
   const [sectionLoading, setSectionLoading] = useState(false);
   const axiosPrivate = useAxiosPrivate();
 
@@ -75,7 +77,8 @@ const Profile = () => {
         const response = await axiosPrivate.get(`/activityTab/${activeView}`);
         console.log("fgfgfg", response.data.data);
         const arr = Object.values(response.data.data)[0];
-        setSectionData(arr);
+
+        setSectionData(arr as listData[] | Submission[]);
       } catch (error) {
         console.log(error);
       } finally {
@@ -140,6 +143,7 @@ const Profile = () => {
       {/* Container for the second ProfileCard */}
       <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5 overflow-x-hidden max-h-fit ">
         <RadialBar data={chartData} />
+
         <Calender
           year={years}
           selectedYear={selectedYear}
@@ -147,6 +151,7 @@ const Profile = () => {
           fullActivity={fullActivity}
           setFullactivity={setFullactivity}
         />
+
         <Section
           activeView={activeView}
           setActiveView={setActiveView}
