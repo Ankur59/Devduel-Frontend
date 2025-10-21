@@ -10,8 +10,9 @@ const useAxiosPrivate = () => {
   useEffect(() => {
     const requestIntercept = axiosPrivate.interceptors.request.use(
       (config) => {
-        if (!config.headers["Authorization"]) {
+        if (!config.headers["Authorization"] && auth?.accessToken) {
           config.headers["Authorization"] = `Bearer ${auth.accessToken}`;
+          console.log("this is axisss token that is sent", auth.accessToken);
         }
         return config;
       },
@@ -28,7 +29,7 @@ const useAxiosPrivate = () => {
           prevRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
           return axiosPrivate(prevRequest);
         }
-       return Promise.reject(error);
+        return Promise.reject(error);
       }
     );
 
