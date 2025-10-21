@@ -9,6 +9,8 @@ import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import LoadingScreen from "../components/Loading";
 import { NavigationBar } from "../components/ExecutionNavbar/Navigation";
 import { type TestResult } from "../components/ExecutionBottom/Testresult";
+import { type QuestionProp } from "../components/ComponentA";
+import { type codeTemplate } from "@/types/questionFormInterface";
 
 interface codeDataProp {
   languageId: number;
@@ -27,6 +29,7 @@ export default function SplitLayout() {
   });
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState<TestResult>();
+
   const [data, setData] = useState({
     _id: "",
     QuestionId: "",
@@ -48,13 +51,32 @@ export default function SplitLayout() {
     topicsCovered: [],
     updatedAt: "",
   });
-
+  const [codeTemplate, setCodeTemplate] = useState<codeTemplate>({
+    id: "javascript",
+    label: "loading",
+    // extension: LanguageSupport;
+    judge0Id: 63,
+    boilerPlate: "loading",
+  });
+  const [basicInfo, setBasicInfo] = useState<QuestionProp>({
+    difficulty: "unknown",
+    title: "Not Found",
+    questionId: "0",
+    tags: ["Not found"],
+    isSolved: false,
+    companyTags: ["No tags"],
+  });
   const [loading, setLoading] = useState(false);
+  console.log("this is id", data._id);
   const [codeData, setCodeData] = useState({
     languageId: 63,
     label: "JavaScript (Node.js)",
-    code: data.solution.javascript || "",
+    code: "",
   });
+
+  // useEffect(() => {
+  //   console.log("this is code data", codeData);
+  // }, [codeData]);
 
   const handleRun = async () => {
     setLoading(true);
@@ -62,13 +84,13 @@ export default function SplitLayout() {
       const response = await axiosPrivate.post("/execute/runcode", {
         sourceCode: codeData.code,
         languageCode: codeData.languageId,
-        questionId: data._id,
+        questionId: data.QuestionId,
         label: codeData.label,
       });
-      // console.log("this is check this", response.data.data.stdout);
       console.log("shape of results", response.data.data);
       setresult(response.data.data);
       // console.log(typeof response.data.data);
+
       setsection("Testresult");
     } catch (error) {
       console.log(error);
@@ -82,7 +104,7 @@ export default function SplitLayout() {
       const response = await axiosPrivate.post("/execute/submit", {
         sourceCode: codeData.code,
         languageCode: codeData.languageId,
-        questionId: data._id,
+        questionId: data.QuestionId,
         label: codeData.label,
       });
 
@@ -102,7 +124,13 @@ export default function SplitLayout() {
           slug: id,
         },
       });
-      setData(response.data.data);
+      setData(response.data.data.Details);
+      setCodeData((prev) => ({
+        ...prev,
+        code: response.data.data.Details.starterCode[0].boilerPlate,
+      }));
+      setCodeTemplate(response.data.data.Details.starterCode[0]);
+      setBasicInfo(response.data.data.BasicInfo);
     } catch (err) {
       console.log(err);
     } finally {
@@ -113,22 +141,24 @@ export default function SplitLayout() {
     handleRequest();
   }, []);
 
+  // if using loading in return then the component b is taking more space and gutter is not appearing solve it
   if (loading === true) {
     return <LoadingScreen loading={loading} />;
   }
   return (
     <>
+      {/* {loading && <LoadingScreen loading={loading} />} */}
       <NavigationBar
         onPlayClick={() => handleRun()}
         onSubmitClick={() => handleSubmit()}
       />
-      <div className="h-screen w-screen bg-[#0F0F0F] p-2 overflow-y-hidden">
+      <div className="h-[93vh] w-screen bg-[#0F0F0F] p-2 overflow-y-hidden">
         {/* <NavBar /> */}
 
         <Split
           direction="vertical"
           sizes={[70, 30]}
-          minSize={60}
+          minSize={100}
           gutter={(_, direction) => {
             const el = document.createElement("div");
             el.className = `my-gutter ${direction}`;
@@ -142,7 +172,7 @@ export default function SplitLayout() {
           <Split
             direction="horizontal"
             sizes={[50, 50]}
-            minSize={100}
+            minSize={50}
             gutterSize={8}
             gutter={(_, direction) => {
               const el = document.createElement("div");
@@ -150,14 +180,23 @@ export default function SplitLayout() {
               return el;
             }}
             cursor="col-resize"
-            className="flex h-full"
+            className="flex h-full "
           >
-            <ComponentA data={data.description} finalExec={finalExec} />
+            <ComponentA
+              data={data.description}
+              finalExec={finalExec}
+              basicInfo={basicInfo}
+              solutions={data.solution}
+              questionId={data.QuestionId}
+            />
             {data.starterCode.length > 0 && (
               <ComponentB
                 preview={false}
+                code={codeData.code}
                 data={data.starterCode}
                 setCodeData={setCodeData}
+                options={codeTemplate}
+                setoptions={setCodeTemplate}
               />
             )}
           </Split>

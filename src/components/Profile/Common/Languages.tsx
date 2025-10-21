@@ -3,13 +3,14 @@ interface languages {
 }
 interface languageProps {
   languages: languages[];
+  data: number;
 }
-const Languages = ({ languages }: languageProps) => {
+const Languages = ({ languages, data }: languageProps) => {
   return (
     <div className="gap-2 p-2 flex flex-col">
       <div className=" flex justify-between">
         <div>Languages</div>
-        <div>2 Problem Solved</div>
+        <div>{data} Problem Solved</div>
       </div>
       <div className="flex gap-2 flex-wrap">
         {languages.map((item, idx) => (

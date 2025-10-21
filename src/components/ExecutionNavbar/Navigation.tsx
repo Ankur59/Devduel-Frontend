@@ -2,15 +2,10 @@
 
 import {
   ChevronLeft,
-  Menu,
-  ChevronRight,
-  Shuffle,
+
   Play,
   Upload,
-  Share2,
-  Database,
-  Settings,
-  Bell,
+
   User,
   Crown,
 } from "lucide-react";
@@ -35,16 +30,8 @@ interface NavigationBarProps {
 
 export function NavigationBar({
   onBackClick,
-  onMenuClick,
-  onNavigateLeft,
-  onNavigateRight,
-  onShuffleClick,
   onPlayClick,
   onSubmitClick,
-  onShareClick,
-  onDatabaseClick,
-  onSettingsClick,
-  onNotificationsClick,
   onUserClick,
   onPremiumClick,
 }: NavigationBarProps) {
@@ -54,27 +41,30 @@ export function NavigationBar({
       <div className="flex items-center gap-3">
         <Button
           variant="ghost"
-          size="sm"
+          // size="lg"
           onClick={onBackClick}
-          className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
+          className="text-gray-300 hover:text-white hover:bg-gray-800 p-0"
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeft
+            className="text-white"
+            style={{ width: "26px", height: "64px", strokeWidth: 1 }}
+          />
         </Button>
 
-        <Button
+        {/* <Button
           variant="ghost"
           size="sm"
           onClick={onMenuClick}
           className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
         >
           <Menu className="h-4 w-4" />
-        </Button>
-
+        </Button> */}
+        {/* 
         <span className="text-sm font-medium text-gray-200 px-2">
           Problem List
-        </span>
+        </span> */}
 
-        <div className="flex items-center gap-1">
+        {/* <div className="flex items-center gap-1">
           <Button
             variant="ghost"
             size="sm"
@@ -92,16 +82,16 @@ export function NavigationBar({
           >
             <ChevronRight className="h-3 w-3" />
           </Button>
-        </div>
+        </div> */}
 
-        <Button
+        {/* <Button
           variant="ghost"
           size="sm"
           onClick={onShuffleClick}
           className="text-gray-400 hover:text-white hover:bg-gray-800 p-1.5"
         >
           <Shuffle className="h-4 w-4" />
-        </Button>
+        </Button> */}
       </div>
 
       {/* Center Section */}
@@ -125,15 +115,15 @@ export function NavigationBar({
           Submit
         </Button>
 
-        <Button
+        {/* <Button
           variant="ghost"
           size="sm"
           onClick={onShareClick}
           className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
         >
           <Share2 className="h-4 w-4" />
-        </Button>
-
+        </Button> */}
+{/* 
         <Button
           variant="ghost"
           size="sm"
@@ -141,23 +131,23 @@ export function NavigationBar({
           className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
         >
           <Database className="h-4 w-4" />
-        </Button>
+        </Button> */}
       </div>
 
       {/* Right Section */}
       <div className="flex items-center gap-2">
-        <div className="text-xs text-gray-400 font-mono px-2">9B</div>
+        {/* <div className="text-xs text-gray-400 font-mono px-2">9B</div> */}
 
-        <Button
+        {/* <Button
           variant="ghost"
           size="sm"
           onClick={onSettingsClick}
           className="text-gray-400 hover:text-white hover:bg-gray-800 p-1.5"
         >
           <Settings className="h-4 w-4" />
-        </Button>
+        </Button> */}
 
-        <Button
+        {/* <Button
           variant="ghost"
           size="sm"
           onClick={onNotificationsClick}
@@ -167,7 +157,7 @@ export function NavigationBar({
           <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
             0
           </span>
-        </Button>
+        </Button> */}
 
         <Button
           variant="ghost"

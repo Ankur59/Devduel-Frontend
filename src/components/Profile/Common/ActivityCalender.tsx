@@ -1,74 +1,173 @@
 import ActivityCalendar from "react-activity-calendar";
-const year = 2025;
-// Helper function to generate random data for a full year
-const generateRandomData = () => {
-  const data = [];
-  const year = 2025; // You can change the year here
-  const startDate = new Date(year, 0, 1); // January 1st of the specified year
-  const endDate = new Date(year, 11, 31); // December 31st of the specified year
+import { Tooltip as MuiTooltip } from "@mui/material";
+import { Dropdown } from "primereact/dropdown";
+import React, { useEffect } from "react";
+import useAxiosPrivate from "@/hooks/useAxiosPrivate";
+import getLocalDateString from "../helpers/dateToLocalString";
 
-  for (let d = startDate; d <= endDate; d.setDate(d.getDate() + 1)) {
-    const dateString = d.toISOString().split("T")[0];
-    const count = Math.floor(Math.random() * 10); // Random activity count between 0 and 9
-    let level;
+export interface activityProps {
+  date: string;
+  count: number;
+  level: number;
+}
 
-    // Determine the level based on the count
-    if (count === 0) {
-      level = 0;
-    } else if (count > 0 && count <= 2) {
-      level = 1;
-    } else if (count > 2 && count <= 5) {
-      level = 2;
-    } else if (count > 5 && count <= 8) {
-      level = 3;
-    } else {
-      level = 4;
-    }
+interface calendarProps {
+  year: { year: number }[];
+  selectedYear: { year: number };
+  setSelectedYear: React.Dispatch<React.SetStateAction<{ year: number }>>;
+  fullActivity: activityProps[];
+  setFullactivity: React.Dispatch<React.SetStateAction<activityProps[]>>;
+}
 
-    data.push({
-      date: dateString,
-      count: count,
-      level: level,
-    });
-  }
-  return data;
+interface details {
+  date: string;
+  count: number;
+  level: number;
+}
+
+type AccPops = {
+  [K in 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 as number]?: details[];
 };
 
-export default function Calendar() {
-  const data = generateRandomData();
+export default function Calendar({
+  year,
+  selectedYear,
+  setSelectedYear,
+  fullActivity,
+  setFullactivity,
+}: calendarProps) {
+  const axiosPrivate = useAxiosPrivate();
+
+  const generateRandomData = async (year: number) => {
+    const startDate = new Date(year, 0, 1);
+    const endDate = new Date(year, 11, 1);
+
+    const streakData: details[] = await handleGetActivities();
+
+    const groupedData = streakData.reduce<AccPops>((acc, item) => {
+      const date = new Date(item.date);
+      const month = date.getMonth();
+      console.log("acc", acc);
+      if (!acc[month]) acc[month] = [];
+      acc[month]!.push(item);
+
+      return acc;
+    }, {} as AccPops);
+    const data: activityProps[] = [];
+
+    for (
+      let d = startDate;
+      d <= endDate;
+      d = new Date(d.getFullYear(), d.getMonth() + 1, 1)
+    ) {
+      const endOfMonthDate = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+
+      const startDateString = getLocalDateString(d);
+      const endDateString = getLocalDateString(endOfMonthDate);
+      data.push({
+        date: startDateString,
+        count: 0,
+        level: 0,
+      });
+      data.push({
+        date: endDateString,
+        count: 0,
+        level: 0,
+      });
+    }
+    // console.log("hghgh", groupedData);
+    if (Object.keys(groupedData).length !== 0) {
+      data.map((_, idx) => {
+        if (groupedData[idx]) {
+          data.splice(idx * 2 + 1, 0, ...groupedData[idx]);
+        }
+      });
+    }
+    return data;
+  };
+
+  const handleGetActivities = async () => {
+    try {
+      const response = await axiosPrivate.get("/activity/getAllActivity", {
+        params: {
+          year: selectedYear.year,
+        },
+      });
+      // console.log(response.data.message.data);
+      if (response.status === 200) return response.data.message.data;
+      else {
+        return [];
+      }
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log(error.message);
+        return [];
+      }
+    }
+  };
+
+  useEffect(() => {
+    const handleFinalCall = async () => {
+      setFullactivity(await generateRandomData(selectedYear.year));
+    };
+    handleFinalCall();
+  }, [selectedYear]);
 
   return (
-    <div className="p-2 rounded-2xl bg-[#282828] ">
-      <ActivityCalendar
-        data={data}
-        theme={{
-          light: ["#ebedf0", "#c6e48b", "#7bc96f", "#239a3b", "#196127"],
-          dark: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-        }}
-        labels={{
-          months: [
-            "Jan",
-            "Feb",
-            "Mar",
-            "Apr",
-            "May",
-            "Jun",
-            "Jul",
-            "Aug",
-            "Sep",
-            "Oct",
-            "Nov",
-            "Dec",
-          ],
-          weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-          totalCount: `{{count}} activities in ${year}`,
+    <div className="bg-[#282828] rounded-2xl p-2 flex items-center flex-col pl-10">
+      <div className="w-full ">
+        <Dropdown
+          options={year}
+          value={selectedYear}
+          optionLabel="year"
+          placeholder="2025"
+          onChange={(e) => setSelectedYear(e.value)}
+          className="gap-2 px-2 py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded"
+          panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"
+        />
+      </div>
+      <div className="w-full">
+        <ActivityCalendar
+          data={fullActivity}
+          loading={fullActivity.length > 0 ? false : true}
+          theme={{
+            light: ["#ebedf0", "#c6e48b", "#7bc96f", "#239a3b", "#196127"],
+            dark: ["#3d3d3d", "#0e4429", "#006d32", "#26a641", "#39d353"],
+          }}
+          blockRadius={3}
+          blockMargin={6}
+          renderBlock={(block, activity) => (
+            <MuiTooltip
+              title={`${activity.count} activities on ${activity.date}`}
+            >
+              {block}
+            </MuiTooltip>
+          )}
+          labels={{
+            months: [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug",
+              "Sep",
+              "Oct",
+              "Nov",
+              "Dec",
+            ],
+            weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+            totalCount: `{{count}} activities in ${selectedYear.year}`,
 
-          legend: {
-            less: "Less",
-            more: "More",
-          },
-        }}
-      />
+            legend: {
+              less: "Less",
+              more: "More",
+            },
+          }}
+        />
+      </div>
     </div>
   );
 }

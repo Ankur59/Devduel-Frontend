@@ -3,10 +3,10 @@ interface ResultProps {
   data: finalExec | string;
 }
 const Result = ({ data }: ResultProps) => {
-  console.log("coming", data);
+  // console.log("coming", data);
   return (
     <div className="h-full w-full min-w-2.5 justify-center bg-[#262626]  px-10 overflow-y-scroll overflow-x-hidden py-[15px]">
-      {typeof data != "string" && !data.output && (
+      {typeof data != "string" && data.output.length === 0 && (
         <p className="h-full w-full flex items-center justify-center">
           You haven't submitted anything yet.
         </p>
@@ -18,6 +18,7 @@ const Result = ({ data }: ResultProps) => {
         </div>
       )}
 
+      {/* here */}
       {typeof data != "string" &&
         Array.isArray(data.output) &&
         data.output[0]?.success === false &&
@@ -36,33 +37,33 @@ const Result = ({ data }: ResultProps) => {
               Input
             </div>
             <div className="flex flex-col gap-2">
-              {item.input.map((inp) =>
-                inp.params.map((param, idx2) => (
-                  <div
-                    key={idx2}
-                    className="w-[80%] py-2 flex flex-col gap-2 bg-[#353535] rounded-xl"
-                  >
-                    <div className="pl-3 text-[12px] text-[#b5b1b1]">
-                      {param.param}
-                    </div>
-                    <div className="pl-3 text-[12px]">
-                      {(() => {
-                        const parsedValue = JSON.parse(param.value);
-                        if (Array.isArray(parsedValue)) {
-                          return param.value;
-                        } else if (
-                          typeof parsedValue === "object" &&
-                          parsedValue !== null
-                        ) {
-                          return param.value;
-                        } else {
-                          return parsedValue;
-                        }
-                      })()}
-                    </div>
+              {/* {item.input.map((inp) => */}
+              {item.input.params.map((param, idx2) => (
+                <div
+                  key={idx2}
+                  className="w-[80%] py-2 flex flex-col gap-2 bg-[#353535] rounded-xl"
+                >
+                  <div className="pl-3 text-[12px] text-[#b5b1b1]">
+                    {param.param}
                   </div>
-                ))
-              )}
+                  <div className="pl-3 text-[12px]">
+                    {(() => {
+                      const parsedValue = JSON.parse(param.value);
+                      if (Array.isArray(parsedValue)) {
+                        return param.value;
+                      } else if (
+                        typeof parsedValue === "object" &&
+                        parsedValue !== null
+                      ) {
+                        return param.value;
+                      } else {
+                        return parsedValue;
+                      }
+                    })()}
+                  </div>
+                </div>
+              ))}
+              {/* )} */}
               <div className="w-[99%] max-h-fit  flex rounded-lg items-center text-[12px] text-medium text-[#b5b1b1]">
                 Output
               </div>

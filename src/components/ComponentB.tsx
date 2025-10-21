@@ -1,4 +1,4 @@
-import React, { useState, type SetStateAction } from "react";
+import React, { useEffect, type SetStateAction } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
@@ -14,30 +14,39 @@ import type { codeTemplate } from "../types/questionFormInterface";
 interface EditorProps {
   preview: boolean;
   data: codeTemplate[];
+  code?: string;
   setCodeData: React.Dispatch<SetStateAction<codeDataProp>>;
+  options: codeTemplate;
+  setoptions: React.Dispatch<SetStateAction<codeTemplate>>;
 }
 
 export default function EditorWithStats({
   preview,
   data,
   setCodeData,
+  code,
+  options,
+  setoptions,
 }: EditorProps) {
   const extensionObject = {
     javascript: javascript({ jsx: true }),
     python: python(),
     java: java(),
   };
-  const [options, setoptions] = useState<codeTemplate>(data[0]);
+  // const [options, setoptions] = useState<codeTemplate>(data[0]);
 
+  useEffect(() => {
+    console.log("options", options);
+  }, [options]);
   const handleChange = (e: codeTemplate) => {
     console.log("this is eeeeeeee", e);
     setoptions(e);
-    // console.log(e.value.judge0Id);
-    setCodeData((prev) => ({
-      ...prev,
+    console.log(e);
+    setCodeData({
+      code: e.boilerPlate,
       languageId: e.judge0Id,
       label: e.label,
-    }));
+    });
   };
 
   return (
@@ -66,7 +75,7 @@ export default function EditorWithStats({
       rounded-b-3xl overflow-scroll shadow-lg flex flex-col "
       >
         <CodeMirror
-          value={options.boilerPlate}
+          value={code}
           height="100%"
           width="100%"
           readOnly={preview}
@@ -86,13 +95,4 @@ export default function EditorWithStats({
       </div>
     </div>
   );
-}
-
-{
-  /* Status bar */
-}
-{
-  /* <div className="bg-[#2c2c2c] text-gray-300 text-sm px-4 py-2 flex justify-end">
-  {stats.words} words | {stats.lines} lines
-  </div> */
 }

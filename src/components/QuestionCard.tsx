@@ -1,12 +1,16 @@
 import { useNavigate } from "react-router-dom";
-import useAuth from "../hooks/useAuth";
-
+import { MdFormatListBulletedAdd } from "react-icons/md";
+import { FaRegCircle } from "react-icons/fa";
+import { FaRegCheckCircle } from "react-icons/fa";
 interface QuestionCardProps {
   number: string;
   title: string;
   acRate: number;
   difficulty: string;
   id: number;
+  uniqueId: string;
+  handleAddToList?: (uniqueId: string) => void;
+  isSolved?: boolean;
 }
 
 const QuestionCard = ({
@@ -15,13 +19,14 @@ const QuestionCard = ({
   title,
   acRate,
   difficulty,
+  uniqueId,
+  isSolved,
+  handleAddToList,
 }: QuestionCardProps) => {
-  const { auth } = useAuth()!;
   // Conditionally format the difficulty string
   const displayDifficulty = difficulty === "Medium" ? "Med." : difficulty;
   const accuracy = acRate.toFixed(1);
-  console.log("this is auth", auth);
-  // Determine the text color based on difficulty
+
   const difficultyColor =
     difficulty === "Hard"
       ? "text-red-500"
@@ -35,18 +40,34 @@ const QuestionCard = ({
     <div
       className={`w-[95%] max-h-max p-4 rounded-lg ${
         id % 2 === 0 ? "bg-[#1A1A1A]" : "bg-[#272727]"
-      } flex justify-between`}
-      onClick={() => navigate(`/problem/${title}`)}
+      } flex justify-between `}
     >
-      <div className="gap-2 px-2 flex">
+      <div className="gap-2 px-2 flex items-center">
+        <div>
+          {isSolved ? <FaRegCheckCircle color="#6dcb4d" /> : <FaRegCircle />}
+        </div>
         <div>{number}.</div>
-        <div>{title}</div>
+        <div
+          className="cursor-pointer"
+          onClick={() => navigate(`/problem/${title}`)}
+        >
+          {title}
+        </div>
       </div>
       <div className="gap-5 px-2 flex">
         <div>{accuracy}%</div>
         <div className={`${difficultyColor} font-semibold`}>
           {displayDifficulty}
         </div>
+
+        {handleAddToList && (
+          <button
+            className="cursor-pointer  rounded-xl px-2"
+            onClick={() => handleAddToList(uniqueId)}
+          >
+            <MdFormatListBulletedAdd color="#6ccb52" />
+          </button>
+        )}
       </div>
     </div>
   );
