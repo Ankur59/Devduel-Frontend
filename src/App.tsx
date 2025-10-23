@@ -16,6 +16,8 @@ import CheckAuth from "./components/CheckAuth.tsx";
 import ProfilePage from "./pages/Profile.tsx";
 import EditProfile from "./pages/EditProfile.tsx";
 import Lists from "./pages/Lists.tsx";
+import ForgotPassword from "./pages/ForgotPassword.tsx";
+import ResetPassword from "./pages/ResetPassword.tsx";
 
 function App() {
   return (
@@ -27,6 +29,8 @@ function App() {
           <Route path="" element={<CheckAuth />}>
             <Route path="" element={<HomePage />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/login/forgot-password" element={<ForgotPassword />} />
+            <Route path="/login/reset-password" element={<ResetPassword />} />
             <Route path="verify-email/:token" element={<VerifyEmail />} />
             <Route path="register" element={<Register />} />
           </Route>

@@ -103,7 +103,12 @@ const LoginCard = () => {
         <div className="mb-3">
           <div className="font-medium md:w-80 text-sm mb-1 w-70 justify-between flex">
             <label>Password:</label>
-            <label className="cursor-pointer">Forgot Password?</label>
+            <label
+              className="cursor-pointer"
+              onClick={() => navigate("/login/forgot-password")}
+            >
+              Forgot Password?
+            </label>
           </div>
           <input
             id="password"
