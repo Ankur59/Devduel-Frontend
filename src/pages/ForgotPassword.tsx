@@ -45,6 +45,7 @@ const ForgotPassword = () => {
             />
           </div>
           <button
+            disabled={loading}
             type="submit"
             className="w-full py-1 bg-white text-black font-medium rounded cursor-pointer"
           >

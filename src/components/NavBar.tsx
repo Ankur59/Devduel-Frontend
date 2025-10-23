@@ -34,7 +34,7 @@ const NavBar = () => {
               src={logo}
               alt="Logo"
               height={70}
-              width={80}
+              width={60}
               onClick={() => navigate("/Dashboard")}
               className="hover:cursor-pointer"
             />
