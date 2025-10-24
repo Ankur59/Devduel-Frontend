@@ -4,13 +4,16 @@ import ComponentB from "../components/ComponentB";
 import ComponentC from "../components/ComponentC"; // bottom one
 import Confetti from "confetti-react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import LoadingScreen from "../components/Loading";
 import { NavigationBar } from "../components/ExecutionNavbar/Navigation";
 import { type TestResult } from "../components/ExecutionBottom/Testresult";
 import { type QuestionProp } from "../components/ComponentA";
 import { type codeTemplate } from "@/types/questionFormInterface";
+import ScroreModal from "@/components/ScoreCard/ScroreModal";
+import { toast } from "react-toastify";
+import { type feedback } from "@/components/Result";
 
 interface codeDataProp {
   languageId: number;
@@ -36,7 +39,14 @@ export default function SplitLayout() {
   const [submitting, setSubmitting] = useState(false);
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState<TestResult>();
-
+  const [celebrateModal, setCelebrateModal] = useState(false);
+  const [aiFeedback, setAiFeedback] = useState<feedback>({
+    efficiency: "",
+    readability: "",
+    bestPractices: "",
+    overall: "",
+  });
+  const pointsEarned = useRef(0);
   const [data, setData] = useState({
     _id: "",
     QuestionId: "",
@@ -122,7 +132,11 @@ export default function SplitLayout() {
       });
 
       console.log(response.data.data, "seeee");
-      setFinalExec(response.data.data);
+      setFinalExec(response?.data?.data.response);
+      if (response?.data?.data.celebrate) {
+        toast.success(`Rating earned ${response?.data?.data.points}`);
+      }
+      setAiFeedback(response.data?.data?.feedback);
     } catch (error) {
       console.log(error);
     } finally {
@@ -161,7 +175,12 @@ export default function SplitLayout() {
 
   return (
     <>
-      {/* <Confetti width={width} height={height} /> */}
+      {celebrateModal && <Confetti width={width} height={height} />}
+      <ScroreModal
+        data={pointsEarned.current}
+        handleClose={() => setCelebrateModal(false)}
+        open={celebrateModal}
+      />
       {/* {loading && <LoadingScreen loading={loading} />} */}
       <NavigationBar
         onPlayClick={() => handleRun()}
@@ -204,6 +223,7 @@ export default function SplitLayout() {
             <ComponentA
               data={data.description}
               finalExec={finalExec}
+              feedback={aiFeedback}
               basicInfo={basicInfo}
               solutions={data.solution}
               questionId={data.QuestionId}

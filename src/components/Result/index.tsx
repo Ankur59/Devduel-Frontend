@@ -1,24 +1,35 @@
 import type { finalExec } from "../ComponentA";
+
+interface feedback {
+  efficiency: string;
+  readability: string;
+  bestPractices: string;
+  overall: string;
+}
+
 interface ResultProps {
   data: finalExec | string;
+  feedback: feedback;
 }
-const Result = ({ data }: ResultProps) => {
+const Result = ({ data, feedback }: ResultProps) => {
   // console.log("coming", data);
   return (
     <div className="h-full w-full min-w-2.5 justify-center bg-[#262626]  px-10 overflow-y-scroll overflow-x-hidden py-[15px]">
+      {/* default case when no submissions */}
       {typeof data != "string" && data.output.length === 0 && (
         <p className="h-full w-full flex items-center justify-center">
           You haven't submitted anything yet.
         </p>
       )}
 
+      {/* for runtime errors */}
       {typeof data === "string" && (
         <div className="w-[99%] px-2 py-3 rounded-2xl text-red-600 bg-[#362B2A]">
           {data}
         </div>
       )}
 
-      {/* here */}
+      {/* this is for when the output don't match */}
       {typeof data != "string" &&
         Array.isArray(data.output) &&
         data.output[0]?.success === false &&
@@ -81,11 +92,13 @@ const Result = ({ data }: ResultProps) => {
           </>
         ))}
 
+      {/* this is for when the code is correct and all cases are passed */}
       {typeof data != "string" &&
         Array.isArray(data.output) &&
-        data.output[0]?.success === true && <div>success</div>}
+        data.output[0]?.success === true && <div>{feedback.bestPractices}</div>}
     </div>
   );
 };
 
+export type { feedback };
 export default Result;
