@@ -13,7 +13,7 @@ const Lists = () => {
   const [problems, setProblems] = useState<questionsdata[]>([]);
   const axiosPrivate = useAxiosPrivate();
   const { id } = useParams();
-
+  console.log("this is problems", problems);
   useEffect(() => {
     const getListDetails = async () => {
       try {
@@ -74,6 +74,7 @@ const Lists = () => {
                   id={idx}
                   uniqueId={item._id}
                   number={item.questionId}
+                  isSolved={item.isSolved}
                   title={item.titleSlug}
                 />
               ))}

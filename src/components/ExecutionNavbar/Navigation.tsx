@@ -4,10 +4,7 @@ import { ChevronLeft, Play, Upload, User, Crown } from "lucide-react";
 import { Button } from "../ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import {
-  FadeLoader,
   PulseLoader,
-  RotateLoader,
-  SyncLoader,
 } from "react-spinners";
 
 interface NavigationBarProps {

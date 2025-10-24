@@ -1,6 +1,6 @@
 import ComponentC from "../ComponentC";
 import Split from "react-split";
-import ComponentA from "../ComponentA";
+// import ComponentA from "../ComponentA";
 // import ComponentB from "../ComponentB";
 import { useEffect, useState } from "react";
 import type { finalData } from "../../types/questionFormInterface";
@@ -47,7 +47,7 @@ const Preview = ({ getter }: PreviewProps) => {
           cursor="col-resize"
           className="flex h-full rounded-3xl"
         >
-          <ComponentA data={getter.description} solutions={getter.solutions}  />
+          {/* <ComponentA data={getter.description} solutions={getter.solutions}  /> */}
           {/* <ComponentB
             preview={true}
             data={getter.Templates}

@@ -2,16 +2,14 @@ import Split from "react-split";
 import ComponentA from "../components/ComponentA";
 import ComponentB from "../components/ComponentB";
 import ComponentC from "../components/ComponentC"; // bottom one
-import Confetti from "confetti-react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import LoadingScreen from "../components/Loading";
 import { NavigationBar } from "../components/ExecutionNavbar/Navigation";
 import { type TestResult } from "../components/ExecutionBottom/Testresult";
 import { type QuestionProp } from "../components/ComponentA";
 import { type codeTemplate } from "@/types/questionFormInterface";
-import ScroreModal from "@/components/ScoreCard/ScroreModal";
 import { toast } from "react-toastify";
 import { type feedback } from "@/components/Result";
 
@@ -25,10 +23,6 @@ export default function SplitLayout() {
   const axiosPrivate = useAxiosPrivate();
   const navigate = useNavigate();
   const { id } = useParams(); // this will be the titleSlug
-  const [windowSize, setWindowSize] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight,
-  });
   const [finalExec, setFinalExec] = useState({
     memory: "",
     status: "",
@@ -39,14 +33,14 @@ export default function SplitLayout() {
   const [submitting, setSubmitting] = useState(false);
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState<TestResult>();
-  const [celebrateModal, setCelebrateModal] = useState(false);
+
   const [aiFeedback, setAiFeedback] = useState<feedback>({
     efficiency: "",
     readability: "",
     bestPractices: "",
     overall: "",
   });
-  const pointsEarned = useRef(0);
+
   const [data, setData] = useState({
     _id: "",
     QuestionId: "",
@@ -90,17 +84,10 @@ export default function SplitLayout() {
     label: "JavaScript (Node.js)",
     code: "",
   });
-
-  useEffect(() => {
-    const handleResize = () =>
-      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
   // useEffect(() => {
   //   console.log("this is code data", codeData);
   // }, [codeData]);
-  const { innerWidth: width, innerHeight: height } = window;
+
   const handleRun = async () => {
     setRunning(true);
     try {
@@ -175,12 +162,8 @@ export default function SplitLayout() {
 
   return (
     <>
-      {celebrateModal && <Confetti width={width} height={height} />}
-      <ScroreModal
-        data={pointsEarned.current}
-        handleClose={() => setCelebrateModal(false)}
-        open={celebrateModal}
-      />
+  
+    
       {/* {loading && <LoadingScreen loading={loading} />} */}
       <NavigationBar
         onPlayClick={() => handleRun()}
