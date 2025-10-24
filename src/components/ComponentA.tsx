@@ -5,7 +5,7 @@ import { FaClockRotateLeft } from "react-icons/fa6";
 import Descriptiontags from "./Descriptiontags";
 import { useEffect, useRef, useState } from "react";
 import { GrScorecard } from "react-icons/gr";
-import Result from "./Result";
+import Result, { type feedback } from "./Result";
 import { MdLabel } from "react-icons/md";
 import Collapsible from "react-collapsible";
 import { FaBuilding } from "react-icons/fa";
@@ -54,12 +54,14 @@ interface compAProps {
   basicInfo?: QuestionProp;
   solutions: solution;
   questionId?: string;
+  feedback: feedback;
 }
 export default function ComponentA({
   data,
   finalExec,
   basicInfo,
   solutions,
+  feedback,
   questionId,
 }: compAProps) {
   const [getCurrent, setCurrent] = useState("Description");
@@ -289,18 +291,19 @@ export default function ComponentA({
         </div>
       )}
 
-      {finalExec && getCurrent === "Result" && <Result data={finalExec} />}
+      {finalExec && getCurrent === "Result" && (
+        <Result data={finalExec} feedback={feedback} />
+      )}
       {getCurrent === "Editorial" && <Editorial />}
       {/* Here give the new solution component or use this solution component */}
       {getCurrent === "Solutions" && <CodeSolution data={solutions} />}
-      {getCurrent === "Submission" &&
-        questionId && (
-          <Submissions
-            questionId={questionId}
-            getter={submissionInfo}
-            setter={setSubmissionInfo}
-          />
-        )}
+      {getCurrent === "Submission" && questionId && (
+        <Submissions
+          questionId={questionId}
+          getter={submissionInfo}
+          setter={setSubmissionInfo}
+        />
+      )}
     </div>
   );
 }

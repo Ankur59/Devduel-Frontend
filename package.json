@@ -28,6 +28,7 @@
     "@vercel/analytics": "^1.5.0",
     "axios": "^1.11.0",
     "class-variance-authority": "^0.7.1",
+    "confetti-react": "^2.6.0",
     "dayjs": "^1.11.18",
     "formik": "^2.4.6",
     "geist": "^1.5.1",

@@ -12,7 +12,8 @@ interface ProfileCardProps {
   firstName: string;
   lastName: string;
   userName: string;
-
+  rating: string;
+  avatar: string;
   bio: string;
 }
 
@@ -21,6 +22,8 @@ const ProfileCard = ({
   firstName,
   lastName,
   userName,
+  rating,
+  avatar,
 }: ProfileCardProps) => {
   const navigate = useNavigate();
   const axiosPrivate = useAxiosPrivate();
@@ -95,7 +98,7 @@ const ProfileCard = ({
             />
           ) : (
             <img
-              src={profilepic}
+              src={avatar ? avatar : profilepic}
               alt="User profile"
               className="w-[90px] h-[90px] object-cover rounded-2xl"
             />
@@ -125,7 +128,9 @@ const ProfileCard = ({
             <div className="text-sm text-[#959595]">{userName}</div>
           </div>
           <div className="h-[47%] w-[100%] flex flex-col p-[2px] justify-end">
-            <div>Rank:</div>
+            <div className="truncate max-w-[10rem] font-bold">
+              Rating: {rating}
+            </div>
           </div>
         </div>
       </div>

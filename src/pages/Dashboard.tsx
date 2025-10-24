@@ -3,6 +3,7 @@ import { PuffLoader } from "react-spinners";
 import useFetchQuestions from "../hooks/useFetchQuestions";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { RxLetterCaseUppercase } from "react-icons/rx";
+import { PiTreeStructureDuotone } from "react-icons/pi";
 
 import { MdDataArray } from "react-icons/md";
 import FilterButton from "../components/Buttons/FilterButton";
@@ -21,6 +22,8 @@ import { toast } from "react-toastify";
 import MyLists from "../components/ListsCard/ListCard";
 import useQuestionLists from "@/hooks/useQuestionList";
 import useStreakCalender from "@/hooks/useStreakCalender";
+import useAuth from "@/hooks/useAuth";
+import { BsInboxes } from "react-icons/bs";
 
 interface newListProps {
   title: string;
@@ -44,7 +47,7 @@ const Dashboard = () => {
     useStreakCalender();
 
   // const { } = useDebounce();
-
+  const { auth } = useAuth()!;
   const axiosPrivate = useAxiosPrivate();
 
   const [filter, setFilter] = useState<string>("All Topics");
@@ -53,6 +56,9 @@ const Dashboard = () => {
   // For Add to list modal
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   // const [listNames, setListNames] = useState(["No Lists Found"]);
+  useEffect(() => {
+    console.log("this is auth.......", auth);
+  }, [auth]);
   const [addingListItem, setAddingItem] = useState(false);
   const [selectedList, setSelectedList] = useState<string>("");
   //
@@ -139,16 +145,26 @@ const Dashboard = () => {
       logocolor: "#007bff",
     },
     {
-      name: "Arrays",
+      name: "Array",
       logo: <MdDataArray size={20} />,
       // A vibrant, energetic green
       logocolor: "#28a745",
     },
     {
-      name: "Strings",
+      name: "String",
       logo: <RxLetterCaseUppercase size={20} />,
       // A deep, trustworthy purple/indigo
-      logocolor: "#6f42c1",
+      logocolor: "#FAC800",
+    },
+    {
+      name: "Linked List",
+      logo: <BsInboxes />,
+      logocolor: "red",
+    },
+    {
+      name: "Tree",
+      logo: <PiTreeStructureDuotone />,
+      logocolor: "#1565c0",
     },
   ];
   const handleModalClose = () => {
@@ -186,7 +202,7 @@ const Dashboard = () => {
 
   return (
     // Parent of the page things
-    <div className="flex flex-col lg:flex-row min-h-screen w-screen bg-[#1A1A1A] pt-30  text-white items-center justify-center gap-5 ">
+    <div className="flex flex-col lg:flex-row min-h-screen  w-[calc(100vw-20px)]  bg-[#1A1A1A] pt-30  text-white items-center justify-center gap-1 [scrollbar-gutter:stable]">
       <ModalComp
         handleClose={handleModalClose}
         open={modalOpen}
@@ -247,7 +263,7 @@ const Dashboard = () => {
         {/* This is the main content area that will scroll independently */}
         <div className="flex-1 w-full flex items-center justify-center flex-col overflow-y-auto">
           <div className="w-[90%] flex flex-col items-center min-h-fit">
-            <div className=" flex w-[95%] gap-2 border-b-2 px-2 py-2 border-b-[#2C2C2C]">
+            <div className=" flex w-[95%] border-b-2 px-2 py-2 gap-5 border-b-[#2C2C2C]">
               {filterData.map((item, idx) => (
                 <FilterButton
                   key={idx}

@@ -15,15 +15,13 @@ interface errorProps {
 }
 
 const LoginCard = () => {
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   // const axiosPrivate = useAxiosPrivate();
   const from = location.state?.from?.pathname || "/dashboard";
   const [error, setError] = useState<errorProps>({});
   const { setAuth } = useAuth()!;
-  // useEffect(() => {
-  //   console.log(auth);
-  // }, [auth]);
   const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
     useFormik({
       initialValues: {
@@ -33,6 +31,7 @@ const LoginCard = () => {
       onSubmit: async (values) => {
         setError({});
         try {
+          setLoading(true);
           const response = await axiosPrivate.post(
             "/users/login",
             {
@@ -62,6 +61,8 @@ const LoginCard = () => {
               error.response?.data || { message: "Something went wrong" }
             );
           }
+        } finally {
+          setLoading(false);
         }
       },
       validationSchema: loginSchema,
@@ -74,7 +75,7 @@ const LoginCard = () => {
     >
       <div className="flex flex-col items-center justify-center text-center gap-2">
         <h1 className="text-xl font-bold">Login to your account</h1>
-        <p className="text-muted-foreground text-sm text-balance text-[#949494]">
+        <p className="text-sm text-balance text-[#949494]">
           Enter your credential to access your account
         </p>
       </div>
@@ -103,7 +104,12 @@ const LoginCard = () => {
         <div className="mb-3">
           <div className="font-medium md:w-80 text-sm mb-1 w-70 justify-between flex">
             <label>Password:</label>
-            <label className="cursor-pointer">Forgot Password?</label>
+            <label
+              className="cursor-pointer"
+              onClick={() => navigate("/login/forgot-password")}
+            >
+              Forgot Password?
+            </label>
           </div>
           <input
             id="password"
@@ -126,7 +132,10 @@ const LoginCard = () => {
 
         <button
           type="submit"
-          className="w-full py-1 bg-white text-black font-medium rounded cursor-pointer"
+          disabled={loading}
+          className={`w-full py-1 ${
+            loading ? "bg-gray-600 cursor-not-allowed opacity-50" : "bg-white"
+          } bg-white text-black font-medium rounded cursor-pointer`}
         >
           Submit
         </button>

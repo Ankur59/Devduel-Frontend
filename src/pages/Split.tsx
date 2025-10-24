@@ -2,8 +2,7 @@ import Split from "react-split";
 import ComponentA from "../components/ComponentA";
 import ComponentB from "../components/ComponentB";
 import ComponentC from "../components/ComponentC"; // bottom one
-
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import LoadingScreen from "../components/Loading";
@@ -11,6 +10,8 @@ import { NavigationBar } from "../components/ExecutionNavbar/Navigation";
 import { type TestResult } from "../components/ExecutionBottom/Testresult";
 import { type QuestionProp } from "../components/ComponentA";
 import { type codeTemplate } from "@/types/questionFormInterface";
+import { toast } from "react-toastify";
+import { type feedback } from "@/components/Result";
 
 interface codeDataProp {
   languageId: number;
@@ -20,6 +21,7 @@ interface codeDataProp {
 
 export default function SplitLayout() {
   const axiosPrivate = useAxiosPrivate();
+  const navigate = useNavigate();
   const { id } = useParams(); // this will be the titleSlug
   const [finalExec, setFinalExec] = useState({
     memory: "",
@@ -27,8 +29,17 @@ export default function SplitLayout() {
     output: [],
     time: 0,
   });
+  const [running, setRunning] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState<TestResult>();
+
+  const [aiFeedback, setAiFeedback] = useState<feedback>({
+    efficiency: "",
+    readability: "",
+    bestPractices: "",
+    overall: "",
+  });
 
   const [data, setData] = useState({
     _id: "",
@@ -73,13 +84,12 @@ export default function SplitLayout() {
     label: "JavaScript (Node.js)",
     code: "",
   });
-
   // useEffect(() => {
   //   console.log("this is code data", codeData);
   // }, [codeData]);
 
   const handleRun = async () => {
-    setLoading(true);
+    setRunning(true);
     try {
       const response = await axiosPrivate.post("/execute/runcode", {
         sourceCode: codeData.code,
@@ -95,11 +105,11 @@ export default function SplitLayout() {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setRunning(false);
     }
   };
   const handleSubmit = async () => {
-    setLoading(true);
+    setSubmitting(true);
     try {
       const response = await axiosPrivate.post("/execute/submit", {
         sourceCode: codeData.code,
@@ -109,11 +119,15 @@ export default function SplitLayout() {
       });
 
       console.log(response.data.data, "seeee");
-      setFinalExec(response.data.data);
+      setFinalExec(response?.data?.data.response);
+      if (response?.data?.data.celebrate) {
+        toast.success(`Rating earned ${response?.data?.data.points}`);
+      }
+      setAiFeedback(response.data?.data?.feedback);
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
   const handleRequest = async () => {
@@ -145,12 +159,19 @@ export default function SplitLayout() {
   if (loading === true) {
     return <LoadingScreen loading={loading} />;
   }
+
   return (
     <>
+  
+    
       {/* {loading && <LoadingScreen loading={loading} />} */}
       <NavigationBar
         onPlayClick={() => handleRun()}
         onSubmitClick={() => handleSubmit()}
+        onBackClick={() => navigate(-1)}
+        onUserClick={() => navigate("/profile")}
+        isRunning={running}
+        isSubmitting={submitting}
       />
       <div className="h-[93vh] w-screen bg-[#0F0F0F] p-2 overflow-y-hidden">
         {/* <NavBar /> */}
@@ -185,6 +206,7 @@ export default function SplitLayout() {
             <ComponentA
               data={data.description}
               finalExec={finalExec}
+              feedback={aiFeedback}
               basicInfo={basicInfo}
               solutions={data.solution}
               questionId={data.QuestionId}

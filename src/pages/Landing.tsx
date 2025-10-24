@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 export default function HomePage() {
   const navigate = useNavigate();
   return (
-    <div className="min-h-screen min-w-screen bg-background text-foreground">
+    <div className="min-h-screen w-[99vw] bg-background text-foreground">
       {/* Header */}
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
