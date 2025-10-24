@@ -2,8 +2,8 @@ import Split from "react-split";
 import ComponentA from "../components/ComponentA";
 import ComponentB from "../components/ComponentB";
 import ComponentC from "../components/ComponentC"; // bottom one
-
-import { useParams } from "react-router-dom";
+import Confetti from "confetti-react";
+import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import LoadingScreen from "../components/Loading";
@@ -20,13 +20,20 @@ interface codeDataProp {
 
 export default function SplitLayout() {
   const axiosPrivate = useAxiosPrivate();
+  const navigate = useNavigate();
   const { id } = useParams(); // this will be the titleSlug
+  const [windowSize, setWindowSize] = useState({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
   const [finalExec, setFinalExec] = useState({
     memory: "",
     status: "",
     output: [],
     time: 0,
   });
+  const [running, setRunning] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState<TestResult>();
 
@@ -74,12 +81,18 @@ export default function SplitLayout() {
     code: "",
   });
 
+  useEffect(() => {
+    const handleResize = () =>
+      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
   // useEffect(() => {
   //   console.log("this is code data", codeData);
   // }, [codeData]);
-
+  const { innerWidth: width, innerHeight: height } = window;
   const handleRun = async () => {
-    setLoading(true);
+    setRunning(true);
     try {
       const response = await axiosPrivate.post("/execute/runcode", {
         sourceCode: codeData.code,
@@ -95,11 +108,11 @@ export default function SplitLayout() {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setRunning(false);
     }
   };
   const handleSubmit = async () => {
-    setLoading(true);
+    setSubmitting(true);
     try {
       const response = await axiosPrivate.post("/execute/submit", {
         sourceCode: codeData.code,
@@ -113,7 +126,7 @@ export default function SplitLayout() {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
   const handleRequest = async () => {
@@ -145,12 +158,18 @@ export default function SplitLayout() {
   if (loading === true) {
     return <LoadingScreen loading={loading} />;
   }
+
   return (
     <>
+      {/* <Confetti width={width} height={height} /> */}
       {/* {loading && <LoadingScreen loading={loading} />} */}
       <NavigationBar
         onPlayClick={() => handleRun()}
         onSubmitClick={() => handleSubmit()}
+        onBackClick={() => navigate(-1)}
+        onUserClick={() => navigate("/profile")}
+        isRunning={running}
+        isSubmitting={submitting}
       />
       <div className="h-[93vh] w-screen bg-[#0F0F0F] p-2 overflow-y-hidden">
         {/* <NavBar /> */}

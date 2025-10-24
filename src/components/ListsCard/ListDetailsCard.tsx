@@ -45,7 +45,7 @@ const ListDetailsCard = ({ data }: listCardProps) => {
           <div className="text-black text-xl font-mono">Practice</div>
         </div>
       </div>
-      <div className="whitespace-nowrap truncate overflow-hidden max-w-[400px]">
+      <div className="truncate overflow-hidden max-w-[400px]">
         {data.description}
       </div>
     </div>

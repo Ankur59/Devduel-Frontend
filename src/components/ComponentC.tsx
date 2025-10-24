@@ -18,6 +18,9 @@ export default function ComponentC({ testCase, section, results }: compCProps) {
   useEffect(() => {
     console.log("hghghgh", results);
   }, [results]);
+  useEffect(() => {
+    console.log("changed", section);
+  }, [section]);
   const value = [
     {
       name: "Testcase",

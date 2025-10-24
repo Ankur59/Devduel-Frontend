@@ -1,16 +1,14 @@
 "use client";
 
-import {
-  ChevronLeft,
-
-  Play,
-  Upload,
-
-  User,
-  Crown,
-} from "lucide-react";
+import { ChevronLeft, Play, Upload, User, Crown } from "lucide-react";
 import { Button } from "../ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import {
+  FadeLoader,
+  PulseLoader,
+  RotateLoader,
+  SyncLoader,
+} from "react-spinners";
 
 interface NavigationBarProps {
   onBackClick?: () => void;
@@ -26,6 +24,8 @@ interface NavigationBarProps {
   onNotificationsClick?: () => void;
   onUserClick?: () => void;
   onPremiumClick?: () => void;
+  isRunning: boolean;
+  isSubmitting: boolean;
 }
 
 export function NavigationBar({
@@ -34,6 +34,8 @@ export function NavigationBar({
   onSubmitClick,
   onUserClick,
   onPremiumClick,
+  isRunning,
+  isSubmitting,
 }: NavigationBarProps) {
   return (
     <nav className="flex items-center justify-between px-4 py-2 bg-[#0F0F0F] text-white">
@@ -97,22 +99,34 @@ export function NavigationBar({
       {/* Center Section */}
       <div className="flex items-center gap-2">
         <Button
+          disabled={isRunning}
           variant="ghost"
           size="sm"
           onClick={onPlayClick}
           className="text-gray-300 hover:text-white hover:bg-gray-800 p-1.5"
         >
-          <Play className="h-4 w-4" />
+          {isRunning ? (
+            <PulseLoader color="white" size={6} speedMultiplier={1} />
+          ) : (
+            <Play className="h-4 w-4" />
+          )}
         </Button>
 
         <Button
           variant="ghost"
+          disabled={isSubmitting}
           size="sm"
           onClick={onSubmitClick}
           className="text-green-400 hover:text-green-300 hover:bg-gray-800 px-3 py-1.5 text-sm font-medium"
         >
-          <Upload className="h-4 w-4 mr-1.5" />
-          Submit
+          {isSubmitting ? (
+            <PulseLoader color="white" size={6} speedMultiplier={1} />
+          ) : (
+            <span className="flex">
+              <Upload className="h-4 w-4 mr-1.5" />
+              Submit
+            </span>
+          )}
         </Button>
 
         {/* <Button
@@ -123,7 +137,7 @@ export function NavigationBar({
         >
           <Share2 className="h-4 w-4" />
         </Button> */}
-{/* 
+        {/* 
         <Button
           variant="ghost"
           size="sm"
