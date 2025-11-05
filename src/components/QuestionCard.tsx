@@ -48,7 +48,7 @@ const QuestionCard = ({
         </div>
         <div className="">{number}.</div>
         <div
-          className=" max-w-[20px] sm:max-w-[80px]  lg-max-w-fit cursor-pointer bg-red-800 line-clamp-1"
+          className="max-w-[20px] sm:max-w-[80px]  lg:max-w-fit cursor-pointer  line-clamp-1"
           onClick={() => navigate(`/problem/${title}`)}
         >
           {title}
