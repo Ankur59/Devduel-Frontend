@@ -230,7 +230,7 @@ const Dashboard = () => {
       </button>
       <div className="min-w-[100%] lg:min-w-[70%] flex flex-col items-center justify-center min-h-[100vh] gap-5 ">
         {/*  */}
-        <div className=" hidden w-[100%] gap-5  lg:flex flex-col  items-center justify-center bg-red-900">
+        <div className=" hidden w-[100%] gap-5  lg:flex flex-col  items-center justify-center ">
           <div className="w-[90%]  px-4 py-2 flex flex-col gap-5">
             {/*  */}
             <div className=" max-w-fit px-5 py-2 rounded-2xl  flex gap-2 items-center justify-center  text-[#d1cece] bg-[#313131] ">
@@ -262,8 +262,8 @@ const Dashboard = () => {
         {/*  */}
         {/* This is the main content area that will scroll independently */}
         <div className="flex-1 w-full flex items-center justify-center flex-col ">
-          <div className="w-[90%] flex flex-col items-center min-h-fit">
-            <div className="flex w-[95%] border-b-2 px-2 py-2 gap-5 border-b-[#2C2C2C] mb-2  overflow-x-scroll [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="w-[100%] flex flex-col items-center min-h-fit">
+            <div className="flex w-[95%] border-b-2 px-2 py-2 gap-5 border-b-[#2C2C2C] mb-2  overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {filterData.map((item, idx) => (
                 <FilterButton
                   key={idx}

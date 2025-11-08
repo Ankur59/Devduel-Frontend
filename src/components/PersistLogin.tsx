@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import useRefreshToken from "../hooks/useRefreshToken";
 import useAuth from "../hooks/useAuth";
 import { Outlet } from "react-router-dom";
-import { PuffLoader } from "react-spinners";
+import { PropagateLoader } from "react-spinners";
 
 const PersistLogin = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -19,7 +19,7 @@ const PersistLogin = () => {
         setIsLoading(false);
       }
     };
-    
+
     if (!auth.accessToken) {
       verifyRefreshToken();
     } else {
@@ -31,7 +31,7 @@ const PersistLogin = () => {
     <>
       {isLoading ? (
         <div className="flex h-screen w-screen items-center justify-center">
-          <PuffLoader color="white"/>
+          <PropagateLoader color="white" />
         </div>
       ) : (
         <Outlet />
