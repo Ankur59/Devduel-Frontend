@@ -40,29 +40,29 @@ const QuestionCard = ({
     <div
       className={`w-[95%] max-h-max p-4 rounded-lg ${
         id % 2 === 0 ? "bg-[#1A1A1A]" : "bg-[#272727]"
-      } flex justify-between `}
+      } flex justify-between`}
     >
       <div className="gap-2 px-2 flex items-center">
-        <div>
+        <div className="">
           {isSolved ? <FaRegCheckCircle color="#6dcb4d" /> : <FaRegCircle />}
         </div>
-        <div>{number}.</div>
+        <div className="">{number}.</div>
         <div
-          className="cursor-pointer"
+          className="max-w-[20px] sm:max-w-[80px]  lg:max-w-fit cursor-pointer  line-clamp-1"
           onClick={() => navigate(`/problem/${title}`)}
         >
           {title}
         </div>
       </div>
       <div className="gap-5 px-2 flex">
-        <div>{accuracy}%</div>
+        <div className="">{accuracy}%</div>
         <div className={`${difficultyColor} font-semibold`}>
           {displayDifficulty}
         </div>
 
         {handleAddToList && (
           <button
-            className="cursor-pointer  rounded-xl px-2"
+            className="cursor-pointer  rounded-xl px-2 "
             onClick={() => handleAddToList(uniqueId)}
           >
             <MdFormatListBulletedAdd color="#6ccb52" />
