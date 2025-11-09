@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import useAuth from "../../hooks/useAuth";
 import { useLocation, useNavigate } from "react-router-dom";
-import { axiosPrivate } from "../../api/axios";
+import axios from "../../api/axios";
 import { AxiosError } from "axios";
 
 interface errorProps {
@@ -32,7 +32,7 @@ const LoginCard = () => {
         setError({});
         try {
           setLoading(true);
-          const response = await axiosPrivate.post(
+          const response = await axios.post(
             "/users/login",
             {
               email: values.email.trim(),
@@ -43,8 +43,9 @@ const LoginCard = () => {
               headers: { "Content-Type": "application/json" },
             }
           );
-          console.log("response", response);
+          console.log("response", response.data.data.Code);
           const data = response.data.data.userInfo;
+
           setAuth({
             user: {
               id: data._id,
@@ -52,6 +53,7 @@ const LoginCard = () => {
               name: data.firstName + " " + data.lastName,
             },
             accessToken: response.data.data.AccessToken,
+            roleCode: response.data.data.Code,
           });
           navigate(from, { replace: true });
         } catch (error) {

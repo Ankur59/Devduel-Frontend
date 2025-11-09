@@ -12,6 +12,7 @@ const useRefreshToken = () => {
       setAuth((prev) => ({
         ...prev,
         accessToken: response.data.data.accessToken,
+        roleCode: response.data.data.Code,
       }));
       return response.data.data.accessToken;
     } catch (error) {

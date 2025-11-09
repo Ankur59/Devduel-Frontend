@@ -1,8 +1,4 @@
-import React, {
-  createContext,
-  useState,
-  type ReactNode,
-} from "react";
+import React, { createContext, useState, type ReactNode } from "react";
 
 interface AuthProp {
   accessToken?: string;
@@ -11,6 +7,7 @@ interface AuthProp {
     email?: string;
     name?: string;
   };
+  roleCode?: string;
 }
 
 interface AuthContextType {
@@ -21,8 +18,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [auth, setAuth] = useState<AuthProp>({
-  });
+  const [auth, setAuth] = useState<AuthProp>({});
 
   return (
     <AuthContext.Provider value={{ auth, setAuth }}>
