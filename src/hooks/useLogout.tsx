@@ -8,7 +8,6 @@ const useLogout = () => {
     try {
       console.log("running");
       const response = await axiosPrivate.post("/users/logout");
-      console.log(response);
     } catch (error) {
       console.log(error);
     } finally {

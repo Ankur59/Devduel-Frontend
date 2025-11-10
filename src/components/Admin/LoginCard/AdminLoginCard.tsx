@@ -3,25 +3,34 @@ import useAuth from "@/hooks/useAuth";
 import { AxiosError } from "axios";
 import { Loader } from "lucide-react";
 import React, { useState } from "react";
-import { PropagateLoader } from "react-spinners";
+import { useNavigate } from "react-router-dom";
 
 const AdminLoginCard = () => {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  const from ="/admin/testing";
   const { setAuth } = useAuth()!;
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       setLoading(true);
       setError("");
-      const response = await axios.post("/auth/admin/login", {
-        email,
-        password,
-      });
-      console.log(response);
+      const response = await axios.post(
+        "/auth/admin/login",
+        {
+          email,
+          password,
+        },
+        {
+          withCredentials: true,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
       const data = response.data.data.userInfo;
       setAuth({
         user: {
@@ -32,10 +41,13 @@ const AdminLoginCard = () => {
         accessToken: response.data.data.AccessToken,
         roleCode: response.data.data.Code,
       });
-      console.log(response);
+      navigate(from, { replace: true });
     } catch (error) {
       if (error instanceof AxiosError) {
-        console.log(error);
+        console.log("here", error);
+        setError(
+          error.response?.data?.message || { message: "Something went wrong" }
+        );
       }
     } finally {
       setLoading(false);
@@ -43,7 +55,8 @@ const AdminLoginCard = () => {
   };
   return (
     <div className="px-5 py-6 bg-white  border-gray-400 rounded-xl max-w-fit max-h-fit text-black flex flex-col items-center gap-4">
-      <h1 className="font-bold text-xl  ">Admin Login</h1>
+      {error && <p className="text-red-600 font-bold">{error}</p>}
+      <h1 className="font-bold text-xl">Admin Login</h1>
       <h3 className="text-[#5e5e5e]">
         Enter your details to login into dashboard
       </h3>

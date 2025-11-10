@@ -9,6 +9,7 @@ const useRefreshToken = () => {
       const response = await axios.get("/refresh", {
         withCredentials: true,
       });
+      console.log("this is from refresh", response);
       setAuth((prev) => ({
         ...prev,
         accessToken: response.data.data.accessToken,

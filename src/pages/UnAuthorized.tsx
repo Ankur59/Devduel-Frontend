@@ -1,6 +1,7 @@
 import UnauthorizedArt from "../assets/unauthorized.svg?react";
 
 const UnAuthorized = () => {
+  
   return (
     <div className="flex flex-col items-center justify-center w-screen h-screen gap-12 py-8 ">
       <UnauthorizedArt className="h-[50vh] aspect-video" />
