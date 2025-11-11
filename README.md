@@ -71,6 +71,10 @@ npm install
 npm start
 
 
+
+
+```
+
 ## 📸 Screenshots
 
 ### Dashboard
@@ -84,9 +88,6 @@ npm start
 
 ### Profile / Streak View
 ![Submission](./public/screenshots/Aftersubmission.png)
-
-
-```
 
 ## 🗺️ Future Plans
 
