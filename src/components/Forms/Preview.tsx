@@ -1,22 +1,40 @@
 import ComponentC from "../ComponentC";
 import Split from "react-split";
-// import ComponentA from "../ComponentA";
-// import ComponentB from "../ComponentB";
-import { useEffect, useState } from "react";
-import type { finalData } from "../../types/questionFormInterface";
+import ComponentB from "../ComponentB";
+import { useState } from "react";
+import {
+  type codeTemplate,
+  type finalData,
+} from "../../types/questionFormInterface";
+import PreviewA from "./Preview/PreviewA";
 interface PreviewProps {
   getter: finalData;
+  // basicInfo: QuestionProp;
 }
 const Preview = ({ getter }: PreviewProps) => {
-  // const [, setCodeData] = useState({
-  //   languageId: 63,
-  //   label: "JavaScript (Node.js)",
-  //   code: getter.solutions.javascript || "",
-  // });
+  const [basicInfo] = useState({
+    difficulty: getter.difficulty || "Unknown",
+    title: getter.title || "Not Found",
+    questionId: "0",
+    tags: getter.topics || ["Not found"],
+    isSolved: false,
+    companyTags: getter.companyTags || ["No tags"],
+  });
+  const [options, setOptions] = useState<codeTemplate>({
+    id: "javascript",
+    label: "Javascript",
+    _id: "sjdfsdf8h4b7bf",
+    // extension: La,Support;
+    judge0Id: 63,
+    boilerPlate: "some code",
+  });
+  const [, setCodeData] = useState({
+    languageId: 63,
+    label: "JavaScript (Node.js)",
+    code: getter.solutions.javascript || "",
+  });
   const [section] = useState("Testcase");
-  useEffect(() => {
-    console.log(getter.Templates);
-  }, [getter]);
+
   return (
     <div className="h-screen w-screen  p-2 overflow-y-hidden bg-[black]">
       {/* <NavBar /> */}
@@ -47,12 +65,18 @@ const Preview = ({ getter }: PreviewProps) => {
           cursor="col-resize"
           className="flex h-full rounded-3xl"
         >
-          {/* <ComponentA data={getter.description} solutions={getter.solutions}  /> */}
-          {/* <ComponentB
+          <PreviewA
+            data={getter.description}
+            solutions={getter.solutions}
+            basicInfo={basicInfo}
+          />
+          <ComponentB
             preview={true}
             data={getter.Templates}
             setCodeData={setCodeData}
-          /> */}
+            options={options}
+            setoptions={setOptions}
+          />
         </Split>
 
         {/* BOTTOM panel */}

@@ -42,7 +42,7 @@ function App() {
             <Route path="verify-email/:token" element={<VerifyEmail />} />
             <Route path="/login/reset-password" element={<ResetPassword />} />
             <Route path="/login/forgot-password" element={<ForgotPassword />} />
-            <Route path="/admin/login" element={<AdminLogin/>} />
+            <Route path="/admin/login" element={<AdminLogin />} />
             {/* Public routes ends */}
           </Route>
 
@@ -54,12 +54,13 @@ function App() {
               <Route path="/EditProfile" element={<EditProfile />} />
               <Route path="/lists/:id" element={<Lists />} />
             </Route>
-            <Route path="AddQuestion" element={<AddQuestions />} />
+
             <Route path={"problem/:id"} element={<SplitLayout />} />
             {/*Private Routes End*/}
           </Route>
 
           <Route element={<RequireAuth token={roles.ADMIN} />}>
+            <Route path="AddQuestion" element={<AddQuestions />} />
             <Route path="/admin/testing" element={<Test />} />
           </Route>
         </Route>
