@@ -20,6 +20,7 @@ import NotFound from "./pages/NotFound.tsx";
 import Test from "./pages/Admin/private/Test.tsx";
 import UnAuthorized from "./pages/UnAuthorized.tsx";
 import AdminLogin from "./pages/Admin/public/AdminLogin.tsx";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const roles = {
   ADMIN: "300",
@@ -36,7 +37,18 @@ function App() {
           <Route path="" element={<CheckAuth />}>
             {/* Public routes */}
             <Route path="" element={<HomePage />} />
-            <Route path="/login" element={<Login />} />
+
+            <Route
+              path="/login"
+              element={
+                <GoogleOAuthProvider
+                  clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
+                >
+                  <Login />
+                </GoogleOAuthProvider>
+              }
+            />
+
             <Route path="register" element={<Register />} />
 
             <Route path="verify-email/:token" element={<VerifyEmail />} />
