@@ -5,9 +5,10 @@ import { useState } from "react";
 
 import useAuth from "../../hooks/useAuth";
 import { useLocation, useNavigate } from "react-router-dom";
-import axios, { axiosPrivate } from "../../api/axios";
+import axios from "../../api/axios";
 import { AxiosError } from "axios";
-import { GoogleLogin, useGoogleLogin } from "@react-oauth/google";
+import { useGoogleLogin, type CodeResponse } from "@react-oauth/google";
+import { toast } from "react-toastify";
 
 interface errorProps {
   message?: string;
@@ -19,40 +20,65 @@ const LoginCard = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  // const axiosPrivate = useAxiosPrivate();
-
-  const responseGoogle = async (authResult) => {
-    try {
-      setLoading(true);
-      if (authResult["code"]) {
-        try {
-          const response = await axios.post("/auth/googleAuth/verify", {
+  const [error, setError] = useState<errorProps>({});
+  const { setAuth } = useAuth()!;
+  // interface authResult {
+  //   authuser: string;
+  //   code: string;
+  //   prompt: string;
+  //   scope: string;
+  // }
+  const handleGoogleSuccess = async (authResult: CodeResponse) => {
+    console.log(authResult);
+    if (authResult["code"]) {
+      // --------
+      try {
+        setLoading(true);
+        const response = await axios.post(
+          "/auth/googleAuth/verify",
+          {
             authCode: authResult.code,
-          });
-        } catch (error) {
-          console.log(error);
-        }
-        const response = await axios.post("/auth/googleAuth/verify", {
-          authCode: authResult.code,
+          },
+          {
+            withCredentials: true,
+            headers: { "Content-Type": "application/json" },
+          }
+        );
+        const data = response.data?.data?.userInfo;
+        setAuth({
+          user: {
+            id: data._id,
+            email: data.email,
+            name: data.firstName + " " + data.lastName,
+          },
+          accessToken: response.data?.data?.AccessToken,
+          roleCode: response.data?.data?.Code,
         });
-      } else {
-        console.log("no code");
+      } catch (error) {
+        // -------
+        if (error instanceof AxiosError) {
+          toast.error(error.response?.data?.message || "Something went wrong");
+        }
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
     }
   };
 
+  const handleGoogleError = (
+    error: Pick<CodeResponse, "error" | "error_description" | "error_uri">
+  ) => {
+    console.error("Google Login Error:", error);
+    toast.error("Google login failed");
+  };
+
   const googleLogin = useGoogleLogin({
-    onSuccess: responseGoogle,
-    onError: responseGoogle,
+    onSuccess: handleGoogleSuccess,
+    onError: handleGoogleError,
     flow: "auth-code",
   });
   const from = location.state?.from?.pathname || "/dashboard";
-  const [error, setError] = useState<errorProps>({});
-  const { setAuth } = useAuth()!;
+
   const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
     useFormik({
       initialValues: {
@@ -76,7 +102,6 @@ const LoginCard = () => {
           );
           console.log("response", response.data.data.Code);
           const data = response.data.data.userInfo;
-
           setAuth({
             user: {
               id: data._id,
@@ -86,6 +111,7 @@ const LoginCard = () => {
             accessToken: response.data.data.AccessToken,
             roleCode: response.data.data.Code,
           });
+
           navigate(from, { replace: true });
         } catch (error) {
           if (error instanceof AxiosError) {
