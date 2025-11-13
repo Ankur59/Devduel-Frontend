@@ -7,8 +7,7 @@ const useLogout = () => {
   const logout = async () => {
     try {
       console.log("running");
-      const response = await axiosPrivate.post("/users/logout");
-      console.log(response);
+      await axiosPrivate.post("/users/logout");
     } catch (error) {
       console.log(error);
     } finally {

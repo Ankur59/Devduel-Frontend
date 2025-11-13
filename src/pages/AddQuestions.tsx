@@ -1,9 +1,8 @@
-
-import AddForm from "../components/AddForm";
+import AddForm from "../components/Forms/AddForm";
 
 const AddQuestions = () => {
   return (
-    <div className="mt-8 h-screen w-screen  flex items-center  flex-col">
+    <div className="mt-8 h-fit w-[calc(100vw-20px)] bg-re flex items-center  flex-col">
       <AddForm />
     </div>
   );

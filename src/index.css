@@ -2,9 +2,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-
-
-body { margin: 0 }
+body {
+  margin: 0;
+}
 @custom-variant dark (&:is(.dark *));
 /* Global styles */
 :root {
@@ -112,7 +112,7 @@ body {
   display: flex;
   place-items: center;
   min-width: 320px;
-  background-color: #1A1A1A;
+  background-color: #1a1a1a;
   min-height: 100vh;
 }
 
@@ -357,15 +357,12 @@ button:hover .ql-stroke,
   font-weight: bold;
 }
 
-
-
 /* Activity calender styles */
 .my-calendar rect {
   stroke: #fff; /* border between squares */
   stroke-width: 1px;
   transition: transform 0.2s;
- padding: 2px;
- 
+  padding: 2px;
 }
 
 .my-calendar rect:hover {
@@ -388,4 +385,46 @@ button:hover .ql-stroke,
 
 .my-calendar g[data-month]:first-child {
   transform: translateX(0); /* don't shift the first month */
+}
+
+/* For 404 page  */
+.section {
+  padding: 4rem 2rem;
+  /* background-color: red; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.section .error {
+  font-size: 150px;
+  color: #008b62;
+  text-shadow: 1px 1px 1px #00593e, 2px 2px 1px #00593e, 3px 3px 1px #00593e,
+    4px 4px 1px #00593e, 5px 5px 1px #00593e, 6px 6px 1px #00593e,
+    7px 7px 1px #00593e, 8px 8px 1px #00593e, 25px 25px 8px rgba(0, 0, 0, 0.2);
+}
+
+.page {
+  margin: 2rem 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #707070;
+}
+
+.back-home {
+  display: inline-block;
+  border: 2px solid #222;
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.75rem 1rem 0.6rem;
+  transition: all 0.2s linear;
+  box-shadow: 0 15px 15px -11px rgba(0, 0, 0, 0.4);
+  background: #222;
+  border-radius: 6px;
+}
+.back-home:hover {
+  background: #222;
+  color: #ddd;
 }

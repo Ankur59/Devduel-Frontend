@@ -1,22 +1,22 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CgNotes } from "react-icons/cg";
 import { FaClockRotateLeft, FaFlask } from "react-icons/fa6";
-import Descriptiontags from "./Descriptiontags";
+import Descriptiontags from "../Descriptiontags";
 import { IoCodeSlash } from "react-icons/io5";
 import { VscGistSecret } from "react-icons/vsc";
 import { FaEye } from "react-icons/fa";
 import { BsFillTagsFill } from "react-icons/bs";
-import Basic from "./Forms/Basic";
-import Template from "./Forms/Template";
-import Solution from "./Forms/Solution";
-import PublicTest from "./Forms/PublicTest";
-import type { finalData } from "../types/questionFormInterface";
-import Tags from "./Forms/Tags";
-import Preview from "./Forms/Preview";
+import Basic from "./Basic";
+import Template from "./Template";
+import Solution from "./Solution";
+import PublicTest from "./PublicTest";
+import type { finalData } from "../../types/questionFormInterface";
+import Tags from "./Tags";
+import Preview from "./Preview";
 import { CiBoxList } from "react-icons/ci";
-import MetaData from "./Forms/MetaData";
-import useAxiosPrivate from "../hooks/useAxiosPrivate";
-import PrivateTest from "./Forms/PrivateTest";
+import MetaData from "./MetaData";
+import useAxiosPrivate from "../../hooks/useAxiosPrivate";
+import PrivateTest from "./PrivateTest";
 import { PuffLoader } from "react-spinners";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
@@ -25,7 +25,7 @@ const AddForm = () => {
   const axiosPrivate = useAxiosPrivate();
   const [data, setData] = useState<finalData>({
     title: "",
-    description: "sdfsdfsdf",
+    description: "",
     difficulty: "",
     Templates: [],
     publicTestCase: [],
@@ -38,10 +38,6 @@ const AddForm = () => {
     executionTime: 0,
   });
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    console.log(data);
-  }, [data]);
   const [getValue, setValue] = useState<string>("Basic");
 
   const handleSubmit = async () => {
@@ -142,7 +138,7 @@ const AddForm = () => {
   ];
 
   return (
-    <div className="w-max h-max   flex items-center justify-center flex-col gap-1 ">
+    <div className="w-[calc(100vw-20px)] flex items-center justify-center flex-col gap-1 ">
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-md z-50">
           <div className="p-6 rounded-2xl bg-white/10 border border-white/20 shadow-lg">
@@ -153,7 +149,7 @@ const AddForm = () => {
           </div>
         </div>
       )}
-      <div className="flex  border border-[#373737] bg-[#282828] gap-10 px-5 justify-center items-center rounded-2xl py-2">
+      <div className="flex justify-start border border-[#373737] bg-[#282828] gap-10 px-5  items-center rounded-2xl py-2">
         {value.map((item, idx) => (
           <Descriptiontags
             logoColor1={item.logoColor1}
@@ -211,7 +207,7 @@ const AddForm = () => {
         !data.publicTestCase?.length ||
         !data.Templates?.length ||
         !data.description ? (
-          <div className="w-screen h-screen flex text-white  backdrop-blur-sm items-center justify-center">
+          <div className="h-screen flex text-white  backdrop-blur-sm items-center justify-center">
             Not Enough Data
           </div>
         ) : (

@@ -1,4 +1,4 @@
-import React, { useEffect, type SetStateAction } from "react";
+import React, { type SetStateAction } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
@@ -35,9 +35,9 @@ export default function EditorWithStats({
   };
   // const [options, setoptions] = useState<codeTemplate>(data[0]);
 
-  useEffect(() => {
-    console.log("options", options);
-  }, [options]);
+  // useEffect(() => {
+  //   console.log("options", options);
+  // }, [options]);
   const handleChange = (e: codeTemplate) => {
     console.log("this is eeeeeeee", e);
     setoptions(e);

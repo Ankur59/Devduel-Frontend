@@ -1,12 +1,14 @@
 import { useFormik } from "formik";
 import { loginSchema } from "../../validations/Login";
-
+import googlesvg from "../../assets/Google.svg";
 import { useState } from "react";
 
 import useAuth from "../../hooks/useAuth";
 import { useLocation, useNavigate } from "react-router-dom";
-import { axiosPrivate } from "../../api/axios";
+import axios from "../../api/axios";
 import { AxiosError } from "axios";
+import { useGoogleLogin, type CodeResponse } from "@react-oauth/google";
+import { toast } from "react-toastify";
 
 interface errorProps {
   message?: string;
@@ -18,10 +20,65 @@ const LoginCard = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  // const axiosPrivate = useAxiosPrivate();
-  const from = location.state?.from?.pathname || "/dashboard";
   const [error, setError] = useState<errorProps>({});
   const { setAuth } = useAuth()!;
+  // interface authResult {
+  //   authuser: string;
+  //   code: string;
+  //   prompt: string;
+  //   scope: string;
+  // }
+  const handleGoogleSuccess = async (authResult: CodeResponse) => {
+    console.log(authResult);
+    if (authResult["code"]) {
+      // --------
+      try {
+        setLoading(true);
+        const response = await axios.post(
+          "/auth/googleAuth/verify",
+          {
+            authCode: authResult.code,
+          },
+          {
+            withCredentials: true,
+            headers: { "Content-Type": "application/json" },
+          }
+        );
+        const data = response.data?.data?.userInfo;
+        setAuth({
+          user: {
+            id: data._id,
+            email: data.email,
+            name: data.firstName + " " + data.lastName,
+          },
+          accessToken: response.data?.data?.AccessToken,
+          roleCode: response.data?.data?.Code,
+        });
+      } catch (error) {
+        // -------
+        if (error instanceof AxiosError) {
+          toast.error(error.response?.data?.message || "Something went wrong");
+        }
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
+
+  const handleGoogleError = (
+    error: Pick<CodeResponse, "error" | "error_description" | "error_uri">
+  ) => {
+    console.error("Google Login Error:", error);
+    toast.error("Google login failed");
+  };
+
+  const googleLogin = useGoogleLogin({
+    onSuccess: handleGoogleSuccess,
+    onError: handleGoogleError,
+    flow: "auth-code",
+  });
+  const from = location.state?.from?.pathname || "/dashboard";
+
   const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
     useFormik({
       initialValues: {
@@ -32,7 +89,7 @@ const LoginCard = () => {
         setError({});
         try {
           setLoading(true);
-          const response = await axiosPrivate.post(
+          const response = await axios.post(
             "/users/login",
             {
               email: values.email.trim(),
@@ -43,7 +100,7 @@ const LoginCard = () => {
               headers: { "Content-Type": "application/json" },
             }
           );
-          console.log("response", response);
+          console.log("response", response.data.data.Code);
           const data = response.data.data.userInfo;
           setAuth({
             user: {
@@ -52,7 +109,9 @@ const LoginCard = () => {
               name: data.firstName + " " + data.lastName,
             },
             accessToken: response.data.data.AccessToken,
+            roleCode: response.data.data.Code,
           });
+
           navigate(from, { replace: true });
         } catch (error) {
           if (error instanceof AxiosError) {
@@ -69,79 +128,89 @@ const LoginCard = () => {
     });
   console.log("here", error);
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="py-5 px-2 bg-black gap-5 items-center justify-center flex flex-col rounded-2xl"
-    >
-      <div className="flex flex-col items-center justify-center text-center gap-2">
-        <h1 className="text-xl font-bold">Login to your account</h1>
-        <p className="text-sm text-balance text-[#949494]">
-          Enter your credential to access your account
-        </p>
-      </div>
-      {error && <p className="text-red-600">{error.message}</p>}
-      <div className="mb-3 flex flex-col gap-5">
-        <div>
-          <label className="block font-medium text-sm mb-1">Name:</label>
-          <input
-            id="email"
-            type="email"
-            value={values.email}
-            onChange={handleChange("email")}
-            onBlur={handleBlur("email")}
-            className={`px-2 py-1 md:w-80 w-70 bg-[#151515] rounded border ${
-              touched.email && errors.email
-                ? "border-red-500"
-                : "border-[#2F2F2F]"
-            } focus:outline-none`}
-            required
-            placeholder="a@gmail.com"
-          />
-          {touched.email && errors.email && (
-            <p className="text-sm text-red-600 mt-2">{errors.email}</p>
-          )}
+    <>
+      <form
+        onSubmit={handleSubmit}
+        className="py-5 px-2 bg-black gap-5 items-center justify-center flex flex-col rounded-2xl"
+      >
+        <div className="flex flex-col items-center justify-center text-center gap-2">
+          <h1 className="text-xl font-bold">Login to your account</h1>
+          <p className="text-sm text-balance text-[#949494]">
+            Enter your credential to access your account
+          </p>
         </div>
-        <div className="mb-3">
-          <div className="font-medium md:w-80 text-sm mb-1 w-70 justify-between flex">
-            <label>Password:</label>
-            <label
-              className="cursor-pointer"
-              onClick={() => navigate("/login/forgot-password")}
-            >
-              Forgot Password?
-            </label>
+        {error && <p className="text-red-600">{error.message}</p>}
+        <div className="mb-3 flex flex-col gap-5">
+          <div>
+            <label className="block font-medium text-sm mb-1">Name:</label>
+            <input
+              id="email"
+              type="email"
+              value={values.email}
+              onChange={handleChange("email")}
+              onBlur={handleBlur("email")}
+              className={`px-2 py-1 md:w-80 w-70 bg-[#151515] rounded border ${
+                touched.email && errors.email
+                  ? "border-red-500"
+                  : "border-[#2F2F2F]"
+              } focus:outline-none`}
+              required
+              placeholder="a@gmail.com"
+            />
+            {touched.email && errors.email && (
+              <p className="text-sm text-red-600 mt-2">{errors.email}</p>
+            )}
           </div>
-          <input
-            id="password"
-            type="password"
-            value={values.password}
-            onChange={handleChange("password")}
-            onBlur={handleBlur}
-            className={`px-2 py-1 w-70 md:w-80 bg-[#151515] rounded border focus:outline-none ${
-              touched.password && errors.password
-                ? "border-red-500"
-                : "border-[#2F2F2F]"
-            } `}
-            placeholder="********"
-            required
-          />
-          {touched.password && errors.password && (
-            <p className="text-sm text-red-600 mt-2">{errors.password}</p>
-          )}
-        </div>
+          <div className="mb-3">
+            <div className="font-medium md:w-80 text-sm mb-1 w-70 justify-between flex">
+              <label>Password:</label>
+              <label
+                className="cursor-pointer"
+                onClick={() => navigate("/login/forgot-password")}
+              >
+                Forgot Password?
+              </label>
+            </div>
+            <input
+              id="password"
+              type="password"
+              value={values.password}
+              onChange={handleChange("password")}
+              onBlur={handleBlur}
+              className={`px-2 py-1 w-70 md:w-80 bg-[#151515] rounded border focus:outline-none ${
+                touched.password && errors.password
+                  ? "border-red-500"
+                  : "border-[#2F2F2F]"
+              } `}
+              placeholder="********"
+              required
+            />
+            {touched.password && errors.password && (
+              <p className="text-sm text-red-600 mt-2">{errors.password}</p>
+            )}
+          </div>
 
+          <button
+            type="submit"
+            disabled={loading}
+            className={`w-full py-1 ${
+              loading ? "bg-gray-600 cursor-not-allowed opacity-50" : "bg-white"
+            } bg-white text-black font-medium rounded cursor-pointer`}
+          >
+            Submit
+          </button>
+        </div>
         <button
-          type="submit"
-          disabled={loading}
-          className={`w-full py-1 ${
-            loading ? "bg-gray-600 cursor-not-allowed opacity-50" : "bg-white"
-          } bg-white text-black font-medium rounded cursor-pointer`}
+          type="button"
+          onClick={() => googleLogin()}
+          className="flex gap-2 cursor-pointer"
         >
-          Submit
+          <img src={googlesvg} height={20} width={20} />
+          <span>Login with Google</span>
         </button>
-      </div>
-      <button onClick={() => navigate("/register")}>register</button>
-    </form>
+        <button onClick={() => navigate("/register")}>Register</button>
+      </form>
+    </>
   );
 };
 

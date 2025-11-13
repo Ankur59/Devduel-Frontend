@@ -5,10 +5,15 @@ import { Navigate, Outlet } from "react-router-dom";
 
 const CheckAuth = () => {
   const { auth } = useAuth()!;
-//   const location = useLocation();
 
   return auth?.accessToken ? (
-    <Navigate to={"/Dashboard"} replace />
+    auth.roleCode === "300" ? (
+      <Navigate to={"/admin/testing"} />
+    ) : auth.roleCode === "200" ? (
+      <Navigate to={"/Dashboard"} replace />
+    ) : (
+      <Outlet />
+    )
   ) : (
     <Outlet />
   );
