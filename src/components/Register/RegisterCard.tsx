@@ -131,7 +131,7 @@ const RegistrationCard = () => {
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
               } focus:outline-none`}
-              placeholder="First Name"
+              placeholder="firstname"
               required
             />
             {touched.firstName && errors.firstName && (
@@ -151,7 +151,7 @@ const RegistrationCard = () => {
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
               } focus:outline-none`}
-              placeholder="Last Name"
+              placeholder="lastname"
               required
             />
             {touched.lastName && errors.lastName && (
