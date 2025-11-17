@@ -6,7 +6,6 @@ import {
   CardHeader,
   CardTitle,
 } from "../components/ui/card";
-import { Badge } from "../components/ui/badge";
 import { Code, Trophy, Zap, Users, Clock, Target } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -19,9 +18,9 @@ export default function HomePage() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <Code className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold">CodeArena</span>
+            <span className="text-2xl font-bold">Devduel</span>
           </div>
-          <nav className="hidden md:flex items-center space-x-6">
+          {/* <nav className="hidden md:flex items-center space-x-6">
             <a
               href="#"
               className="text-muted-foreground hover:text-primary transition-colors"
@@ -46,7 +45,7 @@ export default function HomePage() {
             >
               Leaderboard
             </a>
-          </nav>
+          </nav> */}
           <div className="flex items-center space-x-4">
             <Button
               variant="ghost"
@@ -54,7 +53,9 @@ export default function HomePage() {
             >
               Sign In
             </Button>
-            <Button onClick={()=>(navigate("/register",{replace:true}))}>Get Started</Button>
+            <Button onClick={() => navigate("/register", { replace: true })}>
+              Get Started
+            </Button>
           </div>
         </div>
       </header>
@@ -62,9 +63,9 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
-          <Badge variant="secondary" className="mb-4">
+          {/* <Badge variant="secondary" className="mb-4">
             🚀 New: Real-time 1v1 Battles
-          </Badge>
+          </Badge> */}
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance">
             Master Coding Through
             <span className="text-primary block">Competition</span>
@@ -74,16 +75,20 @@ export default function HomePage() {
             coders in real-time. Track your progress and climb the leaderboard.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg px-8">
+            <Button
+              size="lg"
+              className="text-lg px-8 cursor-pointer"
+              onClick={() => navigate("/login")}
+            >
               Start Competing
             </Button>
-            <Button
+            {/* <Button
               size="lg"
               variant="outline"
               className="text-lg px-8 bg-transparent"
             >
               View Problems
-            </Button>
+            </Button> */}
           </div>
         </div>
       </section>
@@ -92,7 +97,7 @@ export default function HomePage() {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <h2 className="text-3xl font-bold text-center mb-12">
-            Why Choose CodeArena?
+            Why Choose Devduel?
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="bg-card border-border">
@@ -226,16 +231,20 @@ export default function HomePage() {
             through competition
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg px-8">
+            <Button
+              size="lg"
+              className="text-lg px-8 cursor-pointer"
+              onClick={() => navigate("/register")}
+            >
               Create Free Account
             </Button>
-            <Button
+            {/* <Button 
               size="lg"
               variant="outline"
               className="text-lg px-8 bg-transparent"
             >
               Browse Problems
-            </Button>
+            </Button> */}
           </div>
         </div>
       </section>
@@ -247,7 +256,7 @@ export default function HomePage() {
             <div>
               <div className="flex items-center space-x-2 mb-4">
                 <Code className="h-6 w-6 text-primary" />
-                <span className="text-lg font-bold">CodeArena</span>
+                <span className="text-lg font-bold">Devduel</span>
               </div>
               <p className="text-sm text-muted-foreground">
                 The ultimate platform for competitive programming and DSA
@@ -330,7 +339,7 @@ export default function HomePage() {
           </div>
 
           <div className="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
-            <p>&copy; 2024 CodeArena. All rights reserved.</p>
+            <p>&copy; 2024 Devduel. All rights reserved.</p>
           </div>
         </div>
       </footer>

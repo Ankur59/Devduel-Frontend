@@ -15,12 +15,11 @@ interface compCProps {
 export default function ComponentC({ testCase, section, results }: compCProps) {
   const [currentSection, setCurrentSection] = useState(section);
   const [currentCase, setCurrentCase] = useState(0);
+
   useEffect(() => {
-    console.log("hghghgh", results);
-  }, [results]);
-  useEffect(() => {
-    console.log("changed", section);
+    setCurrentSection(section);
   }, [section]);
+
   const value = [
     {
       name: "Testcase",

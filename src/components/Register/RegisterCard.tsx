@@ -108,7 +108,7 @@ const RegistrationCard = () => {
     >
       <div className="flex flex-col items-center justify-center text-center gap-2">
         <h1 className="text-xl font-bold">Create an Account</h1>
-        <p className="text-muted-foreground text-sm text-balance text-[#949494]">
+        <p className="text-muted-foreground text-sm text-balance">
           Create an account to enter CodeArena
         </p>
       </div>
@@ -131,7 +131,7 @@ const RegistrationCard = () => {
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
               } focus:outline-none`}
-              placeholder="First Name"
+              placeholder="firstname"
               required
             />
             {touched.firstName && errors.firstName && (
@@ -151,7 +151,7 @@ const RegistrationCard = () => {
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
               } focus:outline-none`}
-              placeholder="Last Name"
+              placeholder="lastname"
               required
             />
             {touched.lastName && errors.lastName && (
