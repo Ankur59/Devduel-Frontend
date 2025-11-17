@@ -6,7 +6,6 @@ import {
   CardHeader,
   CardTitle,
 } from "../components/ui/card";
-import { Badge } from "../components/ui/badge";
 import { Code, Trophy, Zap, Users, Clock, Target } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
