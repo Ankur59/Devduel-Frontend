@@ -33,6 +33,7 @@ export default function SplitLayout() {
   const [submitting, setSubmitting] = useState(false);
   const [section, setsection] = useState("Testcase");
   const [result, setresult] = useState<TestResult>();
+  const [compASection, setCompASection] = useState("Description");
 
   const [aiFeedback, setAiFeedback] = useState<feedback>({
     efficiency: "",
@@ -99,7 +100,6 @@ export default function SplitLayout() {
       });
       console.log("shape of results", response.data.data);
       setresult(response.data.data);
-      // console.log(typeof response.data.data);
 
       setsection("Testresult");
     } catch (error) {
@@ -117,13 +117,12 @@ export default function SplitLayout() {
         questionId: data.QuestionId,
         label: codeData.label,
       });
-
-      console.log(response.data.data, "seeee");
       setFinalExec(response?.data?.data.response);
       if (response?.data?.data.celebrate) {
         toast.success(`Rating earned ${response?.data?.data.points}`);
       }
       setAiFeedback(response.data?.data?.feedback);
+      setCompASection("Result");
     } catch (error) {
       console.log(error);
     } finally {
@@ -162,8 +161,6 @@ export default function SplitLayout() {
 
   return (
     <>
-  
-    
       {/* {loading && <LoadingScreen loading={loading} />} */}
       <NavigationBar
         onPlayClick={() => handleRun()}
@@ -205,6 +202,7 @@ export default function SplitLayout() {
           >
             <ComponentA
               data={data.description}
+              section={compASection}
               finalExec={finalExec}
               feedback={aiFeedback}
               basicInfo={basicInfo}

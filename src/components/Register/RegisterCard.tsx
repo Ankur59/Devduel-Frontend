@@ -108,7 +108,7 @@ const RegistrationCard = () => {
     >
       <div className="flex flex-col items-center justify-center text-center gap-2">
         <h1 className="text-xl font-bold">Create an Account</h1>
-        <p className="text-muted-foreground text-sm text-balance text-[#949494]">
+        <p className="text-muted-foreground text-sm text-balance">
           Create an account to enter CodeArena
         </p>
       </div>

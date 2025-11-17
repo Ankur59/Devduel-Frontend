@@ -54,6 +54,7 @@ interface compAProps {
   basicInfo?: QuestionProp;
   solutions: solution;
   questionId?: string;
+  section?: string;
   feedback: feedback;
 }
 export default function ComponentA({
@@ -63,13 +64,19 @@ export default function ComponentA({
   solutions,
   feedback,
   questionId,
+  section,
 }: compAProps) {
-  const [getCurrent, setCurrent] = useState("Description");
+  const [getCurrent, setCurrent] = useState(section || "Description");
   const [topicsOpen, setTopicsOpen] = useState<boolean>(false);
   const [companyOpen, setCompanyOpen] = useState(false);
   const [submissionInfo, setSubmissionInfo] = useState<submissionData[] | null>(
     null
   );
+  useEffect(() => {
+    if (section) {
+      setCurrent(section);
+    }
+  }, [section]);
   const topicsRef = useRef<HTMLDivElement>(
     null
   ) as React.RefObject<HTMLDivElement>;
