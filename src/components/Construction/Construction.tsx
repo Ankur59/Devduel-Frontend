@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+
 const UnderConstruction = () => {
   return (
     <div className="min-h-screen w-screen flex flex-col items-center justify-center bg-[#1A1A1A] p-5 text-center font-sans">
@@ -37,12 +39,12 @@ const UnderConstruction = () => {
       </p>
 
       {/* Optional "Back Home" Button */}
-      <a
-        href="/"
+      <NavLink
+        to={"/Dashboard"}
         className="rounded-md bg-blue-600 px-6 py-3 text-base font-medium text-white transition duration-300 hover:bg-blue-700 hover:shadow-lg"
       >
         Go Back Home
-      </a>
+      </NavLink>
     </div>
   );
 };
