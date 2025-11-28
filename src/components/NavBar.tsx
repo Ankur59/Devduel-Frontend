@@ -1,40 +1,41 @@
 import logo from "../assets/images.png";
 import { FaBell } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-import { FaRegUserCircle } from "react-icons/fa";
+
 import { useNavigate } from "react-router-dom";
 import Hamburger from "hamburger-react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ChartArea, House, Info, Swords, VenetianMask } from "lucide-react";
+import useProfileQuery from "@/hooks/queries/useProfileQuery";
 
 const NavBar = () => {
   const navigate = useNavigate();
   const [isOpen, setOpen] = useState(false);
+  const { data, isLoading } = useProfileQuery();
   const Links = [
     { name: "Home", path: "/dashboard" },
+    { name: "Battle", path: "/battle" },
     { name: "About", path: "/about" },
-    { name: "Services", path: "/services" },
-    { name: "Contact", path: "/contact" },
+    { name: "Statistics", path: "/stats" },
   ];
   const Links2 = [
-    { name: "Home", path: "/dashboard" },
-    { name: "About", path: "/about" },
-    { name: "Services", path: "/services" },
-    { name: "Contact", path: "/contact" },
-    { name: "Profile", path: "/profile" },
-    { name: "Notification", path: "/notifications" },
+    { name: "Home", path: "/dashboard", icon: <House size={20} /> },
+    { name: "Battle", path: "/battle", icon: <Swords size={20} /> },
+    { name: "About", path: "/about", icon: <Info size={20} /> },
+    { name: "Profile", path: "/profile", icon: <VenetianMask size={20} /> },
+    { name: "Statistics", path: "/stats", icon: <ChartArea size={20} /> },
   ];
 
   return (
-    <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0">
-      <div className="pt-5">
-        <nav className="w-[calc(100%-20px)] max-w-[1392px] flex justify-between mx-auto items-center self-stretch rounded-xl border border-[#26282c] bg-[#161718] backdrop-blur-[10px]">
+    <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0 ">
+      <div className="">
+        <nav className="w-100% flex justify-between px-[2rem] mx-auto items-center  border border-[#26282c] bg-[#272727] backdrop-blur-[10px]">
           <div className="">
             <img
               src={logo}
               alt="Logo"
-              height={70}
-              width={60}
+              width={120}
               onClick={() => navigate("/Dashboard")}
               className="hover:cursor-pointer"
             />
@@ -45,7 +46,7 @@ const NavBar = () => {
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
-                    `${isActive ? "text-yellow-400" : "text-white"}`
+                    `${isActive ? "text-[#FAC800]" : "text-[#B8BAA9]"}  text-xl`
                   }
                 >
                   {item.name}
@@ -60,7 +61,13 @@ const NavBar = () => {
               className="hover:cursor-pointer"
             >
               {" "}
-              <FaRegUserCircle size={25} />
+              {/* <FaRegUserCircle size={25} /> */}
+              <div className="bg-red-600 rounded-full h-[35px] w-[35px]">
+                <img
+                  src={isLoading ? "" : data.avatar}
+                  className="w-full h-full object-cover rounded-full"
+                />
+              </div>
             </div>
           </div>
           <div className="flex md:hidden">
@@ -77,10 +84,22 @@ const NavBar = () => {
               transition={{ duration: 0.3, ease: "easeInOut" }}
               style={{ overflow: "hidden" }}
             >
-              <div className="flex md:hidden flex-col p-[16px] gap-2 rounded-xl border-[#26282c] bg-[#161718] backdrop-blur-[10px] w-[calc(100%-20px)]">
+              <div className="flex md:hidden flex-col p-[16px]  gap-2 rounded-xl border-[#26282c] bg-[#272727] backdrop-blur-[10px] w-[calc(100%-5px)]">
                 {Links2.map((item, idx) => (
-                  <NavLink to={item.path} key={idx}>
-                    {item.name}
+                  <NavLink
+                    to={item.path}
+                    key={idx}
+                    className={({ isActive }) =>
+                      `${
+                        isActive ? "text-yellow-400" : "text-[#B8BAA9]"
+                      }  text-xl`
+                    }
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="flex items-center gap-2">
+                      <div>{item.icon}</div>
+                      <div>{item.name}</div>
+                    </span>
                   </NavLink>
                 ))}
               </div>

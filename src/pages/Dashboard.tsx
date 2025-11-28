@@ -11,8 +11,6 @@ import { FaPlus } from "react-icons/fa6";
 import { FaBoxArchive } from "react-icons/fa6";
 import { useInView } from "react-intersection-observer";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
-import { FaStar } from "react-icons/fa";
-import FeatureCard from "../components/UpcomingCards/Cards";
 import BasicDateCalender from "../components/Calender/DateCalender";
 import ModalComp from "../components/ListModal/Modal";
 import NewModalComp from "../components/NewListModal/NewListModal";
@@ -22,9 +20,8 @@ import { toast } from "react-toastify";
 import MyLists from "../components/ListsCard/ListCard";
 import useQuestionLists from "@/hooks/useQuestionList";
 import useStreakCalender from "@/hooks/useStreakCalender";
-import useAuth from "@/hooks/useAuth";
 import { BsInboxes } from "react-icons/bs";
-
+import useProfileQuery from "@/hooks/queries/useProfileQuery";
 interface newListProps {
   title: string;
   description: string;
@@ -46,8 +43,6 @@ const Dashboard = () => {
   const { handleStreakCall, calendarStreak, debounceCalls, calenderLoading } =
     useStreakCalender();
 
-  // const { } = useDebounce();
-  const { auth } = useAuth()!;
   const axiosPrivate = useAxiosPrivate();
 
   const [filter, setFilter] = useState<string>("All Topics");
@@ -55,10 +50,7 @@ const Dashboard = () => {
 
   // For Add to list modal
   const [modalOpen, setModalOpen] = useState<boolean>(false);
-  // const [listNames, setListNames] = useState(["No Lists Found"]);
-  useEffect(() => {
-    console.log("this is auth.......", auth);
-  }, [auth]);
+
   const [addingListItem, setAddingItem] = useState(false);
   const [selectedList, setSelectedList] = useState<string>("");
   //
@@ -80,7 +72,6 @@ const Dashboard = () => {
   }, []);
 
   useEffect(() => {
-    console.log("called with this filter", filter);
     handleGetQuestions(filter);
   }, [filter]);
 
@@ -103,7 +94,7 @@ const Dashboard = () => {
       setNextIndex(response.data.data.nextId);
       // }, 1000);
     } catch (error) {
-      console.log("ee", error);
+      console.log("Some error", error);
     } finally {
       setRequested(false);
     }
@@ -114,6 +105,8 @@ const Dashboard = () => {
       handleMoreLoading(filter);
     }
   }, [inView]); //for testing
+
+  useProfileQuery();
 
   const handleNewListSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -220,8 +213,6 @@ const Dashboard = () => {
         handleSubmit={handleNewListSubmit}
         loading={listLoading}
       />
-      {/* <NewList /> */}
-      {/* Wrapper of all the things in the center */}
       <button
         onClick={() => setNewModalOpen(true)}
         className="fixed right-15 bottom-10 px-2 py-2 rounded-full bg-[#3d7b55] cursor-pointer"
@@ -231,29 +222,7 @@ const Dashboard = () => {
       <div className="min-w-[100%] lg:min-w-[70%] flex flex-col items-center justify-center min-h-[100vh] gap-5 ">
         {/*  */}
         <div className=" hidden w-[100%] gap-5  lg:flex flex-col  items-center justify-center ">
-          <div className="w-[90%]  px-4 py-2 flex flex-col gap-5">
-            {/*  */}
-            <div className=" max-w-fit px-5 py-2 rounded-2xl  flex gap-2 items-center justify-center  text-[#d1cece] bg-[#313131] ">
-              <div>
-                <FaStar color="#FAC800" />
-              </div>
-              <div>Upcoming Features</div>
-            </div>
-            <div className="h-full w-full flex gap-5">
-              <FeatureCard
-                buttonLabel="Know more"
-                description="Join 1v1 arena to test your skills"
-                title="DSA Battles"
-              />
-              <FeatureCard
-                buttonLabel="Know more"
-                description="Analyze your code with AI and get suggestions"
-                title="AI Analyzer"
-              />
-            </div>
-
-            {/*  */}
-          </div>
+         
         </div>
         {/*  */}
         <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
@@ -342,18 +311,3 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
-
-{
-  /* <div className="w-[60%]  gap-5 flex flex-col items-start min-h-fit "> */
-}
-{
-  /* <div className="max-w-fit px-5 py-2 rounded-2xl max-h-fit flex gap-2 items-center content-center text-[#d1cece] bg-[#313131] ">
-                <div>
-                  <MdAutoGraph color="#59A849" />
-                </div>
-                <div>Weekly Performance</div>
-              </div> */
-}
-{
-  /* </div> */
-}
