@@ -33,8 +33,7 @@ const NavBar = () => {
             <img
               src={logo}
               alt="Logo"
-              height={150}
-              width={120}
+              width={130}
               onClick={() => navigate("/Dashboard")}
               className="hover:cursor-pointer"
             />
@@ -45,9 +44,7 @@ const NavBar = () => {
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
-                    `${
-                      isActive ? "text-yellow-400" : "text-[#B8BAA9]"
-                    }  text-xl`
+                    `${isActive ? "text-[#FAC800]" : "text-[#B8BAA9]"}  text-xl`
                   }
                 >
                   {item.name}
