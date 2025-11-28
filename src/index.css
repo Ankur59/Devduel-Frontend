@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @import "tailwindcss";
 @import "tw-animate-css";
-
+* {
+  user-select: none;
+  
+}
 body {
   margin: 0;
 }

@@ -21,6 +21,7 @@ import Test from "./pages/Admin/private/Test.tsx";
 import UnAuthorized from "./pages/UnAuthorized.tsx";
 import AdminLogin from "./pages/Admin/public/AdminLogin.tsx";
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import UnderConstruction from "./components/Construction/Construction.tsx";
 
 const roles = {
   ADMIN: "300",
@@ -64,6 +65,9 @@ function App() {
               <Route path="Dashboard" element={<Dashboard />} />
               <Route path="profile" element={<ProfilePage />} />
               <Route path="/EditProfile" element={<EditProfile />} />
+              <Route path="/battle" element={<UnderConstruction />} />
+              <Route path="/about" element={<UnderConstruction />} />
+              <Route path="/stats" element={<UnderConstruction />} />
               <Route path="/lists/:id" element={<Lists />} />
             </Route>
 

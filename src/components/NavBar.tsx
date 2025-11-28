@@ -1,16 +1,18 @@
 import logo from "../assets/images.png";
 import { FaBell } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-import { FaRegUserCircle } from "react-icons/fa";
+
 import { useNavigate } from "react-router-dom";
 import Hamburger from "hamburger-react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChartArea, House, Info, Swords, VenetianMask } from "lucide-react";
+import useProfileQuery from "@/hooks/queries/useProfileQuery";
 
 const NavBar = () => {
   const navigate = useNavigate();
   const [isOpen, setOpen] = useState(false);
+  const { data, isLoading } = useProfileQuery();
   const Links = [
     { name: "Home", path: "/dashboard" },
     { name: "Battle", path: "/battle" },
@@ -28,12 +30,12 @@ const NavBar = () => {
   return (
     <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0 ">
       <div className="">
-        <nav className="w-100% flex justify-between px-[2rem] py-2 mx-auto items-center  border border-[#26282c] bg-[#272727] backdrop-blur-[10px]">
+        <nav className="w-100% flex justify-between px-[2rem] mx-auto items-center  border border-[#26282c] bg-[#272727] backdrop-blur-[10px]">
           <div className="">
             <img
               src={logo}
               alt="Logo"
-              width={130}
+              width={120}
               onClick={() => navigate("/Dashboard")}
               className="hover:cursor-pointer"
             />
@@ -59,7 +61,13 @@ const NavBar = () => {
               className="hover:cursor-pointer"
             >
               {" "}
-              <FaRegUserCircle size={25} />
+              {/* <FaRegUserCircle size={25} /> */}
+              <div className="bg-red-600 rounded-full h-[35px] w-[35px]">
+                <img
+                  src={isLoading ? "" : data.avatar}
+                  className="w-full h-full object-cover rounded-full"
+                />
+              </div>
             </div>
           </div>
           <div className="flex md:hidden">

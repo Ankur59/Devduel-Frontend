@@ -11,8 +11,6 @@ import { FaPlus } from "react-icons/fa6";
 import { FaBoxArchive } from "react-icons/fa6";
 import { useInView } from "react-intersection-observer";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
-import { FaStar } from "react-icons/fa";
-import FeatureCard from "../components/UpcomingCards/Cards";
 import BasicDateCalender from "../components/Calender/DateCalender";
 import ModalComp from "../components/ListModal/Modal";
 import NewModalComp from "../components/NewListModal/NewListModal";
