@@ -28,13 +28,13 @@ const NavBar = () => {
   return (
     <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0 ">
       <div className="">
-        <nav className="w-100% flex justify-between mx-auto items-center  border border-[#26282c] bg-[#272727] backdrop-blur-[10px]">
+        <nav className="w-100% flex justify-between px-[2rem] py-2 mx-auto items-center  border border-[#26282c] bg-[#272727] backdrop-blur-[10px]">
           <div className="">
             <img
               src={logo}
               alt="Logo"
-              height={70}
-              width={60}
+              height={150}
+              width={120}
               onClick={() => navigate("/Dashboard")}
               className="hover:cursor-pointer"
             />
