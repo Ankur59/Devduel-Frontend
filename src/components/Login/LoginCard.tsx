@@ -9,6 +9,8 @@ import axios from "../../api/axios";
 import { AxiosError } from "axios";
 import { useGoogleLogin, type CodeResponse } from "@react-oauth/google";
 import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { addMetaData, addProfileData } from "@/features/user/userSlice";
 
 interface errorProps {
   message?: string;
@@ -20,6 +22,7 @@ const LoginCard = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const dispatch = useDispatch();
   const [error, setError] = useState<errorProps>({});
   const { setAuth } = useAuth()!;
   // interface authResult {
@@ -77,6 +80,7 @@ const LoginCard = () => {
     onError: handleGoogleError,
     flow: "auth-code",
   });
+
   const from = location.state?.from?.pathname || "/dashboard";
 
   const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
@@ -100,14 +104,14 @@ const LoginCard = () => {
               headers: { "Content-Type": "application/json" },
             }
           );
-          console.log("response", response.data.data.Code);
-          const data = response.data.data.userInfo;
+          // const data = response.data.data.userInfo;
+          // console.log(data);
+          // console.log("profile data", response.data.data.profileData);
+          // console.log("metaData", response.data.data.metaData);
+          dispatch(addProfileData(response.data.data.profileData));
+          dispatch(addMetaData(response.data.data.metaData));
           setAuth({
-            user: {
-              id: data._id,
-              email: data.email,
-              name: data.firstName + " " + data.lastName,
-            },
+            // /
             accessToken: response.data.data.AccessToken,
             roleCode: response.data.data.Code,
           });

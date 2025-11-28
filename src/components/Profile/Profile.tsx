@@ -13,29 +13,33 @@ import RadialBar from "../Charts/RadialBar/RadialBar";
 import Section from "./Common/Sections";
 import Skills from "./Common/Skills";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
-import { useQuery } from "@tanstack/react-query";
-import { fetchProfile } from "../../services/profileService";
 import LoadingScreen from "../Loading";
 import { useEffect, useState, type ReactNode } from "react";
 import Social from "./Common/Social";
 import { BsTwitterX } from "react-icons/bs";
 import { type activityProps } from "./Common/ActivityCalender";
 import { type listData, type Submission } from "./Common/Sections";
+import useProfileQuery from "@/hooks/queries/useProfileQuery";
 
 const Profile = () => {
   const [years] = useState([{ year: 2025 }, { year: 1978 }]);
+
   const [selectedYear, setSelectedYear] = useState({ year: 2025 });
+
   const [fullActivity, setFullactivity] = useState<activityProps[]>([]);
+
   const [chartData, setChartData] = useState([]);
+
   const [activeView, setActiveView] = useState("Recent AC");
+
   const [sectionData, setSectionData] = useState<listData[] | Submission[]>([]);
+
   const [sectionLoading, setSectionLoading] = useState(false);
+
   const axiosPrivate = useAxiosPrivate();
 
-  const { data, isLoading } = useQuery({
-    queryKey: ["profile", "currentUser"],
-    queryFn: () => fetchProfile(axiosPrivate),
-  });
+  const { data, isLoading } = useProfileQuery();
+
   const socials: { icon: ReactNode; name: string }[] = [
     {
       icon: <TbBrandLeetcode color="#f5b100" />,
@@ -54,9 +58,9 @@ const Profile = () => {
       name: data?.twitter || "Not Provided",
     },
   ];
+
   useEffect(() => {
     const fetchSolvedQuestions = async () => {
-      console.log("going");
       try {
         const response = await axiosPrivate.get("/activity/getSolvedQuestions");
         console.log(response.data.data);
@@ -67,8 +71,6 @@ const Profile = () => {
     };
     fetchSolvedQuestions();
   }, []);
-
-  console.log("ghgh", data);
 
   useEffect(() => {
     const handleGetSectionData = async () => {

@@ -116,11 +116,6 @@ body {
   min-height: 100vh;
 }
 
-/* ===================== */
-/* Split Grid Gutters    */
-/* ===================== */
-
-/* Row gutters (horizontal resize) */
 @import "tailwindcss";
 
 /* Global styles */

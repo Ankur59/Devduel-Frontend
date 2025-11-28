@@ -6,29 +6,29 @@ import { useNavigate } from "react-router-dom";
 import Hamburger from "hamburger-react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ChartArea, House, Info, Swords, VenetianMask } from "lucide-react";
 
 const NavBar = () => {
   const navigate = useNavigate();
   const [isOpen, setOpen] = useState(false);
   const Links = [
     { name: "Home", path: "/dashboard" },
+    { name: "Battle", path: "/battle" },
     { name: "About", path: "/about" },
-    { name: "Services", path: "/services" },
-    { name: "Contact", path: "/contact" },
+    { name: "Statistics", path: "/stats" },
   ];
   const Links2 = [
-    { name: "Home", path: "/dashboard" },
-    { name: "About", path: "/about" },
-    { name: "Services", path: "/services" },
-    { name: "Contact", path: "/contact" },
-    { name: "Profile", path: "/profile" },
-    { name: "Notification", path: "/notifications" },
+    { name: "Home", path: "/dashboard", icon: <House size={20} /> },
+    { name: "Battle", path: "/battle", icon: <Swords size={20} /> },
+    { name: "About", path: "/about", icon: <Info size={20} /> },
+    { name: "Profile", path: "/profile", icon: <VenetianMask size={20} /> },
+    { name: "Statistics", path: "/stats", icon: <ChartArea size={20} /> },
   ];
 
   return (
-    <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0">
-      <div className="pt-5">
-        <nav className="w-[calc(100%-20px)] max-w-[1392px] flex justify-between mx-auto items-center self-stretch rounded-xl border border-[#26282c] bg-[#161718] backdrop-blur-[10px]">
+    <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0 ">
+      <div className="">
+        <nav className="w-100% flex justify-between mx-auto items-center  border border-[#26282c] bg-[#272727] backdrop-blur-[10px]">
           <div className="">
             <img
               src={logo}
@@ -45,7 +45,9 @@ const NavBar = () => {
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
-                    `${isActive ? "text-yellow-400" : "text-white"}`
+                    `${
+                      isActive ? "text-yellow-400" : "text-[#B8BAA9]"
+                    }  text-xl`
                   }
                 >
                   {item.name}
@@ -77,10 +79,22 @@ const NavBar = () => {
               transition={{ duration: 0.3, ease: "easeInOut" }}
               style={{ overflow: "hidden" }}
             >
-              <div className="flex md:hidden flex-col p-[16px] gap-2 rounded-xl border-[#26282c] bg-[#161718] backdrop-blur-[10px] w-[calc(100%-20px)]">
+              <div className="flex md:hidden flex-col p-[16px]  gap-2 rounded-xl border-[#26282c] bg-[#272727] backdrop-blur-[10px] w-[calc(100%-5px)]">
                 {Links2.map((item, idx) => (
-                  <NavLink to={item.path} key={idx}>
-                    {item.name}
+                  <NavLink
+                    to={item.path}
+                    key={idx}
+                    className={({ isActive }) =>
+                      `${
+                        isActive ? "text-yellow-400" : "text-[#B8BAA9]"
+                      }  text-xl`
+                    }
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="flex items-center gap-2">
+                      <div>{item.icon}</div>
+                      <div>{item.name}</div>
+                    </span>
                   </NavLink>
                 ))}
               </div>
