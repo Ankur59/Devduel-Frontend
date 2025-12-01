@@ -7,7 +7,7 @@ interface submissionCardProps {
 }
 
 const SubmissionsCard = ({ data }: submissionCardProps) => {
-  console.log("object", data);
+  
   if (data === null) {
     return (
       <div className="h-full w-full bg-[#222323] items-center justify-center flex">
