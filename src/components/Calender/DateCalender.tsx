@@ -81,7 +81,7 @@ const BasicDateCalendar = ({
         sx={{
           // Header Styles (Month/Year Label and Arrows)
           "& .MuiPickersCalendarHeader-label": {
-            color: "white",
+            color: "var(--foreground)",
           },
 
           "& .nextIconButton": {
@@ -89,17 +89,17 @@ const BasicDateCalendar = ({
           },
           // Ensure arrow icons (even disabled ones) are visible
           "& .MuiSvgIcon-root": {
-            color: "white",
+            color: "var(--foreground)",
           },
 
           // Weekday Labels (Mon, Tue, Wed)
           "& .MuiDayCalendar-weekDayLabel": {
-            color: "white",
+            color: "var(--foreground)",
           },
 
           // Day Numbers Container
           "& .MuiPickersDay-root": {
-            color: "white",
+            color: "var(--foreground)",
 
             // Fix for dark disabled numbers: Use !important to override defaults
             "&.Mui-disabled": {

@@ -127,7 +127,7 @@ const Profile = () => {
     <div className="w-[90%] min-w-[301px] lg:w-[80%] gap-2 min-h-screen mt-23 flex flex-col lg:grid  lg:grid-cols-[1fr_3fr] p-2 self-start">
       {/* Container for the first ProfileCard */}
       <LoadingScreen loading={isLoading} />
-      <div className="bg-[#282828] rounded-2xl p-2 max-h-fit">
+      <div className="bg-card rounded-2xl p-2 max-h-fit">
         <ProfileCard
           firstName={data?.firstName || ""}
           lastName={data?.lastName || ""}
@@ -145,7 +145,7 @@ const Profile = () => {
         <Skills />
       </div>
       {/* Container for the second ProfileCard */}
-      <div className="bg-[#1A1A1A] rounded-2xl p-2  flex-wrap space-y-5 overflow-x-hidden max-h-fit ">
+      <div className="bg-background rounded-2xl p-2  flex-wrap space-y-5 overflow-x-hidden max-h-fit ">
         <RadialBar data={chartData} />
 
         <Calender

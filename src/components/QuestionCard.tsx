@@ -39,23 +39,27 @@ const QuestionCard = ({
   return (
     <div
       className={`w-[95%] max-h-max p-4 rounded-lg ${
-        id % 2 === 0 ? "bg-[#1A1A1A]" : "bg-[#272727]"
+        id % 2 === 0 ? "bg-background" : "bg-card"
       } flex justify-between`}
     >
       <div className="gap-2 px-2 flex items-center">
         <div className="">
-          {isSolved ? <FaRegCheckCircle color="#6dcb4d" /> : <FaRegCircle />}
+          {isSolved ? (
+            <FaRegCheckCircle color="#22c55e" />
+          ) : (
+            <FaRegCircle color="var(--foreground)" />
+          )}
         </div>
-        <div className="">{number}.</div>
+        <div className="text-foreground">{number}.</div>
         <div
-          className="max-w-[20px] sm:max-w-[80px]  lg:max-w-fit cursor-pointer  line-clamp-1"
+          className="max-w-[20px] sm:max-w-[80px]  lg:max-w-fit cursor-pointer text-foreground line-clamp-1"
           onClick={() => navigate(`/problem/${title}`)}
         >
           {title}
         </div>
       </div>
       <div className="gap-5 px-2 flex">
-        <div className="">{accuracy}%</div>
+        <div className="text-foreground">{accuracy}%</div>
         <div className={`${difficultyColor} font-semibold`}>
           {displayDifficulty}
         </div>

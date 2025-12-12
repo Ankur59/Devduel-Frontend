@@ -20,9 +20,9 @@ interface listCardProps {
 }
 const ListDetailsCard = ({ data }: listCardProps) => {
   return (
-    <div className="bg-[#262626] px-5 py-5 w-fit  rounded-xl flex flex-col gap-4 ">
+    <div className="bg-card px-5 py-5 w-fit  rounded-xl flex flex-col gap-4 ">
       <div className="pr-20">
-        <div className="px-2 py-2 max-w-fit      bg-white rounded-xl">
+        <div className="px-2 py-2 max-w-fit bg-white rounded-xl">
           <CiViewList color="#3d7b55" size={55} />
         </div>
       </div>

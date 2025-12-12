@@ -18,7 +18,7 @@ const FilterButton = ({
   return (
     <div
       className={`px-5 py-2  ${
-        getter === name ? "bg-white" : "bg-[#313131]"
+        getter === name ? "bg-white" : "bg-card"
       } rounded-2xl flex items-center justify-center cursor-pointer select-none  `}
       onClick={() => setter(name)}
     >
@@ -36,7 +36,7 @@ const FilterButton = ({
         </div>
         <div
           className={`
-          ${getter === name ? "text-[#252A3B]" : "text-[#A8A8A8]"}
+          ${getter === name ? "text-[#252A3B]" : "text-foreground"}
            flex shrink-0
           `}
         >
