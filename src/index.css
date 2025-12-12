@@ -1,64 +1,93 @@
 @import "tailwindcss";
-@import "tailwindcss";
 @import "tw-animate-css";
+
 * {
+
   user-select: none;
-  
+
+  box-sizing: border-box;
 }
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
 body {
   margin: 0;
 }
+
 @custom-variant dark (&:is(.dark *));
-/* Global styles */
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #ff0000;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.21 0.006 285.885);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.705 0.015 286.067);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.141 0.005 285.823);
+  --sidebar-primary: oklch(0.21 0.006 285.885);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-ring: oklch(0.705 0.015 286.067);
 }
 
 .dark {
-  /* Dark mode uses same tokens since we're designing for dark theme */
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.21 0.006 285.885);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.646 0.222 162.48);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.439 0 0);
+  --primary: oklch(0.92 0.004 286.32);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.205 0 0);
-  --muted-foreground: oklch(0.439 0 0);
-  --accent: oklch(0.646 0.222 162.48);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.439 0 0);
-  --input: oklch(0.205 0 0);
-  --ring: oklch(0.646 0.222 162.48 / 0.5);
-  --chart-1: oklch(0.646 0.222 162.48);
-  --chart-2: oklch(0.439 0 0);
-  --chart-3: oklch(0.577 0.245 27.325);
-  --chart-4: oklch(0.6 0.222 162.48);
-  --chart-5: oklch(0.5 0.222 200);
-  --sidebar: oklch(0.205 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.552 0.016 285.938);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.646 0.222 162.48);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.439 0 0);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.439 0 0);
-  --sidebar-ring: oklch(0.646 0.222 162.48 / 0.5);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
 @theme inline {
@@ -110,319 +139,10 @@ body {
     @apply bg-background text-foreground;
   }
 }
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  background-color: #1a1a1a;
-  min-height: 100vh;
-}
 
-@import "tailwindcss";
+/* ========================= */
+/* SHADCN THEME END          */
+/* ========================= */
 
-/* Global styles */
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  --background: oklch(0.145 0 0); /* Dark background #1e1e1e */
-  --foreground: oklch(0.985 0 0); /* White text */
-  --card: oklch(0.205 0 0); /* Card background #2d2d2d */
-  --card-foreground: oklch(0.985 0 0); /* Card text */
-  --popover: oklch(0.205 0 0); /* Popover background */
-  --popover-foreground: oklch(0.985 0 0); /* Popover text */
-  --primary: oklch(0.646 0.222 162.48); /* Green accent #10b981 */
-  --primary-foreground: oklch(0.985 0 0); /* Text on primary */
-  --secondary: oklch(0.439 0 0); /* Borders #4b5563 */
-  --secondary-foreground: oklch(0.985 0 0); /* Text on secondary */
-  --muted: oklch(0.205 0 0); /* Muted elements */
-  --muted-foreground: oklch(0.439 0 0); /* Muted text */
-  --accent: oklch(0.646 0.222 162.48); /* Accent highlights */
-  --accent-foreground: oklch(0.985 0 0); /* Text on accent */
-  --destructive: oklch(0.577 0.245 27.325); /* Error red */
-  --destructive-foreground: oklch(0.985 0 0); /* Text on destructive */
-  --border: oklch(0.439 0 0); /* Border color */
-  --input: oklch(0.205 0 0); /* Input background */
-  --ring: oklch(0.646 0.222 162.48 / 0.5); /* Focus ring */
-  --chart-1: oklch(0.646 0.222 162.48); /* Chart green */
-  --chart-2: oklch(0.439 0 0); /* Chart gray */
-  --chart-3: oklch(0.577 0.245 27.325); /* Chart red */
-  --chart-4: oklch(0.6 0.222 162.48); /* Chart variant */
-  --chart-5: oklch(0.5 0.222 200); /* Chart blue */
-  --radius: 0.5rem;
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.646 0.222 162.48);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.439 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.439 0 0);
-  --sidebar-ring: oklch(0.646 0.222 162.48 / 0.5);
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-/* ===================== */
-/* Split Grid Gutters    */
-/* ===================== */
-
-/* Row gutters (horizontal resize) */
-.gutter-row {
-  grid-column: 1 / -1; /* span full width */
-  cursor: row-resize; /* horizontal resize cursor */
-  height: 8px; /* thickness of gutter */
-}
-
-.gutter-col {
-  grid-column: 1 / -1; /* span full width */
-  cursor: row-resize; /* horizontal resize cursor */
-  height: 8px; /* thickness of gutter */
-}
-
-/* Example: first row gutter */
-.gutter-row-1 {
-  grid-row: 2; /* position between row 1 and 2 */
-  background-color: red;
-}
-.gutter-col-1 {
-  grid-row: 2; /* position between row 1 and 2 */
-  background-color: red;
-}
-/* Column gutters (vertical resize) */
-
-.my-gutter {
-  @apply bg-black;
-  @apply cursor-ns-resize;
-  background-color: #0f0f0f;
-}
-
-.question-description {
-  @apply w-[98%]
-  leading-8
-  mx-5
-  mb-4
-
-  text-white;
-}
-.question-description p {
-  @apply text-white
-  text-[17px];
-}
-
-.question-description code {
-  @apply text-gray-300
-  bg-[#353535]
-  text-[14px]
-  p-1
-  rounded
-  border-gray-500
-  border;
-}
-
-.question-description li {
-  @apply my-4
-  list-disc;
-}
-
-.question-description pre {
-  @apply border-l-3
-  border-[#454545]
-  px-2
-  rounded;
-}
-
-@layer base {
-  /* Toolbar */
-  .ql-toolbar {
-    @apply bg-[#282828] border  border-neutral-700 rounded-t-lg;
-  }
-  .ql-toolbar .ql-picker,
-  .ql-toolbar button {
-    @apply text-gray-300;
-  }
-
-  /* Container (editor box) */
-  .ql-container {
-    @apply bg-[#282828] border border-neutral-700 rounded-b-lg min-h-[200px];
-  }
-
-  /* Editor text */
-  .ql-editor {
-    @apply text-gray-200;
-  }
-  .ql-editor p {
-    @apply text-gray-200;
-  }
-  .ql-editor a {
-    @apply text-red-400 underline;
-  }
-  .ql-toolbar .ql-formats button:hover,
-  .ql-toolbar .ql-formats button.ql-active {
-    @apply text-red-500;
-  }
-
-  /* Inline code */
-  .ql-editor code {
-    @apply bg-neutral-800 text-amber-400 px-1 rounded;
-  }
-
-  /* Code block */
-  .ql-editor pre {
-    @apply bg-neutral-800 text-gray-200 p-2 rounded-md;
-  }
-  .ql-toolbar .ql-fill {
-    @apply fill-white;
-  }
-}
-
-/* Example: Styling on hover or active state */
-/* Don't mess with any of these styles without backup */
-.ql-toolbar .ql-stroke {
-  fill: none;
-  stroke: #fff !important;
-}
-
-.ql-toolbar .ql-fill {
-  fill: #fff !important;
-  stroke: none;
-}
-
-.ql-toolbar .ql-picker {
-  color: #fff !important;
-}
-/* Toolbar border */
-.ql-toolbar {
-  border: 1px solid #676666 !important; /* your dark border */
-  border-top-left-radius: 0.5rem; /* optional rounded corners */
-  border-top-right-radius: 0.5rem;
-}
-/* Editor container border */
-.ql-container {
-  border: 1px solid #676666 !important;
-  border-top: none !important; /* so it merges nicely with toolbar */
-  border-radius: 0 0 0.5rem 0.5rem;
-}
-
-.ql-toolbar .ql-formats button {
-  color: #fff !important; /* icons/text color */
-  fill: #fff !important; /* for SVG icons */
-}
-
-/* Hover & Active state */
-
-button:hover .ql-stroke,
-.ql-active .ql-stroke {
-  stroke: blue !important; /* Red stroke on hover/active */
-}
-
-.dark-quill .ql-editor code {
-  background-color: #000000 !important; /* your desired dark background */
-  color: white; /* your desired text color */
-}
-
-/* code block */
-.dark-quill .ql-editor pre.ql-syntax {
-  background-color: #2d2d2d !important;
-  color: #ffff00 !important;
-}
-
-.ql-code::after {
-  content: "Inline"; /* instead of </> */
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.ql-code-block::after {
-  content: "Block"; /* instead of {} */
-  font-size: 12px;
-
-  font-weight: bold;
-}
-
-/* Activity calender styles */
-.my-calendar rect {
-  stroke: #fff; /* border between squares */
-  stroke-width: 1px;
-  transition: transform 0.2s;
-  padding: 2px;
-}
-
-.my-calendar rect:hover {
-  transform: scale(1.2);
-  cursor: pointer;
-}
-
-.my-calendar .react-activity-calendar-label-month {
-  font-weight: bold;
-  color: #555;
-}
-
-.my-calendar .react-activity-calendar-label-weekday {
-  font-size: 0.7rem;
-  color: #888;
-}
-.my-calendar g[data-month] {
-  transform: translateX(8px);
-}
-
-.my-calendar g[data-month]:first-child {
-  transform: translateX(0); /* don't shift the first month */
-}
-
-/* For 404 page  */
-.section {
-  padding: 4rem 2rem;
-  /* background-color: red; */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.section .error {
-  font-size: 150px;
-  color: #008b62;
-  text-shadow: 1px 1px 1px #00593e, 2px 2px 1px #00593e, 3px 3px 1px #00593e,
-    4px 4px 1px #00593e, 5px 5px 1px #00593e, 6px 6px 1px #00593e,
-    7px 7px 1px #00593e, 8px 8px 1px #00593e, 25px 25px 8px rgba(0, 0, 0, 0.2);
-}
-
-.page {
-  margin: 2rem 0;
-  font-size: 20px;
-  font-weight: 600;
-  color: #707070;
-}
-
-.back-home {
-  display: inline-block;
-  border: 2px solid #222;
-  color: #fff;
-  text-transform: uppercase;
-  font-weight: 600;
-  padding: 0.75rem 1rem 0.6rem;
-  transition: all 0.2s linear;
-  box-shadow: 0 15px 15px -11px rgba(0, 0, 0, 0.4);
-  background: #222;
-  border-radius: 6px;
-}
-.back-home:hover {
-  background: #222;
-  color: #ddd;
-}
+/* Your custom styles should go in custom.css */
+/* @import "./custom.css"; */
