@@ -59,6 +59,7 @@ const NavBar = () => {
             ))}
           </div>
           <div className="hidden md:flex items-center max-w-max h-full gap-10 px-6 ">
+            <div></div>
             <FaBell size={20} color="white" className="hover:cursor-pointer" />
             <div
               onClick={() => navigate("/profile")}
@@ -66,7 +67,7 @@ const NavBar = () => {
             >
               {" "}
               {/* <FaRegUserCircle size={25} /> */}
-              <div className="bg-red-600 rounded-full h-[35px] w-[35px]">
+              <div className="bg-[var(--nest-card)] rounded-full h-[35px] w-[35px]">
                 <img
                   src={isLoading ? "" : data.avatar}
                   className="w-full h-full object-cover rounded-full"
