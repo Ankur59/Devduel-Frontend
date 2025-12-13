@@ -127,7 +127,7 @@ const Profile = () => {
     <div className="w-[90%] min-w-[301px] lg:w-[80%] gap-2 min-h-screen mt-23 flex flex-col lg:grid  lg:grid-cols-[1fr_3fr] p-2 self-start">
       {/* Container for the first ProfileCard */}
       <LoadingScreen loading={isLoading} />
-      <div className="bg-card rounded-2xl p-2 max-h-fit">
+      <div className="bg-card rounded-2xl p-2 max-h-fit border border-[var(--border-dark)]">
         <ProfileCard
           firstName={data?.firstName || ""}
           lastName={data?.lastName || ""}

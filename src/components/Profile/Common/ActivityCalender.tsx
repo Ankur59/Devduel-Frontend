@@ -114,7 +114,7 @@ export default function Calendar({
   }, [selectedYear]);
 
   return (
-    <div className="bg-[#282828] rounded-2xl p-2 flex items-center flex-col pl-10">
+    <div className="bg-card rounded-2xl border border-[var(--border-dark)] p-2 flex items-center flex-col pl-10">
       <div className="w-full ">
         <Dropdown
           options={year}
@@ -122,8 +122,8 @@ export default function Calendar({
           optionLabel="year"
           placeholder="2025"
           onChange={(e) => setSelectedYear(e.value)}
-          className="gap-2 px-2 py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded"
-          panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"
+          className="gap-2 px-2 py-1 font-bold text-foreground hover:bg-card rounded"
+          panelClassName="bg-[#2a2a2a] text-[red] px-2 font-bold"
         />
       </div>
       <div className="w-full">
@@ -131,14 +131,29 @@ export default function Calendar({
           data={fullActivity}
           loading={fullActivity.length > 0 ? false : true}
           theme={{
-            light: ["#ebedf0", "#c6e48b", "#7bc96f", "#239a3b", "#196127"],
-            dark: ["#3d3d3d", "#0e4429", "#006d32", "#26a641", "#39d353"],
+            // light: ["#ebedf0", "#c6e48b", "#7bc96f", "#239a3b", "#196127"],
+            dark: [
+              "var(--activity-1)",
+              "var(--activity-2)",
+              "var(--activity-3)",
+              "var(--activity-4)",
+              "var(--activity-5)",
+            ],
           }}
           blockRadius={3}
           blockMargin={6}
           renderBlock={(block, activity) => (
             <MuiTooltip
               title={`${activity.count} activities on ${activity.date}`}
+              componentsProps={{
+                tooltip: {
+                  sx: {
+                    color: "#fff", // text color
+                    backgroundColor: "#1A1A1A", // optional
+                    fontSize: "12px", // optional
+                  },
+                },
+              }}
             >
               {block}
             </MuiTooltip>

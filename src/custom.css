@@ -1,12 +1,3 @@
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  
-  min-width: 320px;
-  min-height: 100vh;
-}
-
 /* ===================== */
 /* Split Grid Gutters    */
 /* ===================== */
@@ -254,4 +245,11 @@ button:hover .ql-stroke,
 .back-home:hover {
   background: #222;
   color: #ddd;
+}
+.react-activity-calendar__month-label {
+  color: var(--foreground);
+}
+
+.react-activity-calendar__count {
+  color: var(--foreground);
 }

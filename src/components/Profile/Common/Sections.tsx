@@ -3,6 +3,7 @@ import { FiLock } from "react-icons/fi";
 import { RxActivityLog } from "react-icons/rx";
 import { FaClipboardList } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { Globe } from "lucide-react";
 
 interface NavButtonProps {
   label: string;
@@ -47,9 +48,13 @@ const NavButton = ({ label, icon, isActive, onClick }: NavButtonProps) => (
     className={`
       flex items-center gap-2
       px-4 py-2 rounded-md
-      font-medium text-gray-400 hover:text-white
+      font-medium text-foreground
       transition-colors duration-200
-      ${isActive ? "bg-[#3D3D3D] text-white" : "bg-[#282828]"}
+      ${
+        isActive
+          ? "bg-[var(--nest-card)] border border-[var(--border-dark)] scale-85"
+          : "bg-[var(--nest-card)] border border-[var(--border-dark)] cursor-pointer"
+      }
     `}
     onClick={onClick}
   >
@@ -61,7 +66,7 @@ const NavButton = ({ label, icon, isActive, onClick }: NavButtonProps) => (
 // Components for conditional rendering
 const RecentACContent = ({ sectionData, loading }: RecentACProps) => (
   <div className="flex flex-col w-full p-2 items-center justify-center text-center text-gray-500">
-    <div className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white px-10">
+    <div className="w-full flex justify-between bg-[var(--nest-card)] p-2 rounded-lg m-1 text-foreground  font-medium border border-[var(--border-dark)]">
       <p>Question</p>
       <div className="flex justify-between gap-13">
         {/* <p>Visiblity</p> */}
@@ -73,18 +78,20 @@ const RecentACContent = ({ sectionData, loading }: RecentACProps) => (
     {!loading
       ? sectionData.map((data, idx) => (
           <div
-            className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white"
+            className="w-full flex justify-between bg-[var(--nest-card)] p-2 rounded-lg m-1 text-foreground border border-[var(--border-dark)]"
             key={idx}
           >
             <p>{data.questionId?.title}</p>
             <div className="flex justify-between gap-10">
               <p>
                 {data.isPassed === true ? (
-                  <span className="text-[#72d554] font-bold">Success</span>
+                  <span className="text-[var(--green)] font-bold">Success</span>
                 ) : (
                   data.isPassed === false &&
                   data.isPassed !== undefined && (
-                    <span className="text-[#f5b100] font-bold">Failed</span>
+                    <span className="text-[var(--yellow)] font-bold">
+                      Failed
+                    </span>
                   )
                 )}
               </p>
@@ -100,7 +107,7 @@ const ListContent = ({ sectionData, loading }: listContentProps) => {
   const navigate = useNavigate();
   return (
     <div className="flex flex-col w-full p-2 items-center justify-center text-center text-gray-500 cursor-pointer">
-      <div className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 px-5 text-white ">
+      <div className="w-full flex justify-between bg-[var(--nest-card)] p-2 rounded-lg m-1 px-5 text-foreground  font-medium border border-[var(--border-dark)] ">
         <p>Title</p>
         <div className="flex justify-between gap-4">
           <p>Visiblity</p>
@@ -112,7 +119,7 @@ const ListContent = ({ sectionData, loading }: listContentProps) => {
       {!loading
         ? sectionData.map((data, idx) => (
             <div
-              className="w-full flex justify-between bg-[#3D3D3D] p-2 rounded-lg m-1 text-white px-5"
+              className="w-full flex justify-between bg-[var(--nest-card)] text-foreground border border-[var(--border-dark)] p-2 rounded-lg m-1  px-5"
               key={idx}
               onClick={() => navigate(`/lists/${data._id}`)}
             >
@@ -120,9 +127,9 @@ const ListContent = ({ sectionData, loading }: listContentProps) => {
               <div className="flex justify-between gap-10">
                 <p>
                   {data.visibility === "private" ? (
-                    <FiLock color="red" />
+                    <FiLock color="var(--red)" />
                   ) : (
-                    <FiLock color="green" />
+                    <Globe color="var(--green)" />
                   )}
                 </p>
 
@@ -173,8 +180,8 @@ const Section = ({
     }
   };
   return (
-    <div className="pb-6 h-fit bg-[#282828] rounded-2xl text-white flex flex-col">
-      <header className="flex items-center justify-between p-4 bg-[#282828] border-b border-gray-700 rounded-t-2xl">
+    <div className="pb-6 h-fit bg-card rounded-2xl text-white flex flex-col border border-[var(--border-dark)]">
+      <header className="flex items-center justify-between p-4 bg-card border-b border-[var(--border-dark)] rounded-t-2xl">
         <nav className="flex items-center space-x-2">
           <NavButton
             icon=<RxActivityLog color="red" />

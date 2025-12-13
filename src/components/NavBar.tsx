@@ -30,7 +30,7 @@ const NavBar = () => {
   return (
     <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0 ">
       <div className="">
-        <nav className="w-100% flex justify-between px-[2rem] mx-auto items-center  border border-card bg-[var(--nav-bg)] font-medium backdrop-blur-[10px]">
+        <nav className="w-100% flex justify-between px-[2rem] mx-auto items-center  border border-[var(--border-dark)] bg-[var(--nav-bg)] font-medium backdrop-blur-[10px]">
           <div className="">
             <img
               src={logo}
@@ -47,7 +47,9 @@ const NavBar = () => {
                   to={item.path}
                   className={({ isActive }) =>
                     `${
-                      isActive ? "text-[var(--nav-active)]" : "text-[var(--nav-text)]"
+                      isActive
+                        ? "text-[var(--nav-active)] font-semibold"
+                        : "text-[var(--nav-text)]"
                     }  text-xl`
                   }
                 >

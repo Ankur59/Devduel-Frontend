@@ -1,3 +1,4 @@
+@import "./custom.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -22,18 +23,29 @@ body {
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --nav-bg: #fefefe;
-  --nav-active: #475569;
+  --nav-active: #fbb800;
   --card: #d1d1d1;
   --card-foreground: oklch(0.141 0.005 285.823);
   --nest-card: #e5e6e8;
   --nav-text: oklch(0% 0 0);
-
+  --activity-1: oklch(99.115% 0.00423 15.765);
+  --activity-2: oklch(71.871% 0.00008 271.152);
+  --activity-3: oklch(55.208% 0.00006 271.152);
+  --activity-4: oklch(38.288% 0.00004 271.152);
+  --activity-5: oklch(19.574% 0.00002 271.152);
+  --border-dark: oklch(0.141 0.005 285.823);
+  --yellow: oklch(82.66% 0.154 79.34);
+  --green: oklch(77.771% 0.22412 148.077);
+  --fade-green: #407150;
+  --red: oklch(0.577 0.245 27.325);
+  --fade-red: #643434;
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
   --primary: oklch(0.21 0.006 285.885);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
+
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
   --accent: oklch(0.967 0.001 286.375);
@@ -67,7 +79,15 @@ body {
   --nav-text: oklch(78.26% 0.024 112.39);
   --nav-active: #fac800;
   --card-foreground: oklch(0.985 0 0);
+  --activity-1: oklch(36% 0 0);
+  --activity-2: oklch(34.42% 0.073 156.73);
+  --activity-3: oklch(46.78% 0.126 150.86);
+  --activity-4: oklch(63.65% 0.178 146.24);
+  --activity-5: oklch(76.19% 0.212 145.62);
+  --fade-green: #283a2e;
+  --fade-red: #3a2828;
   --nest-card: #343434;
+  --border-dark: #343434;
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.92 0.004 286.32);
@@ -153,4 +173,3 @@ body {
 /* ========================= */
 
 /* Your custom styles should go in custom.css */
-/* @import "./custom.css"; */

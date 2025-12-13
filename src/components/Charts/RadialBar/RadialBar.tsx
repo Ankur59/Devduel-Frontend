@@ -12,7 +12,7 @@ interface CardProps {
 const QuestionCard: React.FC<CardProps> = ({ label, solved, total, color }) => {
   return (
     <div
-      className="bg-[var(--nest-card)] rounded-lg px-4 py-3 m-2 text-center"
+      className="bg-[var(--nest-card)] border border-[var(--border-dark)] rounded-lg px-4 py-3 m-2 text-center"
       style={{ minWidth: "120px" }}
     >
       <h4 style={{ color, fontSize: "18px", fontWeight: "bold", margin: 0 }}>
@@ -39,7 +39,7 @@ interface QuestionData {
 
 const QuestionCharts: React.FC<{ data: QuestionData[] }> = ({ data }) => {
   // Colors in the order of [Medium, Easy, Hard]
-  const colors = ["#FFB200", "#1CBABA", "#D23636"];
+  const colors = ["var(--yellow)", "var(--green)", "var(--red)"];
   const labels = ["Medium", "Easy", "Hard"];
 
   // Calculate percentages based on array index
@@ -83,7 +83,7 @@ const QuestionCharts: React.FC<{ data: QuestionData[] }> = ({ data }) => {
   };
 
   return (
-    <div className="bg-card rounded-2xl p-5 flex flex-wrap justify-center items-center">
+    <div className="bg-card rounded-2xl p-5 flex flex-wrap justify-center items-center border border-[var(--border-dark)]">
       {/* Radial Chart */}
       <div className="flex-shrink-0">
         <Chart options={options} series={series} type="radialBar" width="300" />
