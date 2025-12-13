@@ -42,11 +42,11 @@ const Profile = () => {
 
   const socials: { icon: ReactNode; name: string }[] = [
     {
-      icon: <TbBrandLeetcode color="#f5b100" />,
+      icon: <TbBrandLeetcode color="var(--yellow)" />,
       name: data?.leetcode || "Not Provided",
     },
     {
-      icon: <FaGithub color="white" />,
+      icon: <FaGithub color="var(--foreground)" />,
       name: data?.github || "Not Provided",
     },
     {
