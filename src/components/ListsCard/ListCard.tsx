@@ -21,7 +21,7 @@ const MyLists: React.FC<MyListsProps> = ({ items }) => {
         {items.map((item, idx) => (
           <div
             key={idx}
-            className="flex items-center justify-between hover:bg-[#1A1A1A] p-3 rounded-lg cursor-pointer transition-colors"
+            className="flex border border-transparent items-center justify-between hover:bg-[var(--nest-card)] hover:border hover:border-[var(--border-dark)] hover:scale-(102) p-3 rounded-lg cursor-pointer transition-colors"
           >
             <div
               className="flex items-center gap-3"

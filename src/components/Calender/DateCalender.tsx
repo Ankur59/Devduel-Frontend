@@ -46,8 +46,6 @@ const BasicDateCalendar = ({
 }: calenderProps) => {
   const today = dayjs();
 
-  console.log("this is today", today.format());
-
   useEffect(() => {
     const date = today.format().split("-");
     handleMonthChange(date[0], date[1]);
@@ -115,8 +113,8 @@ const BasicDateCalendar = ({
             },
             // Style for Today's Date (which is the only enabled date)
             "&.MuiPickersDay-today": {
-              border: "1px solid white",
-              color: "white",
+              border: "1px solid var(--foreground)",
+              color: "var(--foreground)",
             },
 
             // Style for the SELECTED date (which will be today)

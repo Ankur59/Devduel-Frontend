@@ -168,8 +168,21 @@ body {
   }
 }
 
-/* ========================= */
-/* SHADCN THEME END          */
-/* ========================= */
 
-/* Your custom styles should go in custom.css */
+
+
+@layer utilities {
+  .scrollbar-simple::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-simple::-webkit-scrollbar-track {
+    background: #0f172a; /* background (slate-900) */
+  }
+
+  .scrollbar-simple::-webkit-scrollbar-thumb {
+    background-color: #1e293b; /* thumb bg (slate-800) */
+    border: 2px solid #0f172a; /* border color */
+    border-radius: 9999px;
+  }
+}
