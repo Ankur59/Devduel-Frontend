@@ -16,9 +16,11 @@ import {
   VenetianMask,
 } from "lucide-react";
 import useProfileQuery from "@/hooks/queries/useProfileQuery";
+import useTheme from "@/hooks/useTheme";
 
 const NavBar = () => {
   const navigate = useNavigate();
+  const { theme, setTheme, saveTheme } = useTheme()!;
   const [isOpen, setOpen] = useState(false);
   const { data, isLoading } = useProfileQuery();
   const Links = [
@@ -37,7 +39,10 @@ const NavBar = () => {
   const handleTheme = () => {
     const html = document.querySelector("html");
     if (html) {
-      html.className = html.className === "dark" ? "light" : "dark";
+      const theme = html.className === "dark" ? "light" : "dark";
+      html.className = theme;
+      setTheme(theme);
+      saveTheme(theme);
     }
   };
   return (
@@ -78,7 +83,7 @@ const NavBar = () => {
               }}
               className="my-auto"
             >
-              {document.querySelector("html")?.className === "light" ? (
+              {theme === "light" ? (
                 <Sun color="var(--foreground)" size={25} />
               ) : (
                 <Moon color="var(--foreground)" size={23} />
