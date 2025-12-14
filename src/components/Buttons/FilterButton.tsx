@@ -19,7 +19,7 @@ const FilterButton = ({
     <div
       className={`px-5 py-2  ${
         getter === name ? "bg-white" : "bg-card"
-      } rounded-2xl flex items-center justify-center cursor-pointer select-none  `}
+      }  broder rounded-2xl flex items-center justify-center cursor-pointer select-none border border-[var(--border-dark)] `}
       onClick={() => setter(name)}
     >
       <div className="flex w-fit items-center justify-center gap-2">

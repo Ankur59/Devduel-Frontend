@@ -254,8 +254,8 @@ const Dashboard = () => {
               </p>
             ) : data ? (
               <>
-                <div className="min-w-[95%] max-h-max p-4  bg-card flex justify-between rounded-xl">
-                  <div className="gap-2 px-2 flex text-foreground">
+                <div className="min-w-[95%] max-h-max p-4  bg-card flex justify-between rounded-xl border border-[var(--border-dark)] mb-2">
+                  <div className="gap-2 px-2 flex text-foreground ">
                     <div>Chk</div>
                     <div>Id</div>
                     <div>Title</div>
@@ -292,7 +292,7 @@ const Dashboard = () => {
         </div>
       </div>
       <div className="hidden lg:flex max-w-[30%] h-full self-start lg:flex-col gap-6 ">
-        <div className="bg-card rounded-xl">
+        <div className="bg-card rounded-xl border border-[var(--border-dark)]">
           <BasicDateCalender
             handleMonthChange={debounceIt}
             highlightedDays={calendarStreak}

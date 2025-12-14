@@ -15,7 +15,7 @@ interface MyListsProps {
 const MyLists: React.FC<MyListsProps> = ({ items }) => {
   const navigate = useNavigate();
   return (
-    <div className=" bg-card p-4 rounded-lg">
+    <div className=" bg-card p-4 rounded-lg border border-[var(--border-dark)]">
       <h2 className="text-foreground  mb-3">Lists</h2>
       <div className="space-y-2">
         {items.map((item, idx) => (
