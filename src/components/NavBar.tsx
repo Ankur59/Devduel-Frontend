@@ -6,7 +6,15 @@ import { useNavigate } from "react-router-dom";
 import Hamburger from "hamburger-react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChartArea, House, Info, Swords, VenetianMask } from "lucide-react";
+import {
+  ChartArea,
+  House,
+  Info,
+  Moon,
+  Sun,
+  Swords,
+  VenetianMask,
+} from "lucide-react";
 import useProfileQuery from "@/hooks/queries/useProfileQuery";
 
 const NavBar = () => {
@@ -26,7 +34,12 @@ const NavBar = () => {
     { name: "Profile", path: "/profile", icon: <VenetianMask size={20} /> },
     { name: "Statistics", path: "/stats", icon: <ChartArea size={20} /> },
   ];
-
+  const handleTheme = () => {
+    const html = document.querySelector("html");
+    if (html) {
+      html.className = html.className === "dark" ? "light" : "dark";
+    }
+  };
   return (
     <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0 ">
       <div className="">
@@ -59,7 +72,18 @@ const NavBar = () => {
             ))}
           </div>
           <div className="hidden md:flex items-center max-w-max h-full gap-10 px-6 ">
-            <div></div>
+            <div
+              onClick={() => {
+                handleTheme();
+              }}
+              className="my-auto"
+            >
+              {document.querySelector("html")?.className === "light" ? (
+                <Sun color="var(--foreground)" size={25} />
+              ) : (
+                <Moon color="var(--foreground)" size={23} />
+              )}
+            </div>
             <FaBell size={20} color="white" className="hover:cursor-pointer" />
             <div
               onClick={() => navigate("/profile")}
