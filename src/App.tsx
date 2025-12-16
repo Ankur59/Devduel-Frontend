@@ -9,7 +9,6 @@ import PersistLogin from "./components/PersistLogin.tsx";
 import SplitLayout from "./pages/Split.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
 import AddQuestions from "./pages/AddQuestions.tsx";
-import HomePage from "./pages/Landing.tsx";
 import CheckAuth from "./components/CheckAuth.tsx";
 import ProfilePage from "./pages/Profile.tsx";
 import EditProfile from "./pages/EditProfile.tsx";
@@ -37,7 +36,16 @@ function App() {
           {/* check auth is to ensure user with a session cannot to to login or landing page */}
           <Route path="" element={<CheckAuth />}>
             {/* Public routes */}
-            <Route path="" element={<HomePage />} />
+            <Route
+              path=""
+              element={
+                <GoogleOAuthProvider
+                  clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
+                >
+                  <Login />
+                </GoogleOAuthProvider>
+              }
+            />
 
             <Route
               path="/login"

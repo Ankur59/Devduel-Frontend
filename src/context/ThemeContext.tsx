@@ -2,6 +2,7 @@ import React, {
   createContext,
   useEffect,
   useState,
+  type ReactNode,
   type SetStateAction,
 } from "react";
 
@@ -13,8 +14,8 @@ type themeContentType = {
 };
 const ThemeContext = createContext<themeContentType | null>(null);
 
-export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState("light");
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [theme, setTheme] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -30,11 +31,6 @@ export const ThemeProvider = ({ children }) => {
     }
     setLoading(false);
   }, []);
-
-  // useEffect(() => {
-  //   console.log("saving theme....", theme);
-  //   saveTheme(theme);
-  // }, [theme]);
 
   const saveTheme = (theme: string) => {
     localStorage.setItem("theme", theme);

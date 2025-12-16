@@ -84,9 +84,9 @@ const NavBar = () => {
               className="my-auto"
             >
               {theme === "light" ? (
-                <Sun color="var(--foreground)" size={25} />
-              ) : (
                 <Moon color="var(--foreground)" size={23} />
+              ) : (
+                <Sun color="var(--foreground)" size={25} />
               )}
             </div>
             <FaBell size={20} color="white" className="hover:cursor-pointer" />
