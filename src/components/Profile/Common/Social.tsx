@@ -13,9 +13,11 @@ const Social = ({ data }: socialProps) => {
       <div>Socials</div>
       {data.map((item, idx) => (
         <div
-          className="flex gap-4"
+          className={`flex gap-4 ${item.name !== "Not Provided"?"cursor-pointer":"cursor-not-allowed"}`}
           key={idx}
-          onClick={() => window.open(item.name, "_blank")}
+          onClick={() =>
+            item.name != "Not Provided" && window.open(item.name, "_blank")
+          }
         >
           <div className=" py-2">{item.icon}</div>
           <div className=" flex flex-col justify-between py-1">

@@ -1,18 +1,16 @@
-
-
 const Skills = () => {
   const data = [
     {
       level: "Advanced",
-      color: "red",
+      color: "var(--red)",
     },
     {
       level: "Intermediate",
-      color: "yellow",
+      color: "var(--yellow)",
     },
     {
       level: "Fundamental",
-      color: "green", // Note: Changed to lowercase 'g'
+      color: "var(--green)", // Note: Changed to lowercase 'g'
     },
   ];
 

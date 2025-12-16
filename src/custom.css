@@ -1,0 +1,278 @@
+/* Chrome, Brave, Edge */
+
+
+::-webkit-scrollbar-track {
+  background: #2C2C2C; /* scrollbar background */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #9F9F9F; /* thumb color */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #B5B5B5; /* optional hover */
+}
+
+/* Firefox */
+* {
+
+  scrollbar-color: #9F9F9F #2C2C2C;
+}
+
+
+/* ===================== */
+/* Split Grid Gutters    */
+/* ===================== */
+
+/* Row gutters (horizontal resize) */
+.gutter-row {
+  grid-column: 1 / -1; /* span full width */
+  cursor: row-resize; /* horizontal resize cursor */
+  height: 8px; /* thickness of gutter */
+}
+
+.gutter-col {
+  grid-column: 1 / -1; /* span full width */
+  cursor: row-resize; /* horizontal resize cursor */
+  height: 8px; /* thickness of gutter */
+}
+
+/* Example: first row gutter */
+.gutter-row-1 {
+  grid-row: 2; /* position between row 1 and 2 */
+  background-color: red;
+}
+.gutter-col-1 {
+  grid-row: 2; /* position between row 1 and 2 */
+  background-color: red;
+}
+/* Column gutters (vertical resize) */
+
+.my-gutter {
+  @apply bg-black;
+  @apply cursor-ns-resize;
+  background-color: #0f0f0f;
+}
+
+.question-description {
+  @apply w-[98%]
+  leading-8
+  mx-5
+  mb-4
+
+  text-white;
+}
+.question-description p {
+  @apply text-white
+  text-[17px];
+}
+
+.question-description code {
+  @apply text-gray-300
+  bg-[#353535]
+  text-[14px]
+  p-1
+  rounded
+  border-gray-500
+  border;
+}
+
+.question-description li {
+  @apply my-4
+  list-disc;
+}
+
+.question-description pre {
+  @apply border-l-3
+  border-[#454545]
+  px-2
+  rounded;
+}
+
+@layer base {
+  /* Toolbar */
+  .ql-toolbar {
+    @apply bg-[#282828] border  border-neutral-700 rounded-t-lg;
+  }
+  .ql-toolbar .ql-picker,
+  .ql-toolbar button {
+    @apply text-gray-300;
+  }
+
+  /* Container (editor box) */
+  .ql-container {
+    @apply bg-[#282828] border border-neutral-700 rounded-b-lg min-h-[200px];
+  }
+
+  /* Editor text */
+  .ql-editor {
+    @apply text-gray-200;
+  }
+  .ql-editor p {
+    @apply text-gray-200;
+  }
+  .ql-editor a {
+    @apply text-red-400 underline;
+  }
+  .ql-toolbar .ql-formats button:hover,
+  .ql-toolbar .ql-formats button.ql-active {
+    @apply text-red-500;
+  }
+
+  /* Inline code */
+  .ql-editor code {
+    @apply bg-neutral-800 text-amber-400 px-1 rounded;
+  }
+
+  /* Code block */
+  .ql-editor pre {
+    @apply bg-neutral-800 text-gray-200 p-2 rounded-md;
+  }
+  .ql-toolbar .ql-fill {
+    @apply fill-white;
+  }
+}
+
+/* Example: Styling on hover or active state */
+/* Don't mess with any of these styles without backup */
+.ql-toolbar .ql-stroke {
+  fill: none;
+  stroke: #fff !important;
+}
+
+.ql-toolbar .ql-fill {
+  fill: #fff !important;
+  stroke: none;
+}
+
+.ql-toolbar .ql-picker {
+  color: #fff !important;
+}
+/* Toolbar border */
+.ql-toolbar {
+  border: 1px solid #676666 !important; /* your dark border */
+  border-top-left-radius: 0.5rem; /* optional rounded corners */
+  border-top-right-radius: 0.5rem;
+}
+/* Editor container border */
+.ql-container {
+  border: 1px solid #676666 !important;
+  border-top: none !important; /* so it merges nicely with toolbar */
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.ql-toolbar .ql-formats button {
+  color: #fff !important; /* icons/text color */
+  fill: #fff !important; /* for SVG icons */
+}
+
+/* Hover & Active state */
+
+button:hover .ql-stroke,
+.ql-active .ql-stroke {
+  stroke: blue !important; /* Red stroke on hover/active */
+}
+
+.dark-quill .ql-editor code {
+  background-color: #000000 !important; /* your desired dark background */
+  color: white; /* your desired text color */
+}
+
+/* code block */
+.dark-quill .ql-editor pre.ql-syntax {
+  background-color: #2d2d2d !important;
+  color: #ffff00 !important;
+}
+
+.ql-code::after {
+  content: "Inline"; /* instead of </> */
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.ql-code-block::after {
+  content: "Block"; /* instead of {} */
+  font-size: 12px;
+
+  font-weight: bold;
+}
+
+/* Activity calender styles */
+.my-calendar rect {
+  stroke: #fff; /* border between squares */
+  stroke-width: 1px;
+  transition: transform 0.2s;
+  padding: 2px;
+}
+
+.my-calendar rect:hover {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.my-calendar .react-activity-calendar-label-month {
+  font-weight: bold;
+  color: #555;
+}
+
+.my-calendar .react-activity-calendar-label-weekday {
+  font-size: 0.7rem;
+  color: #888;
+}
+.my-calendar g[data-month] {
+  transform: translateX(8px);
+}
+
+.my-calendar g[data-month]:first-child {
+  transform: translateX(0); /* don't shift the first month */
+}
+
+/* For 404 page  */
+.section {
+  padding: 4rem 2rem;
+  /* background-color: red; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.section .error {
+  font-size: 150px;
+  color: #008b62;
+  text-shadow: 1px 1px 1px #00593e, 2px 2px 1px #00593e, 3px 3px 1px #00593e,
+    4px 4px 1px #00593e, 5px 5px 1px #00593e, 6px 6px 1px #00593e,
+    7px 7px 1px #00593e, 8px 8px 1px #00593e, 25px 25px 8px rgba(0, 0, 0, 0.2);
+}
+
+.page {
+  margin: 2rem 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #707070;
+}
+
+.back-home {
+  display: inline-block;
+  border: 2px solid #222;
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.75rem 1rem 0.6rem;
+  transition: all 0.2s linear;
+  box-shadow: 0 15px 15px -11px rgba(0, 0, 0, 0.4);
+  background: #222;
+  border-radius: 6px;
+}
+.back-home:hover {
+  background: #222;
+  color: #ddd;
+}
+.react-activity-calendar__month-label {
+  color: var(--foreground);
+}
+
+.react-activity-calendar__count {
+  color: var(--foreground);
+}

@@ -38,7 +38,7 @@ const Lists = () => {
   }, [id]);
 
   return (
-    <div className="min-h-screen w-screen justify-center bg-[#1A1A1A] flex pt-30">
+    <div className="min-h-screen w-screen justify-center bg-background flex pt-30">
       <div className="min-w-[60%] max-w-fit h-full  flex">
         <div className="h-full max-w-fit  px-3 py-3">
           {listData ? (
@@ -53,7 +53,7 @@ const Lists = () => {
           {" "}
           {problems ? (
             <>
-              <div className="w-[95%] max-h-max p-4  bg-[#272727] flex justify-between cursor-pointer">
+              <div className="w-[95%] max-h-max p-4  bg-card flex justify-between  rounded-2xl cursor-pointer">
                 <div className="gap-2 px-2 flex">
                   <div>Id</div>
                   <div>Title</div>

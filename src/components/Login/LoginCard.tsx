@@ -25,16 +25,10 @@ const LoginCard = () => {
   const dispatch = useDispatch();
   const [error, setError] = useState<errorProps>({});
   const { setAuth } = useAuth()!;
-  // interface authResult {
-  //   authuser: string;
-  //   code: string;
-  //   prompt: string;
-  //   scope: string;
-  // }
+
   const handleGoogleSuccess = async (authResult: CodeResponse) => {
     console.log(authResult);
     if (authResult["code"]) {
-      // --------
       try {
         setLoading(true);
         const response = await axios.post(
@@ -138,7 +132,9 @@ const LoginCard = () => {
         className="py-5 px-2 bg-black gap-5 items-center justify-center flex flex-col rounded-2xl"
       >
         <div className="flex flex-col items-center justify-center text-center gap-2">
-          <h1 className="text-xl font-bold">Login to your account</h1>
+          <h1 className="text-xl font-bold text-white">
+            Login to your account
+          </h1>
           <p className="text-sm text-balance text-[#949494]">
             Enter your credential to access your account
           </p>
@@ -146,14 +142,16 @@ const LoginCard = () => {
         {error && <p className="text-red-600">{error.message}</p>}
         <div className="mb-3 flex flex-col gap-5">
           <div>
-            <label className="block font-medium text-sm mb-1">Name:</label>
+            <label className="block font-medium text-sm mb-1 text-white">
+              Email:
+            </label>
             <input
               id="email"
               type="email"
               value={values.email}
               onChange={handleChange("email")}
               onBlur={handleBlur("email")}
-              className={`px-2 py-1 md:w-80 w-70 bg-[#151515] rounded border ${
+              className={`px-2 py-1 md:w-80 w-70 bg-[#151515] rounded border placeholder:text-[#949494] ${
                 touched.email && errors.email
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
@@ -166,7 +164,7 @@ const LoginCard = () => {
             )}
           </div>
           <div className="mb-3">
-            <div className="font-medium md:w-80 text-sm mb-1 w-70 justify-between flex">
+            <div className="font-medium md:w-80 text-sm mb-1 w-70 justify-between flex text-white">
               <label>Password:</label>
               <label
                 className="cursor-pointer"
@@ -181,7 +179,7 @@ const LoginCard = () => {
               value={values.password}
               onChange={handleChange("password")}
               onBlur={handleBlur}
-              className={`px-2 py-1 w-70 md:w-80 bg-[#151515] rounded border focus:outline-none ${
+              className={`px-2 py-1 w-70 md:w-80 bg-[#151515] rounded border placeholder:text-[#949494] focus:outline-none ${
                 touched.password && errors.password
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
@@ -210,9 +208,11 @@ const LoginCard = () => {
           className="flex gap-2 cursor-pointer"
         >
           <img src={googlesvg} height={20} width={20} />
-          <span>Login with Google</span>
+          <span className="text-white">Login with Google</span>
         </button>
-        <button onClick={() => navigate("/register")}>Register</button>
+        <button onClick={() => navigate("/register")} className="text-white">
+          Register
+        </button>
       </form>
     </>
   );

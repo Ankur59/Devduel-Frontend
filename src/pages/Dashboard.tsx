@@ -195,7 +195,7 @@ const Dashboard = () => {
 
   return (
     // Parent of the page things
-    <div className="flex flex-col lg:flex-row min-h-screen  w-[calc(100vw-20px)]  bg-[#1A1A1A] pt-30  text-white items-center justify-center gap-1 [scrollbar-gutter:stable]">
+    <div className="flex flex-col lg:flex-row min-h-screen  w-[calc(100vw-20px)]  bg-background pt-30  text-white items-center justify-center gap-1 [scrollbar-gutter:stable]">
       <ModalComp
         handleClose={handleModalClose}
         open={modalOpen}
@@ -221,9 +221,7 @@ const Dashboard = () => {
       </button>
       <div className="min-w-[100%] lg:min-w-[70%] flex flex-col items-center justify-center min-h-[100vh] gap-5 ">
         {/*  */}
-        <div className=" hidden w-[100%] gap-5  lg:flex flex-col  items-center justify-center ">
-         
-        </div>
+        <div className=" hidden w-[100%] gap-5  lg:flex flex-col  items-center justify-center "></div>
         {/*  */}
         <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
           <div className="w-[90%]  px-4 py-2 flex flex-col gap-5"></div>
@@ -256,15 +254,15 @@ const Dashboard = () => {
               </p>
             ) : data ? (
               <>
-                <div className="min-w-[95%] max-h-max p-4  bg-[#272727] flex justify-between rounded-xl">
-                  <div className="gap-2 px-2 flex">
+                <div className="min-w-[95%] max-h-max p-4  bg-card flex justify-between rounded-xl border border-[var(--border-dark)] mb-2">
+                  <div className="gap-2 px-2 flex text-foreground ">
                     <div>Chk</div>
                     <div>Id</div>
                     <div>Title</div>
                   </div>
-                  <div className="gap-5 px-2 flex">
+                  <div className="gap-5 px-2 flex text-foreground">
                     <div>Acc</div>
-                    <div className={` font-semibold`}>Level</div>
+                    <div>Level</div>
                     <div className="cursor-pointer hover:bg-[gray] rounded-xl px-2">
                       Add
                     </div>
@@ -294,7 +292,7 @@ const Dashboard = () => {
         </div>
       </div>
       <div className="hidden lg:flex max-w-[30%] h-full self-start lg:flex-col gap-6 ">
-        <div className="bg-[#282828] rounded-xl">
+        <div className="bg-card rounded-xl border border-[var(--border-dark)]">
           <BasicDateCalender
             handleMonthChange={debounceIt}
             highlightedDays={calendarStreak}

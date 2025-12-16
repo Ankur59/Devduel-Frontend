@@ -46,8 +46,6 @@ const BasicDateCalendar = ({
 }: calenderProps) => {
   const today = dayjs();
 
-  console.log("this is today", today.format());
-
   useEffect(() => {
     const date = today.format().split("-");
     handleMonthChange(date[0], date[1]);
@@ -81,7 +79,7 @@ const BasicDateCalendar = ({
         sx={{
           // Header Styles (Month/Year Label and Arrows)
           "& .MuiPickersCalendarHeader-label": {
-            color: "white",
+            color: "var(--foreground)",
           },
 
           "& .nextIconButton": {
@@ -89,17 +87,17 @@ const BasicDateCalendar = ({
           },
           // Ensure arrow icons (even disabled ones) are visible
           "& .MuiSvgIcon-root": {
-            color: "white",
+            color: "var(--foreground)",
           },
 
           // Weekday Labels (Mon, Tue, Wed)
           "& .MuiDayCalendar-weekDayLabel": {
-            color: "white",
+            color: "var(--foreground)",
           },
 
           // Day Numbers Container
           "& .MuiPickersDay-root": {
-            color: "white",
+            color: "var(--foreground)",
 
             // Fix for dark disabled numbers: Use !important to override defaults
             "&.Mui-disabled": {
@@ -115,8 +113,8 @@ const BasicDateCalendar = ({
             },
             // Style for Today's Date (which is the only enabled date)
             "&.MuiPickersDay-today": {
-              border: "1px solid white",
-              color: "white",
+              border: "1px solid var(--foreground)",
+              color: "var(--foreground)",
             },
 
             // Style for the SELECTED date (which will be today)

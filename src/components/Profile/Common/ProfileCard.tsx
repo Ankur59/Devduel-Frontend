@@ -116,19 +116,19 @@ const ProfileCard = ({
               onChange={handleFileChange}
             />
 
-            <MdOutlineAddToPhotos size={30} />
+            <MdOutlineAddToPhotos size={30} color="background" />
           </div>
         </div>
 
         <div className="w-[60%] h-[98%]  p-1 relative overflow-hidden flex items-center justify-center  flex-col gap-2 ">
-          <div className="h-[47%] w-[100%]  flex flex-col p-[2px] justify-center">
+          <div className="h-[47%] w-[100%]  flex flex-col text-foreground p-[2px] justify-center">
             <div>
               {firstName} {lastName}
             </div>
-            <div className="text-sm text-[#959595]">{userName}</div>
+            <div className="text-sm text-foreground">{userName}</div>
           </div>
           <div className="h-[47%] w-[100%] flex flex-col p-[2px] justify-end">
-            <div className="truncate max-w-[10rem] font-bold">
+            <div className="truncate max-w-[10rem] font-bold text-foreground">
               Rating: {rating}
             </div>
           </div>
@@ -137,13 +137,13 @@ const ProfileCard = ({
       {selectedImage && (
         <div className="py-2 gap-2 flex">
           <button
-            className="px-2 rounded-xl py-1 bg-[#36901d] cursor-pointer"
+            className="px-2 rounded-xl py-1 text-foreground bg-[var(--green)] cursor-pointer"
             onClick={() => handleUploadImage()}
           >
             Save
           </button>
           <button
-            className="px-2 rounded-xl py-1 cursor-pointer bg-[red]"
+            className="px-2 rounded-xl py-1 cursor-pointer bg-[var(--red)]"
             onClick={() => {
               setPreviewImage(null);
               setSelectedImage(null);
@@ -157,13 +157,13 @@ const ProfileCard = ({
         <div>{bio}</div>
       </div>
       <button
-        className=" p-2 rounded-xl hover:cursor-pointer bg-[#283A2E] text-[#2BB85C]"
+        className=" p-2 rounded-xl hover:cursor-pointer bg-[var(--fade-green)] text-[var(--green)] font-bold"
         onClick={() => navigate("/EditProfile")}
       >
         Edit Profile
       </button>
       <button
-        className=" p-2 rounded-xl hover:cursor-pointer bg-[#3a2828] text-[#b82b2b] font-bold"
+        className=" p-2 rounded-xl hover:cursor-pointer bg-[var(--fade-red)] text-[var(--red)] font-bold"
         onClick={logout}
       >
         Logout

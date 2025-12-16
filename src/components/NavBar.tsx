@@ -6,11 +6,21 @@ import { useNavigate } from "react-router-dom";
 import Hamburger from "hamburger-react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChartArea, House, Info, Swords, VenetianMask } from "lucide-react";
+import {
+  ChartArea,
+  House,
+  Info,
+  Moon,
+  Sun,
+  Swords,
+  VenetianMask,
+} from "lucide-react";
 import useProfileQuery from "@/hooks/queries/useProfileQuery";
+import useTheme from "@/hooks/useTheme";
 
 const NavBar = () => {
   const navigate = useNavigate();
+  const { theme, setTheme, saveTheme } = useTheme()!;
   const [isOpen, setOpen] = useState(false);
   const { data, isLoading } = useProfileQuery();
   const Links = [
@@ -26,11 +36,19 @@ const NavBar = () => {
     { name: "Profile", path: "/profile", icon: <VenetianMask size={20} /> },
     { name: "Statistics", path: "/stats", icon: <ChartArea size={20} /> },
   ];
-
+  const handleTheme = () => {
+    const html = document.querySelector("html");
+    if (html) {
+      const theme = html.className === "dark" ? "light" : "dark";
+      html.className = theme;
+      setTheme(theme);
+      saveTheme(theme);
+    }
+  };
   return (
     <div className="fixed left-1/2 transform -translate-x-1/2 z-[999] w-full top-0 ">
       <div className="">
-        <nav className="w-100% flex justify-between px-[2rem] mx-auto items-center  border border-[#26282c] bg-[#272727] backdrop-blur-[10px]">
+        <nav className="w-100% flex justify-between px-[2rem] mx-auto items-center  border border-[var(--border-dark)] bg-[var(--nav-bg)] font-medium backdrop-blur-[10px]">
           <div className="">
             <img
               src={logo}
@@ -46,7 +64,11 @@ const NavBar = () => {
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
-                    `${isActive ? "text-[#FAC800]" : "text-[#B8BAA9]"}  text-xl`
+                    `${
+                      isActive
+                        ? "text-[var(--nav-active)] font-semibold"
+                        : "text-[var(--nav-text)]"
+                    }  text-xl`
                   }
                 >
                   {item.name}
@@ -55,6 +77,18 @@ const NavBar = () => {
             ))}
           </div>
           <div className="hidden md:flex items-center max-w-max h-full gap-10 px-6 ">
+            <div
+              onClick={() => {
+                handleTheme();
+              }}
+              className="my-auto"
+            >
+              {theme === "light" ? (
+                <Moon color="var(--foreground)" size={23} />
+              ) : (
+                <Sun color="var(--foreground)" size={25} />
+              )}
+            </div>
             <FaBell size={20} color="white" className="hover:cursor-pointer" />
             <div
               onClick={() => navigate("/profile")}
@@ -62,7 +96,7 @@ const NavBar = () => {
             >
               {" "}
               {/* <FaRegUserCircle size={25} /> */}
-              <div className="bg-red-600 rounded-full h-[35px] w-[35px]">
+              <div className="bg-[var(--nest-card)] rounded-full h-[35px] w-[35px]">
                 <img
                   src={isLoading ? "" : data.avatar}
                   className="w-full h-full object-cover rounded-full"

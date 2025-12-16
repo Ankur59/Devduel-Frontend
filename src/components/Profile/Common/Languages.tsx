@@ -16,7 +16,7 @@ const Languages = ({ languages, data }: languageProps) => {
         {languages.map((item, idx) => (
           <div
             key={idx}
-            className="px-2 py-[1px] max-w-fit rounded-2xl bg-[#3D3D3D] flex items-center justify-center"
+            className="px-2.5 py-[1px] max-w-fit rounded-2xl bg-[var(--nest-card)] border border-[var(--border-dark)] flex items-center justify-center"
           >
             {item.name}
           </div>

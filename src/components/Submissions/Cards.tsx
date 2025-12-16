@@ -37,7 +37,7 @@ const Cards = ({
       <div className="flex-[1_1_0] px-2 py-1 ">{language}</div>
       <div className="flex-[1_1_0] px-2 py-1">{timeTaken!=="N/A"?`${timeTaken } s`:timeTaken}</div>
       <div className="flex-[1_1_0] px-2 py-1">
-        {memoryUsed != "N/A" ? `${memoryUsed} Mb` : memoryUsed}
+        {memoryUsed != "N/A" ? `${memoryUsed} Kb` : memoryUsed}
       </div>
     </div>
   );
