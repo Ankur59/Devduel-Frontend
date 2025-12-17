@@ -1,26 +1,35 @@
 import { Routes, Route } from "react-router-dom";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import VerifyEmail from "./pages/VerifyEmail";
+import { lazy, Suspense } from "react";
+import { ToastContainer } from "react-toastify";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+
+/* ===== Core app components (DO NOT lazy-load) ===== */
 import Layout from "./components/Layout";
 import RequireAuth from "./components/RequireAuth.tsx";
-import { ToastContainer } from "react-toastify";
 import PersistLogin from "./components/PersistLogin.tsx";
-import SplitLayout from "./pages/Split.tsx";
-import Dashboard from "./pages/Dashboard.tsx";
-import AddQuestions from "./pages/AddQuestions.tsx";
 import CheckAuth from "./components/CheckAuth.tsx";
-import ProfilePage from "./pages/Profile.tsx";
-import EditProfile from "./pages/EditProfile.tsx";
-import Lists from "./pages/Lists.tsx";
-import ForgotPassword from "./pages/ForgotPassword.tsx";
-import ResetPassword from "./pages/ResetPassword.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import Test from "./pages/Admin/private/Test.tsx";
-import UnAuthorized from "./pages/UnAuthorized.tsx";
-import AdminLogin from "./pages/Admin/public/AdminLogin.tsx";
-import { GoogleOAuthProvider } from "@react-oauth/google";
-import UnderConstruction from "./components/Construction/Construction.tsx";
+
+/* ===== Lazy-loaded pages ===== */
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const VerifyEmail = lazy(() => import("./pages/VerifyEmail"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const AddQuestions = lazy(() => import("./pages/AddQuestions"));
+const SplitLayout = lazy(() => import("./pages/Split"));
+const ProfilePage = lazy(() => import("./pages/Profile"));
+const EditProfile = lazy(() => import("./pages/EditProfile"));
+const Lists = lazy(() => import("./pages/Lists"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const UnAuthorized = lazy(() => import("./pages/UnAuthorized"));
+const UnderConstruction = lazy(
+  () => import("./components/Construction/Construction")
+);
+
+/* ===== Admin pages (lazy) ===== */
+const AdminLogin = lazy(() => import("./pages/Admin/public/AdminLogin"));
+const Test = lazy(() => import("./pages/Admin/private/Test"));
 
 const roles = {
   ADMIN: "300",
@@ -29,69 +38,74 @@ const roles = {
 function App() {
   return (
     <>
-      <Routes>
-        {/*  */}
-        {/* This checks if the auth has some value or not if not then ask the backend for new values with refresh token */}
-        <Route element={<PersistLogin />}>
-          {/* check auth is to ensure user with a session cannot to to login or landing page */}
-          <Route path="" element={<CheckAuth />}>
-            {/* Public routes */}
-            <Route
-              path=""
-              element={
-                <GoogleOAuthProvider
-                  clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
-                >
-                  <Login />
-                </GoogleOAuthProvider>
-              }
-            />
+      <Suspense fallback={<div>Loading...</div>}>
+        <Routes>
+          {/*  */}
+          {/* This checks if the auth has some value or not if not then ask the backend for new values with refresh token */}
+          <Route element={<PersistLogin />}>
+            {/* check auth is to ensure user with a session cannot to to login or landing page */}
+            <Route path="" element={<CheckAuth />}>
+              {/* Public routes */}
+              <Route
+                path=""
+                element={
+                  <GoogleOAuthProvider
+                    clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
+                  >
+                    <Login />
+                  </GoogleOAuthProvider>
+                }
+              />
 
-            <Route
-              path="/login"
-              element={
-                <GoogleOAuthProvider
-                  clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
-                >
-                  <Login />
-                </GoogleOAuthProvider>
-              }
-            />
+              <Route
+                path="/login"
+                element={
+                  <GoogleOAuthProvider
+                    clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
+                  >
+                    <Login />
+                  </GoogleOAuthProvider>
+                }
+              />
 
-            <Route path="register" element={<Register />} />
+              <Route path="register" element={<Register />} />
 
-            <Route path="verify-email/:token" element={<VerifyEmail />} />
-            <Route path="/login/reset-password" element={<ResetPassword />} />
-            <Route path="/login/forgot-password" element={<ForgotPassword />} />
-            <Route path="/admin/login" element={<AdminLogin />} />
-            {/* Public routes ends */}
-          </Route>
-
-          <Route element={<RequireAuth token={roles.USER} />}>
-            {/* Private routes */}
-            <Route path="/" element={<Layout />}>
-              <Route path="Dashboard" element={<Dashboard />} />
-              <Route path="profile" element={<ProfilePage />} />
-              <Route path="/EditProfile" element={<EditProfile />} />
-              <Route path="/battle" element={<UnderConstruction />} />
-              <Route path="/about" element={<UnderConstruction />} />
-              <Route path="/stats" element={<UnderConstruction />} />
-              <Route path="/lists/:id" element={<Lists />} />
+              <Route path="verify-email/:token" element={<VerifyEmail />} />
+              <Route path="/login/reset-password" element={<ResetPassword />} />
+              <Route
+                path="/login/forgot-password"
+                element={<ForgotPassword />}
+              />
+              <Route path="/admin/login" element={<AdminLogin />} />
+              {/* Public routes ends */}
             </Route>
 
-            <Route path={"problem/:id"} element={<SplitLayout />} />
-            {/*Private Routes End*/}
+            <Route element={<RequireAuth token={roles.USER} />}>
+              {/* Private routes */}
+              <Route path="/" element={<Layout />}>
+                <Route path="Dashboard" element={<Dashboard />} />
+                <Route path="profile" element={<ProfilePage />} />
+                <Route path="/EditProfile" element={<EditProfile />} />
+                <Route path="/battle" element={<UnderConstruction />} />
+                <Route path="/about" element={<UnderConstruction />} />
+                <Route path="/stats" element={<UnderConstruction />} />
+                <Route path="/lists/:id" element={<Lists />} />
+              </Route>
+
+              <Route path={"problem/:id"} element={<SplitLayout />} />
+              {/*Private Routes End*/}
+            </Route>
+
+            <Route element={<RequireAuth token={roles.ADMIN} />}>
+              <Route path="AddQuestion" element={<AddQuestions />} />
+              <Route path="/admin/testing" element={<Test />} />
+            </Route>
           </Route>
 
-          <Route element={<RequireAuth token={roles.ADMIN} />}>
-            <Route path="AddQuestion" element={<AddQuestions />} />
-            <Route path="/admin/testing" element={<Test />} />
-          </Route>
-        </Route>
-
-        <Route path="/unauthorized" element={<UnAuthorized />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          <Route path="/unauthorized" element={<UnAuthorized />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
       <ToastContainer position="top-right" autoClose={3000} theme="dark" />
     </>
   );

@@ -22,6 +22,7 @@ import useQuestionLists from "@/hooks/useQuestionList";
 import useStreakCalender from "@/hooks/useStreakCalender";
 import { BsInboxes } from "react-icons/bs";
 import useProfileQuery from "@/hooks/queries/useProfileQuery";
+import StreakCard from "@/components/StreakCard/StreakCard";
 interface newListProps {
   title: string;
   description: string;
@@ -31,7 +32,7 @@ const Dashboard = () => {
     handleGetQuestions,
     loading,
     error,
-    data,
+    questionData,
     nextIndex,
     setNextIndex,
     setData,
@@ -101,12 +102,12 @@ const Dashboard = () => {
   };
 
   useEffect(() => {
-    if (inView === true && requested === false && data.length > 0) {
+    if (inView === true && requested === false && questionData.length > 0) {
       handleMoreLoading(filter);
     }
   }, [inView]); //for testing
 
-  useProfileQuery();
+  const { data, isLoading } = useProfileQuery();
 
   const handleNewListSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -252,7 +253,7 @@ const Dashboard = () => {
               <p className="text-red-400">
                 {error?.message || "An error occurred."}
               </p>
-            ) : data ? (
+            ) : questionData ? (
               <>
                 <div className="min-w-[95%] max-h-max p-4  bg-card flex justify-between rounded-xl border border-[var(--border-dark)] mb-2">
                   <div className="gap-2 px-2 flex text-foreground ">
@@ -268,7 +269,7 @@ const Dashboard = () => {
                     </div>
                   </div>
                 </div>
-                {data.map((item, idx) => (
+                {questionData.map((item, idx) => (
                   <QuestionCard
                     key={idx}
                     acRate={item.acRate}
@@ -287,12 +288,23 @@ const Dashboard = () => {
             )}
           </div>
           <div className="m-5" ref={ref}>
-            {/* <PropagateLoader color="white" size={10} /> Uncomment this later*/}
+
           </div>
         </div>
       </div>
       <div className="hidden lg:flex max-w-[30%] h-full self-start lg:flex-col gap-6 ">
-        <div className="bg-card rounded-xl border border-[var(--border-dark)]">
+        <div></div>
+        <div className="bg-card rounded-xl border border-[var(--border-dark)] px-2 py-2">
+          <StreakCard
+            currentStreak={data?.details.currentStreak}
+            highestStreak={data?.details.highestStreak}
+            loading={isLoading}
+          />
+        </div>
+        <div
+          className="bg-card rounded-xl border border-[var(--border-dark)]
+        "
+        >
           <BasicDateCalender
             handleMonthChange={debounceIt}
             highlightedDays={calendarStreak}
