@@ -7,7 +7,7 @@ import { AxiosError } from "axios";
 const useFetchQuestions = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<AxiosError | null>(null);
-  const [data, setData] = useState<questionsdata[]>([]);
+  const [questionData, setData] = useState<questionsdata[]>([]);
   const [nextIndex, setNextIndex] = useState<number>(0);
   const axiosPrivate = useAxiosPrivate();
 
@@ -32,7 +32,7 @@ const useFetchQuestions = () => {
     handleGetQuestions,
     loading,
     error,
-    data,
+    questionData,
     nextIndex,
     setData,
     setNextIndex,

@@ -44,11 +44,11 @@ const AddForm = () => {
     setLoading(true);
     setTimeout(async () => {
       try {
-        const response = await axiosPrivate.post("/questions/createquestion", {
+        const response = await axiosPrivate.post("/admin/createquestion", {
           title: data.title,
           description: data.description,
           difficulty: data.difficulty,
-          templates: data.Templates, // careful with naming (Templates vs templates)
+          templates: data.Templates,
           publicTestCase: data.publicTestCase,
           privateTestCase: data.privateTestCase,
           companyTags: data.companyTags,
