@@ -1,5 +1,5 @@
-import { Routes, Route } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
 import { ToastContainer } from "react-toastify";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
@@ -26,8 +26,8 @@ const UnAuthorized = lazy(() => import("./pages/UnAuthorized"));
 const UnderConstruction = lazy(
   () => import("./components/Construction/Construction")
 );
+import ReactGA from "react-ga4";
 
-/* ===== Admin pages (lazy) ===== */
 const AdminLogin = lazy(() => import("./pages/Admin/public/AdminLogin"));
 const Test = lazy(() => import("./pages/Admin/private/Test"));
 
@@ -36,14 +36,21 @@ const roles = {
   USER: "200",
 };
 function App() {
+  const location = useLocation();
+  useEffect(() => {
+    ReactGA.send({
+      hitType: "pageview",
+      page: location.pathname + location.search,
+    });
+  }, [location]);
   return (
     <>
       <Suspense fallback={<div>Loading...</div>}>
         <Routes>
           {/*  */}
-          {/* This checks if the auth has some value or not if not then ask the backend for new values with refresh token */}
+          {/* This checks if the auth has some value or not if not then ask the backend for new values with refresh token this comment is not written by AI*/}
           <Route element={<PersistLogin />}>
-            {/* check auth is to ensure user with a session cannot to to login or landing page */}
+            {/* check auth is to ensure user with a session cannot to to login or landing page this comment is not written by AI*/}
             <Route path="" element={<CheckAuth />}>
               {/* Public routes */}
               <Route
