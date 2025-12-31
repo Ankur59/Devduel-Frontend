@@ -1,11 +1,4 @@
 import { useState } from "react";
-import { CgNotes } from "react-icons/cg";
-import { FaClockRotateLeft, FaFlask } from "react-icons/fa6";
-import Descriptiontags from "../Descriptiontags";
-import { IoCodeSlash } from "react-icons/io5";
-import { VscGistSecret } from "react-icons/vsc";
-import { FaEye } from "react-icons/fa";
-import { BsFillTagsFill } from "react-icons/bs";
 import Basic from "./Basic";
 import Template from "./Template";
 import Solution from "./Solution";
@@ -13,13 +6,13 @@ import PublicTest from "./PublicTest";
 import type { finalData } from "../../types/questionFormInterface";
 import Tags from "./Tags";
 import Preview from "./Preview";
-import { CiBoxList } from "react-icons/ci";
 import MetaData from "./MetaData";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import PrivateTest from "./PrivateTest";
 import { PuffLoader } from "react-spinners";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
+import AddQuestionNav from "../AddQuestion/AddQuestionNav";
 
 const AddForm = () => {
   const axiosPrivate = useAxiosPrivate();
@@ -37,9 +30,11 @@ const AddForm = () => {
     params: [],
     executionTime: 0,
   });
-  const [loading, setLoading] = useState(false);
-  const [getValue, setValue] = useState<string>("Basic");
 
+  const [loading, setLoading] = useState(false);
+
+  const [getValue, setValue] = useState<string>("Basic");
+  const [key, setKey] = useState<number>(0);
   const handleSubmit = async () => {
     setLoading(true);
     setTimeout(async () => {
@@ -69,76 +64,9 @@ const AddForm = () => {
     }, 1000);
   };
 
-  const value = [
-    {
-      name: "Basic",
-      icons: <CgNotes size={15} />,
-      textColor1: "text-white",
-      textColor2: "text-gray-400",
-      logoColor1: "text-blue-400",
-      logoColor2: "text-gray-600",
-    },
-    {
-      name: "Code Template",
-      icons: <IoCodeSlash size={15} />,
-      textColor1: "text-white",
-      textColor2: "text-gray-400",
-      logoColor1: "text-red-400",
-      logoColor2: "text-gray-600",
-    },
-    {
-      name: "Solution",
-      icons: <FaClockRotateLeft size={15} />,
-      textColor1: "text-white",
-      textColor2: "text-gray-400",
-      logoColor1: "text-blue-400",
-      logoColor2: "text-gray-600",
-    },
-    {
-      name: "MetaData",
-      icons: <CiBoxList size={15} />,
-      textColor1: "text-white",
-      textColor2: "text-gray-400",
-      logoColor1: "text-yellow-400",
-      logoColor2: "text-gray-600",
-    },
-    {
-      name: "Public Testcase",
-      icons: <FaFlask size={15} />,
-      textColor1: "text-white",
-      textColor2: "text-gray-400",
-      logoColor1: "text-green-400",
-      logoColor2: "text-gray-600",
-    },
-    {
-      name: "Private Testcase",
-      icons: <VscGistSecret size={15} />,
-      textColor1: "text-white",
-      textColor2: "text-gray-400",
-      logoColor1: "text-red-400",
-      logoColor2: "text-gray-600",
-    },
-    {
-      name: "Tags",
-      icons: <BsFillTagsFill size={15} />,
-      textColor1: "text-white",
-      textColor2: "text-gray-400",
-      logoColor1: "text-purple-400",
-      logoColor2: "text-gray-600",
-    },
-
-    {
-      name: "Preview",
-      icons: <FaEye size={15} />,
-      textColor1: "text-white",
-      textColor2: "text-gray-400",
-      logoColor1: "text-teal-400",
-      logoColor2: "text-gray-600",
-    },
-  ];
-
   return (
     <div className="w-[calc(100vw-20px)] flex items-center justify-center flex-col gap-1 ">
+      
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-md z-50">
           <div className="p-6 rounded-2xl bg-white/10 border border-white/20 shadow-lg">
@@ -149,21 +77,11 @@ const AddForm = () => {
           </div>
         </div>
       )}
-      <div className="flex justify-start border border-[#373737] bg-[#282828] gap-10 px-5  items-center rounded-2xl py-2">
-        {value.map((item, idx) => (
-          <Descriptiontags
-            logoColor1={item.logoColor1}
-            logoColor2={item.logoColor2}
-            textColor1={item.textColor1}
-            textColor2={item.textColor2}
-            setter={setValue}
-            getter={getValue}
-            key={idx}
-            icon={item.icons}
-            name={item.name}
-          />
-        ))}
-      </div>
+      <AddQuestionNav
+        getValue={getValue}
+        setValue={setValue}
+        currentKey={key}
+      />
       {getValue === "Preview" ? (
         !data.publicTestCase?.length ||
         !data.Templates?.length ||

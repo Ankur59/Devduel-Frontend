@@ -5,6 +5,10 @@ import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
 import type { commonProps } from "../../types/questionFormInterface";
 import customEditorTheme from "../../EditorConfig/CustomStyles";
+import JsLogo from "../icons/javascript";
+import { githubDark } from "@uiw/codemirror-theme-github";
+import PythonLogo from "../icons/python";
+import JavaLogo from "../icons/java";
 
 const Solution = ({ setData, setter }: commonProps) => {
   const [jsSolution, setJsSolution] = useState("");
@@ -33,12 +37,16 @@ const Solution = ({ setData, setter }: commonProps) => {
       >
         {/* JavaScript Solution */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-yellow-400">
-            JavaScript Solution
+          <label className="text-md tracking-wide font-bold text-lg text-white flex gap-2">
+            <span>Javascript Solution</span>
+            <span>
+              <JsLogo className="rounded" />
+            </span>
           </label>
           <CodeMirror
             value={jsSolution}
-            height="200px"
+            height="300px"
+            theme={githubDark}
             extensions={[
               javascript({ jsx: true }),
               EditorView.lineWrapping,
@@ -50,12 +58,16 @@ const Solution = ({ setData, setter }: commonProps) => {
 
         {/* Python Solution */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-green-400">
-            Python Solution
+          <label className="text-md tracking-wide font-bold text-lg text-white flex gap-2">
+            <span>Python Solution</span>
+            <span>
+              <PythonLogo className="rounded" />
+            </span>
           </label>
           <CodeMirror
             value={pySolution}
-            height="200px"
+            theme={githubDark}
+            height="300px"
             extensions={[python(), EditorView.lineWrapping, customEditorTheme]}
             onChange={(value) => setPySolution(value)}
           />
@@ -63,12 +75,16 @@ const Solution = ({ setData, setter }: commonProps) => {
 
         {/* Java Solution */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-red-400 ">
-            Java Solution
+          <label className="text-md tracking-wide font-bold text-lg text-white flex gap-2">
+            <span>Java Solution</span>
+            <span>
+              <JavaLogo className="rounded" />
+            </span>
           </label>
           <CodeMirror
             value={javaSolution}
-            height="200px"
+            height="300px"
+            theme={githubDark}
             extensions={[java(), EditorView.lineWrapping, customEditorTheme]}
             onChange={(value) => setJavaSolution(value)}
           />
@@ -77,7 +93,7 @@ const Solution = ({ setData, setter }: commonProps) => {
         {/* Submit */}
         <button
           type="submit"
-          className="bg-blue-600 py-2 rounded-md font-semibold transition"
+          className="bg-green-600 py-2 rounded-md font-semibold transition"
         >
           Next
         </button>

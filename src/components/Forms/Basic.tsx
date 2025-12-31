@@ -47,7 +47,7 @@ const Basic = ({ setData, setter }: commonProps) => {
     <div className="h-full w-full flex items-center justify-center px-5 py-7">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-6 w-[500px] border border-[#373737] rounded-2xl px-6 py-8 bg-[#282828] text-white"
+        className="flex flex-col gap-6 w-[500px] border border-[#676666] rounded-2xl px-6 py-8 bg-[#282828] text-white"
       >
         {/* Title */}
         <div className="flex flex-col gap-2">
@@ -58,7 +58,7 @@ const Basic = ({ setData, setter }: commonProps) => {
             value={title}
             required={true}
             onChange={(e) => setTitle(e.target.value)}
-            className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
+            className="p-2 rounded-md border border-[#676666] bg-transparent text-white outline-none focus:border-blue-500"
           />
         </div>
 
@@ -82,8 +82,8 @@ const Basic = ({ setData, setter }: commonProps) => {
             onChange={(e) => setDifficulty(e.value)}
             options={difficultyOptions}
             placeholder="Select Difficulty"
-            className="gap-2 px-2 py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded"
-            panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold"
+            className="gap-2 px-2 border border-[#676666] py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded-md"
+            panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold border-b border-l border-r border-[#676666] rounded-md flex"
           />
         </div>
 

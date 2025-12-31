@@ -8,6 +8,10 @@ import type {
   commonProps,
 } from "../../types/questionFormInterface";
 import customEditorTheme from "../../EditorConfig/CustomStyles";
+import { githubDark } from "@uiw/codemirror-theme-github";
+import JavaLogo from "../icons/java";
+import JsLogo from "../icons/javascript";
+import PythonLogo from "../icons/python";
 
 const Template = ({ setData, setter }: commonProps) => {
   const [jsCode, setJsCode] = useState<codeTemplate>({
@@ -42,19 +46,23 @@ const Template = ({ setData, setter }: commonProps) => {
   };
 
   return (
-    <div className="h-full w-full flex items-center justify-center px-5 py-7">
+    <div className="h-full w-full flex items-center justify-center  px-5 py-7">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-6 w-[700px] border border-[#373737] rounded-2xl px-6 py-8 bg-[#282828] text-white"
+        className="flex flex-col gap-6 w-[700px] border border-[#676666] rounded-2xl px-6 py-8 bg-[#282828] text-white"
       >
         {/* JavaScript Editor */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-yellow-400">
-            JavaScript
+          <label className="text-md tracking-wide font-bold text-lg text-white flex gap-2">
+            <span>Javascript</span>
+            <span>
+              <JsLogo className="rounded" />
+            </span>
           </label>
           <CodeMirror
             value={jsCode.boilerPlate}
-            height="200px"
+            height="300px"
+            theme={githubDark}
             extensions={[
               javascript({ jsx: true }),
               EditorView.lineWrapping,
@@ -71,11 +79,16 @@ const Template = ({ setData, setter }: commonProps) => {
 
         {/* Python Editor */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-green-400">Python</label>
+          <label className="text-md tracking-wide font-bold text-lg text-white flex gap-2">
+            <span>Python</span>
+            <span>
+              <PythonLogo className="rounded" />
+            </span>
+          </label>
           <CodeMirror
             value={pyCode.boilerPlate}
-            height="200px"
-            // extensions={[]}
+            height="300px"
+            theme={githubDark}
             extensions={[python(), EditorView.lineWrapping, customEditorTheme]}
             onChange={(value) =>
               setPyCode((prev) => ({
@@ -88,10 +101,16 @@ const Template = ({ setData, setter }: commonProps) => {
 
         {/* Java Editor */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-red-400">Java</label>
+          <label className="text-md tracking-wide font-bold text-lg text-white flex gap-2">
+            <span>Java</span>
+            <span>
+              <JavaLogo className="rounded" />
+            </span>
+          </label>
           <CodeMirror
             value={javaCode.boilerPlate}
-            height="200px"
+            height="300px"
+            theme={githubDark}
             extensions={[java(), EditorView.lineWrapping, customEditorTheme]}
             onChange={(value) =>
               setJavaCode((prev) => ({
