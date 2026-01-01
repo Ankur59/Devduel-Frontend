@@ -1,51 +1,87 @@
-import React, { useState } from "react";
 import CodeMirror, { EditorView } from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
-import type {
-  codeTemplate
-} from "../../types/questionFormInterface";
+import type { codeTemplate } from "../../types/questionFormInterface";
 import customEditorTheme from "../../EditorConfig/CustomStyles";
 import { githubDark } from "@uiw/codemirror-theme-github";
 import JavaLogo from "../icons/java";
 import JsLogo from "../icons/javascript";
 import PythonLogo from "../icons/python";
 import type { commonPropsWithKey } from "./Basic";
+import { useFormik } from "formik";
+import { templateSchema } from "./validation/Template";
 
 const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
-  const [jsCode, setJsCode] = useState<codeTemplate>({
-    id: "javascript",
-    label: "JavaScript (Node.js)",
-    // extension: javascript({ jsx: true }),
-    judge0Id: 63,
-    boilerPlate: "",
-  });
-  const [pyCode, setPyCode] = useState<codeTemplate>({
-    id: "python",
-    label: "Python 3",
-    //  extension: python(),
-    judge0Id: 71,
-    boilerPlate: "",
-  });
-  const [javaCode, setJavaCode] = useState<codeTemplate>({
-    id: "java",
-    label: "Java (OpenJDK 13.0.1)",
-    // extension: java(),
-    judge0Id: 62,
-    boilerPlate: "",
-  });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setData((prev) => ({
-      ...prev,
-      Templates: [jsCode, pyCode, javaCode],
-    }));
-    setter("Solution");
-    setKey(2);
+  const handleStructure = (
+    jsCode: string,
+    pyCode: string,
+    javaCode: string
+  ): { js: codeTemplate; python: codeTemplate; java: codeTemplate } => {
+    const js: codeTemplate = {
+      id: "javascript",
+      label: "JavaScript (Node.js)",
+      // extension: javascript({ jsx: true }),
+      judge0Id: 63,
+      boilerPlate: jsCode,
+    };
+    const python: codeTemplate = {
+      id: "python",
+      label: "Python 3",
+      //  extension: python(),
+      judge0Id: 71,
+      boilerPlate: pyCode,
+    };
+    const java: codeTemplate = {
+      id: "java",
+      label: "Java (OpenJDK 13.0.1)",
+      judge0Id: 62,
+      boilerPlate: javaCode,
+    };
+    return { js, python, java };
   };
 
+  // const handleSubmit = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   setData((prev) => ({
+  //     ...prev,
+  //     Templates: [jsCode, pyCode, javaCode],
+  //   }));
+  //   console.log(jsCode, pyCode, javaCode);
+  //   setter("Solution");
+  //   setKey(2);
+  // };
+  const {
+    values,
+    handleChange,
+    setFieldTouched,
+    handleSubmit,
+    touched,
+    errors,
+  } = useFormik({
+    initialValues: {
+      jsCode: "",
+      pyCode: "",
+      javaCode: "",
+    },
+    onSubmit: () => {
+      const { js, python, java } = handleStructure(
+        values.jsCode,
+        values.pyCode,
+        values.javaCode
+      );
+      // console.log(js, python, java);
+      setData((prev) => ({
+        ...prev,
+        Templates: [js, python, java],
+      }));
+
+      setter("Solution");
+      setKey(2);
+    },
+    validationSchema: templateSchema,
+  });
   return (
     <div className="h-full w-full flex items-center justify-center  px-5 py-7">
       <form
@@ -61,21 +97,23 @@ const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
             </span>
           </label>
           <CodeMirror
-            value={jsCode.boilerPlate}
+            id="jsCode"
+            value={values.jsCode}
             height="300px"
             theme={githubDark}
+            onBlur={() => setFieldTouched("jsCode", true)}
             extensions={[
               javascript({ jsx: true }),
               EditorView.lineWrapping,
               customEditorTheme,
             ]}
-            onChange={(value) =>
-              setJsCode((prev) => ({
-                ...prev,
-                boilerPlate: value,
-              }))
-            }
+            onChange={handleChange("jsCode")}
           />
+          {touched.jsCode && errors.jsCode && (
+            <p className="text-sm font-bold text-red-600 mt-1 pl-2">
+              {errors.jsCode}
+            </p>
+          )}
         </div>
 
         {/* Python Editor */}
@@ -87,17 +125,20 @@ const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
             </span>
           </label>
           <CodeMirror
-            value={pyCode.boilerPlate}
+            id="pyCode"
+            value={values.pyCode}
             height="300px"
             theme={githubDark}
             extensions={[python(), EditorView.lineWrapping, customEditorTheme]}
-            onChange={(value) =>
-              setPyCode((prev) => ({
-                ...prev,
-                boilerPlate: value,
-              }))
-            }
+            onBlur={() => setFieldTouched("pyCode", true)}
+            onChange={handleChange("pyCode")}
           />
+
+          {touched.pyCode && errors.pyCode && (
+            <p className="text-sm font-bold text-red-600 mt-1 pl-2">
+              {errors.pyCode}
+            </p>
+          )}
         </div>
 
         {/* Java Editor */}
@@ -109,23 +150,27 @@ const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
             </span>
           </label>
           <CodeMirror
-            value={javaCode.boilerPlate}
+            id="javaCode"
+            value={values.javaCode}
             height="300px"
             theme={githubDark}
             extensions={[java(), EditorView.lineWrapping, customEditorTheme]}
-            onChange={(value) =>
-              setJavaCode((prev) => ({
-                ...prev,
-                boilerPlate: value,
-              }))
-            }
+            onBlur={() => setFieldTouched("javaCode", true)}
+            onChange={handleChange("javaCode")}
           />
+
+          {touched.javaCode && errors.javaCode && (
+            <p className="text-sm font-bold text-red-600 mt-1 pl-2">
+              {errors.javaCode}
+            </p>
+          )}
         </div>
 
         {/* Submit */}
         <button
           type="submit"
           className="bg-green-600 py-2 rounded-md font-semibold transition"
+          // onClick={() => console.log(values)}
         >
           Next
         </button>

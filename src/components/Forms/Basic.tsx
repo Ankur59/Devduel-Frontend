@@ -1,17 +1,19 @@
-import React, { useState, type SetStateAction } from "react";
+import React, {type SetStateAction } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { Dropdown } from "primereact/dropdown";
 import type { commonProps } from "../../types/questionFormInterface";
+import { useFormik } from "formik";
+import { BasicInfoSchema } from "./validation/Basic";
 
 export type commonPropsWithKey = commonProps & {
   setKey: React.Dispatch<SetStateAction<number>>;
 };
 
 const Basic = ({ setData, setter, setKey }: commonPropsWithKey) => {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [difficulty, setDifficulty] = useState<string>("");
+  // const [title, setTitle] = useState("");
+  // const [description, setDescription] = useState("");
+  // const [difficulty, setDifficulty] = useState<string>("");
 
   const difficultyOptions = [
     { label: "Easy", value: "Easy" },
@@ -35,19 +37,46 @@ const Basic = ({ setData, setter, setKey }: commonPropsWithKey) => {
     ],
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setData((prev) => ({
-      ...prev,
-      title: title,
-      description: description,
-      difficulty: difficulty,
-    }));
-    setter("Code Template");
-    setKey(1);
-    // send to backend here
-  };
+  // const handleSubmit = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   setData((prev) => ({
+  //     ...prev,
+  //     title: title,
+  //     description: description,
+  //     difficulty: difficulty,
+  //   }));
+  //   setter("Code Template");
+  //   setKey(1);
+  //   // send to backend here
+  // };
 
+  const {
+    values,
+    handleChange,
+    setFieldTouched,
+    handleSubmit,
+    handleBlur,
+    setFieldValue,
+    touched,
+    errors,
+  } = useFormik({
+    initialValues: {
+      title: "",
+      description: "",
+      difficulty: "",
+    },
+    validationSchema: BasicInfoSchema,
+    onSubmit: (values) => {
+      setData((prev) => ({
+        ...prev,
+        title: values.title,
+        description: values.description,
+        difficulty: values.difficulty,
+      }));
+      setter("Code Template");
+      setKey(1);
+    },
+  });
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">
       <form
@@ -58,44 +87,66 @@ const Basic = ({ setData, setter, setKey }: commonPropsWithKey) => {
         <div className="flex flex-col gap-2">
           <label className="text-sm font-semibold">Question Title</label>
           <input
+            id="title"
             type="text"
             placeholder="Enter title"
-            value={title}
+            value={values.title}
             required={true}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={handleChange("title")}
+            onBlur={handleBlur}
             className="p-2 rounded-md border border-[#676666] bg-transparent text-white outline-none focus:border-blue-500"
           />
+          {touched.title && errors.title && (
+            <p className="text-sm font-bold text-red-600 mt-1">
+              {errors.title}
+            </p>
+          )}
         </div>
 
         {/* Description */}
         <div className="flex flex-col gap-2">
           <label className="text-sm font-semibold">Description</label>
           <ReactQuill
+            id="description"
             theme="snow"
             className="dark-quill"
-            value={description}
-            onChange={setDescription}
+            value={values.description}
+            onChange={handleChange("description")}
+            onBlur={() => setFieldTouched("description", true)}
             modules={modules}
           />
+          {touched.description && errors.description && (
+            <p className="text-sm font-bold text-red-600 mt-1">
+              {errors.description}
+            </p>
+          )}
         </div>
 
         {/* Difficulty */}
         <div className="flex flex-col gap-2">
           <label className="text-sm font-semibold">Difficulty</label>
           <Dropdown
-            value={difficulty}
-            onChange={(e) => setDifficulty(e.value)}
+            id="difficulty"
+            value={values.difficulty}
+            onChange={(e) => setFieldValue("difficulty", e.value)}
+            onBlur={handleBlur}
             options={difficultyOptions}
             placeholder="Select Difficulty"
             className="gap-2 px-2 border border-[#676666] py-1 font-bold text-[#b5b5b5] hover:bg-[#333333] rounded-md"
             panelClassName="bg-[#2a2a2a] text-[#b5b5b5] px-2 font-bold border-b border-l border-r border-[#676666] rounded-md flex"
           />
+          {touched.difficulty && errors.difficulty && (
+            <p className="text-sm font-bold text-red-600 mt-1">
+              {errors.difficulty}
+            </p>
+          )}
         </div>
 
         {/* Submit */}
         <button
+          // disabled={!!errors}
           type="submit"
-          className="bg-green-600 py-2 rounded-md font-semibold transition"
+          className={`bg-green-600 py-2 rounded-md font-semibold transition`}
         >
           Next
         </button>
