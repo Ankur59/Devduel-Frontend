@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import CodeMirror, { EditorView } from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
@@ -9,26 +8,38 @@ import { githubDark } from "@uiw/codemirror-theme-github";
 import PythonLogo from "../icons/python";
 import JavaLogo from "../icons/java";
 import type { commonPropsWithKey } from "./Basic";
+import { useFormik } from "formik";
+import { solutionSchema } from "./validation/Solution";
 
 const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
-  const [jsSolution, setJsSolution] = useState("");
-  const [pySolution, setPySolution] = useState("");
-  const [javaSolution, setJavaSolution] = useState("");
+  const {
+    values,
+    handleChange,
+    setFieldTouched,
+    handleSubmit,
+    touched,
+    errors,
+  } = useFormik({
+    initialValues: {
+      jsSolution: "",
+      pySolution: "",
+      javaSolution: "",
+    },
+    onSubmit: () => {
+      setData((prev) => ({
+        ...prev,
+        solutions: {
+          javascript: values.jsSolution,
+          python: values.pySolution,
+          java: values.javaSolution,
+        },
+      }));
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setData((prev) => ({
-      ...prev,
-      solutions: {
-        javascript: jsSolution,
-        python: pySolution,
-        java: javaSolution,
-      },
-    }));
-    console.log("Solutions saved!");
-    setter("MetaData"); // go to next step after solution
-    setKey(3);
-  };
+      setter("MetaData");
+      setKey(3);
+    },
+    validationSchema: solutionSchema,
+  });
 
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">
@@ -44,8 +55,10 @@ const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
               <JsLogo className="rounded" />
             </span>
           </label>
+
           <CodeMirror
-            value={jsSolution}
+            id="jsSolution"
+            value={values.jsSolution}
             height="300px"
             theme={githubDark}
             extensions={[
@@ -53,8 +66,15 @@ const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
               EditorView.lineWrapping,
               customEditorTheme,
             ]}
-            onChange={(value) => setJsSolution(value)}
+            onBlur={() => setFieldTouched("jsSolution", true)}
+            onChange={handleChange("jsSolution")}
           />
+
+          {touched.jsSolution && errors.jsSolution && (
+            <p className="text-sm font-bold text-red-600 mt-1 pl-2">
+              {errors.jsSolution}
+            </p>
+          )}
         </div>
 
         {/* Python Solution */}
@@ -65,13 +85,22 @@ const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
               <PythonLogo className="rounded" />
             </span>
           </label>
+
           <CodeMirror
-            value={pySolution}
-            theme={githubDark}
+            id="pySolution"
+            value={values.pySolution}
             height="300px"
+            theme={githubDark}
             extensions={[python(), EditorView.lineWrapping, customEditorTheme]}
-            onChange={(value) => setPySolution(value)}
+            onBlur={() => setFieldTouched("pySolution", true)}
+            onChange={handleChange("pySolution")}
           />
+
+          {touched.pySolution && errors.pySolution && (
+            <p className="text-sm font-bold text-red-600 mt-1 pl-2">
+              {errors.pySolution}
+            </p>
+          )}
         </div>
 
         {/* Java Solution */}
@@ -82,13 +111,22 @@ const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
               <JavaLogo className="rounded" />
             </span>
           </label>
+
           <CodeMirror
-            value={javaSolution}
+            id="javaSolution"
+            value={values.javaSolution}
             height="300px"
             theme={githubDark}
             extensions={[java(), EditorView.lineWrapping, customEditorTheme]}
-            onChange={(value) => setJavaSolution(value)}
+            onBlur={() => setFieldTouched("javaSolution", true)}
+            onChange={handleChange("javaSolution")}
           />
+
+          {touched.javaSolution && errors.javaSolution && (
+            <p className="text-sm font-bold text-red-600 mt-1 pl-2">
+              {errors.javaSolution}
+            </p>
+          )}
         </div>
 
         {/* Submit */}
