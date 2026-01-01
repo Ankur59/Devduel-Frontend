@@ -114,12 +114,12 @@ const PublicTest = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-6 w-[500px] border border-[#373737] rounded-2xl min-w-fit px-6 py-8 bg-[#282828] text-white"
+      className="flex flex-col gap-3  border border-[#373737] rounded-2xl min-w-fit px-6 py-8 bg-[#282828] text-white"
     >
       <button
         onClick={functionGetPublicCases}
         type="button"
-        className="mb-6 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center space-x-2"
+        className="mb-6 px-4 py-2  border border-dashed border-white text-white cursor-pointer  bg-[#383738] rounded-lg  flex transition-colors duration-200 max-w-max items-center space-x-2"
       >
         <FaRegPlusSquare className="text-lg" />
         <span>Add Test Case</span>
@@ -128,7 +128,7 @@ const PublicTest = ({
       {publicTestCase.map((testCase, idx) => (
         <div
           key={testCase.id}
-          className="relative mb-6 p-6 border-2 border-[#5d5d5d]  rounded-lg shadow-sm bg-[#282828]"
+          className="relative mb-2 p-4 flex flex-col max-w-max border border-[#676666]  rounded-lg shadow-sm bg-[#282828]"
         >
           <div className="flex justify-between items-center mb-4">
             <h4 className="text-lg font-semibold text-gray-200">
@@ -138,16 +138,16 @@ const PublicTest = ({
               <button
                 onClick={() => handleDeleteTestCase(testCase.id)}
                 type="button"
-                className="p-1 text-gray-500 hover:text-red-500 transition-colors duration-200"
+                className="p-1 text-red-500 transition-colors duration-200"
               >
                 <MdClose className="text-xl" />
               </button>
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex gap-5">
             {testCase.params.map((field) => (
-              <div key={field.id} className="flex flex-col">
+              <div key={field.id} className="flex flex-col ">
                 <label className="text-sm font-medium text-gray-200 mb-1">
                   {field.param} (
                   <span className="text-blue-500">{field.type}</span>)
@@ -158,22 +158,24 @@ const PublicTest = ({
                   onChange={(e) =>
                     handleParamChange(testCase.id, field.id, e.target.value)
                   }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow duration-200"
+                  placeholder={`p${idx + 1}`}
+                  className="w-full px-3 py-2 border border-[#676666] rounded-lg focus:outline-none transition-shadow duration-200"
                 />
               </div>
             ))}
 
             <div className="flex flex-col">
               <label className="text-sm font-medium text-gray-200 mb-1">
-                Output
+                Expected Output
               </label>
               <input
                 type="text"
                 value={testCase.output}
+                placeholder="Expected"
                 onChange={(e) =>
                   handleOutputChange(testCase.id, e.target.value)
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow duration-200"
+                className="w-full px-3 py-2 border border-[#676666] rounded-lg focus:outline-none transition-shadow duration-200"
               />
             </div>
           </div>

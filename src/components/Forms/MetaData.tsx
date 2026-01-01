@@ -86,7 +86,7 @@ const MetaData = ({ setData, setter, setKey }: commonPropsWithKey) => {
             <button
               type="button"
               onClick={handleAddParam}
-              className="bg-blue-900 text-white px-3 py-1 rounded-md text-sm transition hover:bg-gray-600"
+              className=" border bg-[#383738] border-dashed border-white text-white px-3 py-1 rounded-md text-sm transition hover:bg-gray-600"
             >
               Add Parameter
             </button>
