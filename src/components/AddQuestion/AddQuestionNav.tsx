@@ -25,10 +25,10 @@ const AddQuestionNav = ({ getValue, currentKey }: AddQuestionNavProps) => {
     },
     {
       name: "Code Template",
-      icons: <IoCodeSlash size={15} />,
+      icons: <IoCodeSlash size={18} />,
       textColor1: "text-white",
       textColor2: "text-gray-400",
-      logoColor1: "text-red-400",
+      logoColor1: "text-red-600",
       logoColor2: "text-gray-600",
     },
     {

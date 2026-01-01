@@ -1,4 +1,4 @@
-import { useEffect, useState, type SetStateAction } from "react";
+import React, { useEffect, useState, type SetStateAction } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
 import type { finalData } from "../../types/questionFormInterface";
@@ -27,7 +27,15 @@ interface TestCase {
   output: string;
 }
 
-const PublicTest = ({ setData, setter, params }: TestCaseProps) => {
+export type testCasePropsWithKeys = TestCaseProps & {
+  setKey: React.Dispatch<SetStateAction<number>>;
+};
+const PublicTest = ({
+  setData,
+  setter,
+  params,
+  setKey,
+}: testCasePropsWithKeys) => {
   const [publicTestCase, setPublicTestCase] = useState<TestCase[]>([
     {
       id: Date.now(),
@@ -101,6 +109,7 @@ const PublicTest = ({ setData, setter, params }: TestCaseProps) => {
       publicTestCase: publicTestCase,
     }));
     setter("Private Testcase");
+    setKey(5);
   };
   return (
     <form

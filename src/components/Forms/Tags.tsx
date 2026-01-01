@@ -1,12 +1,12 @@
 import { useState } from "react";
-import type { commonProps } from "../../types/questionFormInterface";
 import Chips from "../Chips";
 import topics from "../../data/Topics";
 import Company from "../../data/Company";
 
 import Collapsible from "react-collapsible";
+import type { commonPropsWithKey } from "./Basic";
 
-const Tags = ({ setData, setter }: commonProps) => {
+const Tags = ({ setData, setter, setKey }: commonPropsWithKey) => {
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [selectedCompanies, setSelectedCompanies] = useState<string[]>([]);
   const [topicsOpen, setTopicsOpen] = useState(true);
@@ -19,6 +19,7 @@ const Tags = ({ setData, setter }: commonProps) => {
       topics: [...selectedTopics],
     }));
     setter("Preview");
+    setKey(7);
   };
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">

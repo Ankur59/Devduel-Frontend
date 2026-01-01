@@ -1,10 +1,14 @@
-import React, { useState } from "react";
+import React, { useState, type SetStateAction } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { Dropdown } from "primereact/dropdown";
 import type { commonProps } from "../../types/questionFormInterface";
 
-const Basic = ({ setData, setter }: commonProps) => {
+export type commonPropsWithKey = commonProps & {
+  setKey: React.Dispatch<SetStateAction<number>>;
+};
+
+const Basic = ({ setData, setter, setKey }: commonPropsWithKey) => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [difficulty, setDifficulty] = useState<string>("");
@@ -40,6 +44,7 @@ const Basic = ({ setData, setter }: commonProps) => {
       difficulty: difficulty,
     }));
     setter("Code Template");
+    setKey(1);
     // send to backend here
   };
 

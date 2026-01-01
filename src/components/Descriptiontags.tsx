@@ -37,7 +37,7 @@ const Descriptiontags = ({
       // onClick={() => setter(name)} because i don't want to change navigation on click just next and previous button should be there
     >
       {personalKey < currentKey ? (
-        <CircleCheckBig color="#00A63E" />
+        <CircleCheckBig color="#00A63E" size={17}/>
       ) : personalKey > currentKey ? (
         <LockKeyhole color="red" size={21} />
       ) : (

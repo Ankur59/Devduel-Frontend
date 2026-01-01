@@ -1,18 +1,18 @@
-import { useEffect, useState, type SetStateAction } from "react";
+import { useEffect, useState } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
-import type { finalData } from "../../types/questionFormInterface";
+import type { testCasePropsWithKeys } from "./PublicTest";
 
-interface paramProps {
-  name: string;
-  type: string;
-}
+// interface paramProps {
+//   name: string;
+//   type: string;
+// }
 
-interface TestCaseProps {
-  setData: React.Dispatch<React.SetStateAction<finalData>>;
-  setter: React.Dispatch<SetStateAction<string>>;
-  params: paramProps[];
-}
+// interface TestCaseProps {
+//   setData: React.Dispatch<React.SetStateAction<finalData>>;
+//   setter: React.Dispatch<SetStateAction<string>>;
+//   params: paramProps[];
+// }
 
 interface ParamField {
   id: number;
@@ -26,8 +26,7 @@ interface TestCase {
   params: ParamField[];
   output: string;
 }
-
-const PrivateTest = ({ setData, setter, params }: TestCaseProps) => {
+const PrivateTest = ({ setData, setter, params }: testCasePropsWithKeys) => {
   const [privateTestCase, setPrivateTestCase] = useState<TestCase[]>([
     {
       id: Date.now(),

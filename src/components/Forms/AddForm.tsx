@@ -66,7 +66,6 @@ const AddForm = () => {
 
   return (
     <div className="w-[calc(100vw-20px)] flex items-center justify-center flex-col gap-1 ">
-      
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-md z-50">
           <div className="p-6 rounded-2xl bg-white/10 border border-white/20 shadow-lg">
@@ -102,24 +101,38 @@ const AddForm = () => {
         )
       ) : null}
 
-      {getValue === "Basic" && <Basic setData={setData} setter={setValue} />}
+      {getValue === "Basic" && (
+        <Basic setData={setData} setter={setValue} setKey={setKey} />
+      )}
 
       {getValue === "Code Template" && (
-        <Template setData={setData} setter={setValue} />
+        <Template setData={setData} setter={setValue} setKey={setKey} />
       )}
       {getValue === "Solution" && (
-        <Solution setData={setData} setter={setValue} />
+        <Solution setData={setData} setter={setValue} setKey={setKey} />
       )}
       {getValue === "MetaData" && (
-        <MetaData setData={setData} setter={setValue} />
+        <MetaData setData={setData} setter={setValue} setKey={setKey} />
       )}
       {getValue === "Public Testcase" && (
-        <PublicTest setData={setData} setter={setValue} params={data.params} />
+        <PublicTest
+          setData={setData}
+          setter={setValue}
+          params={data.params}
+          setKey={setKey}
+        />
       )}
       {getValue === "Private Testcase" && (
-        <PrivateTest setData={setData} setter={setValue} params={data.params} />
+        <PrivateTest
+          setData={setData}
+          setter={setValue}
+          params={data.params}
+          setKey={setKey}
+        />
       )}
-      {getValue === "Tags" && <Tags setData={setData} setter={setValue} />}
+      {getValue === "Tags" && (
+        <Tags setData={setData} setter={setValue} setKey={setKey} />
+      )}
 
       {getValue === "Preview" ? (
         !data.publicTestCase?.length ||

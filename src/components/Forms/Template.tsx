@@ -4,16 +4,16 @@ import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
 import type {
-  codeTemplate,
-  commonProps,
+  codeTemplate
 } from "../../types/questionFormInterface";
 import customEditorTheme from "../../EditorConfig/CustomStyles";
 import { githubDark } from "@uiw/codemirror-theme-github";
 import JavaLogo from "../icons/java";
 import JsLogo from "../icons/javascript";
 import PythonLogo from "../icons/python";
+import type { commonPropsWithKey } from "./Basic";
 
-const Template = ({ setData, setter }: commonProps) => {
+const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
   const [jsCode, setJsCode] = useState<codeTemplate>({
     id: "javascript",
     label: "JavaScript (Node.js)",
@@ -43,6 +43,7 @@ const Template = ({ setData, setter }: commonProps) => {
       Templates: [jsCode, pyCode, javaCode],
     }));
     setter("Solution");
+    setKey(2);
   };
 
   return (

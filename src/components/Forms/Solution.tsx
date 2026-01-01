@@ -3,14 +3,14 @@ import CodeMirror, { EditorView } from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
-import type { commonProps } from "../../types/questionFormInterface";
 import customEditorTheme from "../../EditorConfig/CustomStyles";
 import JsLogo from "../icons/javascript";
 import { githubDark } from "@uiw/codemirror-theme-github";
 import PythonLogo from "../icons/python";
 import JavaLogo from "../icons/java";
+import type { commonPropsWithKey } from "./Basic";
 
-const Solution = ({ setData, setter }: commonProps) => {
+const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
   const [jsSolution, setJsSolution] = useState("");
   const [pySolution, setPySolution] = useState("");
   const [javaSolution, setJavaSolution] = useState("");
@@ -27,6 +27,7 @@ const Solution = ({ setData, setter }: commonProps) => {
     }));
     console.log("Solutions saved!");
     setter("MetaData"); // go to next step after solution
+    setKey(3);
   };
 
   return (

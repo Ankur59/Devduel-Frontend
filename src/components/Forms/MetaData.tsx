@@ -1,10 +1,7 @@
-import type { finalData } from "@/types/questionFormInterface";
-import { useState, type SetStateAction } from "react";
-interface metaDataProps {
-  setData: React.Dispatch<SetStateAction<finalData>>;
-  setter: React.Dispatch<SetStateAction<string>>;
-}
-const MetaData = ({ setData, setter }: metaDataProps) => {
+import { useState } from "react";
+import type { commonPropsWithKey } from "./Basic";
+
+const MetaData = ({ setData, setter, setKey }: commonPropsWithKey) => {
   const [functionName, setFunctionName] = useState("");
   const [paramTypes, setParamTypes] = useState([{ name: "", type: "number" }]);
   const [executionTime, setExecutionTime] = useState(5);
@@ -51,7 +48,7 @@ const MetaData = ({ setData, setter }: metaDataProps) => {
       executionTime: executionTime,
     }));
     setter("Public Testcase");
-    console.log(paramTypes);
+    setKey(4);
   };
 
   return (
