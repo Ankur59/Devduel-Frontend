@@ -2,6 +2,8 @@ import React, { useEffect, useState, type SetStateAction } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
 import type { finalData } from "../../types/questionFormInterface";
+import { useFormik } from "formik";
+import { publicTestCaseSchema } from "./validation/Public";
 
 interface paramProps {
   name: string;
@@ -53,9 +55,25 @@ const PublicTest = ({
     console.log(publicTestCase);
   }, [publicTestCase]);
 
-  const functionGetPublicCases = () => {
-    setPublicTestCase((prev) => [
-      ...prev,
+  // const functionGetPublicCases = () => {
+  //   setPublicTestCase((prev) => [
+  //     ...prev,
+  //     {
+  //       id: Date.now(),
+  //       params: params.map((item) => ({
+  //         id: Date.now() + Math.random(),
+  //         param: item.name,
+  //         type: item.type,
+  //         value: "",
+  //       })),
+  //       output: "",
+  //     },
+  //   ]);
+  // };
+
+  const handleNewCase = () => {
+    setFieldValue("publicTestCase", [
+      ...values.publicTestCase,
       {
         id: Date.now(),
         params: params.map((item) => ({
@@ -68,56 +86,113 @@ const PublicTest = ({
       },
     ]);
   };
+  // const handleParamChange = (
+  //   testCaseId: number,
+  //   paramId: number,
+  //   newValue: string
+  // ) => {
+  //   setPublicTestCase((prev) =>
+  //     prev.map((testCase) =>
+  //       testCase.id === testCaseId
+  //         ? {
+  //             ...testCase,
+  //             params: testCase.params.map((field) =>
+  //               field.id === paramId ? { ...field, value: newValue } : field
+  //             ),
+  //           }
+  //         : testCase
+  //     )
+  //   );
+  // };
 
   const handleParamChange = (
     testCaseId: number,
     paramId: number,
     newValue: string
   ) => {
-    setPublicTestCase((prev) =>
-      prev.map((testCase) =>
-        testCase.id === testCaseId
+    setFieldValue(
+      "publicTestCase",
+      values.publicTestCase.map((item) =>
+        item.id === testCaseId
           ? {
-              ...testCase,
-              params: testCase.params.map((field) =>
+              ...item,
+              params: item.params.map((field) =>
                 field.id === paramId ? { ...field, value: newValue } : field
               ),
             }
-          : testCase
+          : item
       )
     );
   };
+
+  // const handleOutputChange = (testCaseId: number, newValue: string) => {
+  //   setPublicTestCase((prev) =>
+  //     prev.map((testCase) =>
+  //       testCase.id === testCaseId
+  //         ? { ...testCase, output: newValue }
+  //         : testCase
+  //     )
+  //   );
+  // };
 
   const handleOutputChange = (testCaseId: number, newValue: string) => {
-    setPublicTestCase((prev) =>
-      prev.map((testCase) =>
-        testCase.id === testCaseId
-          ? { ...testCase, output: newValue }
-          : testCase
+    setFieldValue(
+      "publicTestCase",
+      values.publicTestCase.map((item) =>
+        item.id === testCaseId ? { ...item, output: newValue } : item
       )
     );
   };
+  // const handleDeleteTestCase = (testCaseId: number) => {
+  //   setPublicTestCase((prev) =>
+  //     prev.filter((testCase) => testCase.id !== testCaseId)
+  //   );
+  // };
 
   const handleDeleteTestCase = (testCaseId: number) => {
-    setPublicTestCase((prev) =>
-      prev.filter((testCase) => testCase.id !== testCaseId)
+    setFieldValue(
+      "publicTestCase",
+      values.publicTestCase.filter((item) => item.id === testCaseId)
     );
   };
-  const handleSubmit = () => {
-    setData((prev) => ({
-      ...prev,
-      publicTestCase: publicTestCase,
-    }));
-    setter("Private Testcase");
-    setKey(5);
-  };
+
+  // const handleSubmit = () => {
+  //   setData((prev) => ({
+  //     ...prev,
+  //     publicTestCase: publicTestCase,
+  //   }));
+  //   setter("Private Testcase");
+  //   setKey(5);
+  // };
+
+  const { values, setFieldValue, handleSubmit, errors } = useFormik({
+    initialValues: {
+      publicTestCase: [
+        {
+          id: Date.now(),
+          params: params.map((item) => ({
+            id: Date.now() + Math.random(),
+            param: item.name,
+            type: item.type,
+            value: "",
+          })),
+          output: "",
+        },
+      ],
+    },
+    validationSchema: publicTestCaseSchema,
+    onSubmit: (values) => {
+      console.log(errors);
+    },
+  });
+
   return (
     <form
       onSubmit={handleSubmit}
       className="flex flex-col gap-3  border border-[#373737] rounded-2xl min-w-fit px-6 py-8 bg-[#282828] text-white"
     >
       <button
-        onClick={functionGetPublicCases}
+        onClick={handleNewCase}
         type="button"
         className="mb-6 px-4 py-2  border border-dashed border-white text-white cursor-pointer  bg-[#383738] rounded-lg  flex transition-colors duration-200 max-w-max items-center space-x-2"
       >
@@ -125,7 +200,7 @@ const PublicTest = ({
         <span>Add Test Case</span>
       </button>
 
-      {publicTestCase.map((testCase, idx) => (
+      {values.publicTestCase.map((testCase, idx) => (
         <div
           key={testCase.id}
           className="relative mb-2 p-4 flex flex-col max-w-max border border-[#676666]  rounded-lg shadow-sm bg-[#282828]"
@@ -148,9 +223,11 @@ const PublicTest = ({
           <div className="flex gap-5">
             {testCase.params.map((field) => (
               <div key={field.id} className="flex flex-col ">
+                {/*  */}
+                {/*  */}
                 <label className="text-sm font-medium text-gray-200 mb-1">
                   {field.param} (
-                  <span className="text-blue-500">{field.type}</span>)
+                  <span className="text-white">Type: {field.type}</span>)
                 </label>
                 <input
                   type="text"
