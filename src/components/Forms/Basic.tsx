@@ -11,9 +11,6 @@ export type commonPropsWithKey = commonProps & {
 };
 
 const Basic = ({ setData, setter, setKey }: commonPropsWithKey) => {
-  // const [title, setTitle] = useState("");
-  // const [description, setDescription] = useState("");
-  // const [difficulty, setDifficulty] = useState<string>("");
 
   const difficultyOptions = [
     { label: "Easy", value: "Easy" },

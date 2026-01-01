@@ -1,139 +1,149 @@
-import { useState } from "react";
+import { useFormik } from "formik";
 import type { commonPropsWithKey } from "./Basic";
+import { metaDataSchema } from "./validation/MetaData";
+
+const dataTypes = [
+  "number",
+  "string",
+  "boolean",
+  "Array<number>",
+  "Array<string>",
+  "Array<Array<number>>",
+  "ListNode",
+  "TreeNode",
+];
 
 const MetaData = ({ setData, setter, setKey }: commonPropsWithKey) => {
-  const [functionName, setFunctionName] = useState("");
-  const [paramTypes, setParamTypes] = useState([{ name: "", type: "number" }]);
-  const [executionTime, setExecutionTime] = useState(5);
+  const { values, handleChange, handleSubmit, setFieldValue, touched, errors } =
+    useFormik({
+      initialValues: {
+        functionName: "",
+        params: [{ name: "", type: "number" }],
+        executionTime: 5,
+      },
+      validationSchema: metaDataSchema,
+      onSubmit: () => {
+        console.log(values.params);
+        setData((prev) => ({
+          ...prev,
+          functionName: values.functionName,
+          params: values.params,
+          executionTime: values.executionTime,
+        }));
 
-  const dataTypes = [
-    "number",
-    "string",
-    "boolean",
-    "Array<number>",
-    "Array<string>",
-    "Array<Array<number>>",
-    "ListNode",
-    "TreeNode",
-  ];
-  const handleParamChange = ({
-    index,
-    field,
-    value,
-  }: {
-    index: number;
-    field: "name" | "type";
-    value: string;
-  }) => {
-    const newParamTypes = [...paramTypes];
-    newParamTypes[index][field] = value;
-    setParamTypes(newParamTypes);
-  };
+        setter("Public Testcase");
+        setKey(4);
+      },
+    });
 
   const handleAddParam = () => {
-    setParamTypes([...paramTypes, { name: "", type: "number" }]);
+    setFieldValue("params", [...values.params, { name: "", type: "number" }]);
   };
 
   const handleRemoveParam = (index: number) => {
-    const newParamTypes = paramTypes.filter((_, i) => i !== index);
-    setParamTypes(newParamTypes);
+    setFieldValue(
+      "params",
+      values.params.filter((_, i) => i !== index)
+    );
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setData((prev) => ({
-      ...prev,
-      functionName: functionName,
-      params: paramTypes,
-      executionTime: executionTime,
-    }));
-    setter("Public Testcase");
-    setKey(4);
+  const handleParamChange = (
+    index: number,
+    field: "name" | "type",
+    value: string
+  ) => {
+    const updatedParams = [...values.params];
+    updatedParams[index][field] = value;
+    setFieldValue("params", updatedParams);
   };
 
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-6 w-[500px] border border-[#373737] rounded-2xl min-w-fit px-6 py-8 bg-[#282828] text-white"
+        className="flex flex-col gap-6 w-[500px] border border-[#676666] rounded-2xl min-w-fit px-6 py-8 bg-[#282828] text-white"
       >
         {/* Function Name */}
         <div className="flex flex-col gap-2">
           <label className="text-sm font-semibold">Function Name</label>
           <input
             type="text"
+            name="functionName"
+            value={values.functionName}
+            onChange={handleChange}
+            className="p-2 rounded-md border border-[#676666] bg-transparent text-white outline-none focus:border-blue-500"
             placeholder="Enter function name"
-            value={functionName}
-            onChange={(e) => setFunctionName(e.target.value)}
-            required
-            className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
           />
+          {touched.functionName && errors.functionName && (
+            <p className="text-sm text-red-600">{errors.functionName}</p>
+          )}
         </div>
 
-        {/* Parameters Section */}
+        {/* Parameters */}
         <div className="flex flex-col gap-4">
           <div className="flex justify-between items-center">
             <label className="text-sm font-semibold">Parameters</label>
             <button
               type="button"
               onClick={handleAddParam}
-              className="bg-gray-500 text-white px-3 py-1 rounded-md text-sm transition hover:bg-gray-600"
+              className="bg-blue-900 text-white px-3 py-1 rounded-md text-sm transition hover:bg-gray-600"
             >
               Add Parameter
             </button>
           </div>
-          {paramTypes.map((param, index) => (
-            <div key={index} className="flex gap-2 items-end">
-              <div className="flex-1 flex flex-col gap-2">
-                <label className="text-xs text-gray-400">Parameter Name</label>
-                <input
-                  type="text"
-                  placeholder={`p${index + 1}`}
-                  value={param.name}
-                  onChange={(e) =>
-                    handleParamChange({
-                      index,
-                      field: "name",
-                      value: e.target.value,
-                    })
-                  }
-                  required
-                  className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
-                />
+
+          {values.params.map((param, index) => (
+            <div key={index}>
+              <div className="flex gap-2 items-end">
+                <div className="flex-1 flex flex-col gap-2">
+                  <label className="text-xs text-gray-400">
+                    Parameter Name
+                  </label>
+                  <input
+                    type="text"
+                    value={param.name}
+                    onChange={(e) =>
+                      handleParamChange(index, "name", e.target.value)
+                    }
+                    placeholder={`p${index + 1}`}
+                    className="p-2 rounded-md border border-[#676666] bg-transparent text-white outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div className="flex-1  flex flex-col gap-2">
+                  <label className="text-xs text-gray-400">Data Type</label>
+                  <select
+                    value={param.type}
+                    onChange={(e) =>
+                      handleParamChange(index, "type", e.target.value)
+                    }
+                    className="p-2 rounded-md border border-[#676666] bg-transparent text-white outline-none focus:border-blue-500"
+                  >
+                    {dataTypes.map((type) => (
+                      <option key={type} value={type} className="bg-[#282828]">
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {index !== 0 && (
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveParam(index)}
+                    className="bg-red-600 text-white px-3 py-2 rounded-md text-sm transition hover:bg-red-700 h-fit"
+                  >
+                    Remove
+                  </button>
+                )}
               </div>
-              <div className="flex-1 flex flex-col gap-2">
-                <label className="text-xs text-gray-400">Data Type</label>
-                <select
-                  value={param.type}
-                  onChange={(e) =>
-                    handleParamChange({
-                      index,
-                      field: "type",
-                      value: e.target.value,
-                    })
-                  }
-                  className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
-                >
-                  {dataTypes.map((typeOption) => (
-                    <option
-                      key={typeOption}
-                      value={typeOption}
-                      className="bg-[#282828]"
-                    >
-                      {typeOption}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              {index != 0 && (
-                <button
-                  type="button"
-                  onClick={() => handleRemoveParam(index)}
-                  className="bg-red-600 text-white px-3 py-2 rounded-md text-sm transition hover:bg-red-700 h-fit"
-                >
-                  Remove
-                </button>
-              )}
+              {touched.params?.[index]?.name &&
+                typeof errors.params?.[index] !== "string" &&
+                errors.params?.[index]?.name && (
+                  <p className="text-sm text-red-600">
+                    {errors.params?.[index]?.name}
+                  </p>
+                )}
             </div>
           ))}
         </div>
@@ -143,15 +153,16 @@ const MetaData = ({ setData, setter, setKey }: commonPropsWithKey) => {
           <label className="text-sm font-semibold">Execution Time (ms)</label>
           <input
             type="number"
-            placeholder="Enter time in milliseconds"
-            value={executionTime}
-            onChange={(e) => setExecutionTime(Number(e.target.value))}
-            required
-            className="p-2 rounded-md border border-[#373737] bg-transparent text-white outline-none focus:border-blue-500"
+            name="executionTime"
+            value={values.executionTime}
+            onChange={handleChange}
+            className="p-2 rounded-md border border-[#676666] bg-transparent text-white outline-none focus:border-blue-500"
           />
+          {touched.executionTime && errors.executionTime && (
+            <p className="text-sm text-red-600">{errors.executionTime}</p>
+          )}
         </div>
 
-        {/* Submit */}
         <button
           type="submit"
           className="bg-green-600 py-2 rounded-md font-semibold transition hover:bg-green-700"
