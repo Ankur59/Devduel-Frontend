@@ -247,8 +247,8 @@ const PublicTest = ({
                 {touched.publicTestCase?.[idx]?.params?.[id] &&
                   typeof errors?.publicTestCase?.[idx] !== "string" &&
                   errors?.publicTestCase?.[idx]?.params?.[id] && (
-                    <p className="text-red-400 text-sm">
-                      This field was touched
+                    <p className="text-red-400 text-sm mt-1 ml-1">
+                      This field is required
                     </p>
                   )}
                 {}
@@ -260,14 +260,23 @@ const PublicTest = ({
                 Expected Output
               </label>
               <input
+                id="output"
                 type="text"
                 value={testCase.output}
                 placeholder="Expected"
+                onBlur={handleBlur}
                 onChange={(e) =>
                   handleOutputChange(testCase.id, e.target.value)
                 }
                 className="w-full px-3 py-2 border border-[#676666] rounded-lg focus:outline-none transition-shadow duration-200"
               />
+              {touched.publicTestCase?.[idx]?.output &&
+                typeof errors?.publicTestCase?.[idx] !== "string" &&
+                errors.publicTestCase?.[idx]?.output && (
+                  <p className="text-red-400 text-sm mt-1 ml-1">
+                    This field is required
+                  </p>
+                )}
             </div>
           </div>
         </div>
