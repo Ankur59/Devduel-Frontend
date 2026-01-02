@@ -183,13 +183,16 @@ const PublicTest = ({
       },
       validationSchema: publicTestCaseSchema,
       onSubmit: (values) => {
-        console.log(errors);
+        console.log(values);
+        setData((prev) => ({
+          ...prev,
+          publicTestCase: values.publicTestCase,
+        }));
+        setter("Private Testcase");
+        setKey(5);
       },
     });
 
-  useEffect(() => {
-    console.log("sss", touched);
-  }, [touched]);
   return (
     <form
       onSubmit={handleSubmit}
@@ -284,9 +287,9 @@ const PublicTest = ({
       <button
         type="submit"
         className="bg-green-600 py-2 rounded-md font-semibold transition hover:bg-green-700"
-        onClick={() => {
-          console.log(errors);
-        }}
+        // onClick={() => {
+        //   console.log(errors);
+        // }}
       >
         Next
       </button>
