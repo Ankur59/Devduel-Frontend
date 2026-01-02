@@ -1,52 +1,13 @@
-import { useEffect, useState } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
+import { useFormik } from "formik";
 import type { testCasePropsWithKeys } from "./PublicTest";
+import { privateTestCaseSchema } from "./validation/Private";
 
-// interface paramProps {
-//   name: string;
-//   type: string;
-// }
-
-// interface TestCaseProps {
-//   setData: React.Dispatch<React.SetStateAction<finalData>>;
-//   setter: React.Dispatch<SetStateAction<string>>;
-//   params: paramProps[];
-// }
-
-interface ParamField {
-  id: number;
-  param: string;
-  type: string;
-  value: string;
-}
-
-interface TestCase {
-  id: number;
-  params: ParamField[];
-  output: string;
-}
 const PrivateTest = ({ setData, setter, params }: testCasePropsWithKeys) => {
-  const [privateTestCase, setPrivateTestCase] = useState<TestCase[]>([
-    {
-      id: Date.now(),
-      params: params.map((item) => ({
-        id: Date.now() + Math.random(),
-        param: item.name,
-        type: item.type,
-        value: "",
-      })),
-      output: "",
-    },
-  ]);
-
-  useEffect(() => {
-    console.log(privateTestCase);
-  }, [privateTestCase]);
-
-  const functionGetPrivateCases = () => {
-    setPrivateTestCase((prev) => [
-      ...prev,
+  const handleNewCase = () => {
+    setFieldValue("privateTestCase", [
+      ...values.privateTestCase,
       {
         id: Date.now(),
         params: params.map((item) => ({
@@ -65,113 +26,151 @@ const PrivateTest = ({ setData, setter, params }: testCasePropsWithKeys) => {
     paramId: number,
     newValue: string
   ) => {
-    setPrivateTestCase((prev) =>
-      prev.map((testCase) =>
-        testCase.id === testCaseId
+    setFieldValue(
+      "privateTestCase",
+      values.privateTestCase.map((item) =>
+        item.id === testCaseId
           ? {
-              ...testCase,
-              params: testCase.params.map((field) =>
+              ...item,
+              params: item.params.map((field) =>
                 field.id === paramId ? { ...field, value: newValue } : field
               ),
             }
-          : testCase
+          : item
       )
     );
   };
 
   const handleOutputChange = (testCaseId: number, newValue: string) => {
-    setPrivateTestCase((prev) =>
-      prev.map((testCase) =>
-        testCase.id === testCaseId
-          ? { ...testCase, output: newValue }
-          : testCase
+    setFieldValue(
+      "privateTestCase",
+      values.privateTestCase.map((item) =>
+        item.id === testCaseId ? { ...item, output: newValue } : item
       )
     );
   };
 
   const handleDeleteTestCase = (testCaseId: number) => {
-    setPrivateTestCase((prev) =>
-      prev.filter((testCase) => testCase.id !== testCaseId)
+    setFieldValue(
+      "privateTestCase",
+      values.privateTestCase.filter((item) => item.id !== testCaseId)
     );
   };
-  const handleSubmit = () => {
-    setData((prev) => ({
-      ...prev,
-      privateTestCase: privateTestCase,
-    }));
-    setter("Tags");
-  };
+
+  const { values, setFieldValue, handleSubmit, touched, errors, handleBlur } =
+    useFormik({
+      initialValues: {
+        privateTestCase: [
+          {
+            id: Date.now(),
+            params: params.map((item) => ({
+              id: Date.now() + Math.random(),
+              param: item.name,
+              type: item.type,
+              value: "",
+            })),
+            output: "",
+          },
+        ],
+      },
+      validationSchema: privateTestCaseSchema,
+      onSubmit: (values) => {
+        setData((prev) => ({
+          ...prev,
+          privateTestCase: values.privateTestCase,
+        }));
+        setter("Tags");
+      },
+    });
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-6 w-[500px] border border-[#373737] rounded-2xl min-w-fit px-6 py-8 bg-[#282828] text-white"
+      className="flex flex-col gap-3 border border-[#373737] rounded-2xl min-w-fit px-6 py-8 bg-[#282828] text-white"
     >
       <button
-        onClick={functionGetPrivateCases}
+        onClick={handleNewCase}
         type="button"
-        className="mb-6 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center space-x-2"
+        className="mb-6 px-4 py-2 border border-dashed border-white bg-[#383738] rounded-lg flex items-center gap-2 max-w-max"
       >
-        <FaRegPlusSquare className="text-lg" />
+        <FaRegPlusSquare />
         <span>Add Test Case</span>
       </button>
 
-      {privateTestCase.map((testCase, idx) => (
+      {values.privateTestCase.map((testCase, idx) => (
         <div
           key={testCase.id}
-          className="relative mb-6 p-6 border-2 border-[#5d5d5d]  rounded-lg shadow-sm bg-[#282828]"
+          className="relative mb-2 p-4 flex flex-col border border-[#676666] rounded-lg bg-[#282828]"
         >
           <div className="flex justify-between items-center mb-4">
-            <h4 className="text-lg font-semibold text-gray-200">
-              Test Case #{idx + 1}
-            </h4>
+            <h4 className="text-lg font-semibold">Test Case #{idx + 1}</h4>
+
             {idx !== 0 && (
               <button
-                onClick={() => handleDeleteTestCase(testCase.id)}
                 type="button"
-                className="p-1 text-gray-500 hover:text-red-500 transition-colors duration-200"
+                onClick={() => handleDeleteTestCase(testCase.id)}
+                className="text-red-500"
               >
                 <MdClose className="text-xl" />
               </button>
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testCase.params.map((field) => (
+          <div className="flex gap-5">
+            {testCase.params.map((field, id) => (
               <div key={field.id} className="flex flex-col">
-                <label className="text-sm font-medium text-gray-200 mb-1">
-                  {field.param} (
-                  <span className="text-blue-500">{field.type}</span>)
+                <label className="text-sm mb-1">
+                  {field.param} (Type: {field.type})
                 </label>
+
                 <input
-                  type="text"
+                  id="params"
                   value={field.value}
                   onChange={(e) =>
                     handleParamChange(testCase.id, field.id, e.target.value)
                   }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow duration-200"
+                  onBlur={handleBlur}
+                  className="px-3 py-2 border border-[#676666] rounded-lg"
                 />
+
+                {touched.privateTestCase?.[idx]?.params?.[id] &&
+                  typeof errors.privateTestCase?.[idx] !== "string" &&
+                  errors.privateTestCase?.[idx]?.params?.[id] && (
+                    <p className="text-red-400 text-sm mt-1">
+                      This field is required
+                    </p>
+                  )}
               </div>
             ))}
 
             <div className="flex flex-col">
-              <label className="text-sm font-medium text-gray-200 mb-1">
-                Output
-              </label>
+              <label className="text-sm mb-1">Expected Output</label>
+
               <input
-                type="text"
+                id="output"
                 value={testCase.output}
                 onChange={(e) =>
                   handleOutputChange(testCase.id, e.target.value)
                 }
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow duration-200"
+                onBlur={handleBlur}
+                className="px-3 py-2 border border-[#676666] rounded-lg"
               />
+
+              {touched.privateTestCase?.[idx]?.output &&
+                typeof errors.privateTestCase?.[idx] !== "string" &&
+                errors.privateTestCase?.[idx]?.output && (
+                  <p className="text-red-400 text-sm mt-1">
+                    This field is required
+                  </p>
+                )}
             </div>
           </div>
         </div>
       ))}
+
       <button
         type="submit"
-        className="bg-green-600 py-2 rounded-md font-semibold transition hover:bg-green-700"
+        className="bg-green-600 py-2 rounded-md font-semibold hover:bg-green-700"
       >
         Next
       </button>
