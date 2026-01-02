@@ -33,7 +33,7 @@ const AddForm = () => {
 
   const [loading, setLoading] = useState(false);
 
-  const [getValue, setValue] = useState<string>("Basic");
+  const [getValue, setValue] = useState<string>("MetaData");
   const [key, setKey] = useState<number>(0);
   const handleSubmit = async () => {
     setLoading(true);

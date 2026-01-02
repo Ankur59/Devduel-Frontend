@@ -152,7 +152,7 @@ const PublicTest = ({
   const handleDeleteTestCase = (testCaseId: number) => {
     setFieldValue(
       "publicTestCase",
-      values.publicTestCase.filter((item) => item.id === testCaseId)
+      values.publicTestCase.filter((item) => item.id !== testCaseId)
     );
   };
 
@@ -165,27 +165,31 @@ const PublicTest = ({
   //   setKey(5);
   // };
 
-  const { values, setFieldValue, handleSubmit, errors } = useFormik({
-    initialValues: {
-      publicTestCase: [
-        {
-          id: Date.now(),
-          params: params.map((item) => ({
-            id: Date.now() + Math.random(),
-            param: item.name,
-            type: item.type,
-            value: "",
-          })),
-          output: "",
-        },
-      ],
-    },
-    validationSchema: publicTestCaseSchema,
-    onSubmit: (values) => {
-      console.log(errors);
-    },
-  });
+  const { values, setFieldValue, handleSubmit, touched, handleBlur, errors } =
+    useFormik({
+      initialValues: {
+        publicTestCase: [
+          {
+            id: Date.now(),
+            params: params.map((item) => ({
+              id: Date.now() + Math.random(),
+              param: item.name,
+              type: item.type,
+              value: "",
+            })),
+            output: "",
+          },
+        ],
+      },
+      validationSchema: publicTestCaseSchema,
+      onSubmit: (values) => {
+        console.log(errors);
+      },
+    });
 
+  useEffect(() => {
+    console.log("sss", touched);
+  }, [touched]);
   return (
     <form
       onSubmit={handleSubmit}
@@ -221,7 +225,7 @@ const PublicTest = ({
           </div>
 
           <div className="flex gap-5">
-            {testCase.params.map((field) => (
+            {testCase.params.map((field, id) => (
               <div key={field.id} className="flex flex-col ">
                 {/*  */}
                 {/*  */}
@@ -230,14 +234,24 @@ const PublicTest = ({
                   <span className="text-white">Type: {field.type}</span>)
                 </label>
                 <input
+                  id="params"
                   type="text"
                   value={field.value}
                   onChange={(e) =>
                     handleParamChange(testCase.id, field.id, e.target.value)
                   }
                   placeholder={`p${idx + 1}`}
+                  onBlur={handleBlur}
                   className="w-full px-3 py-2 border border-[#676666] rounded-lg focus:outline-none transition-shadow duration-200"
                 />
+                {touched.publicTestCase?.[idx]?.params?.[id] &&
+                  typeof errors?.publicTestCase?.[idx] !== "string" &&
+                  errors?.publicTestCase?.[idx]?.params?.[id] && (
+                    <p className="text-red-400 text-sm">
+                      This field was touched
+                    </p>
+                  )}
+                {}
               </div>
             ))}
 
@@ -261,6 +275,9 @@ const PublicTest = ({
       <button
         type="submit"
         className="bg-green-600 py-2 rounded-md font-semibold transition hover:bg-green-700"
+        onClick={() => {
+          console.log(errors);
+        }}
       >
         Next
       </button>
