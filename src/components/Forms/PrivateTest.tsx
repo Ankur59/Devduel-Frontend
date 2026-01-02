@@ -4,7 +4,12 @@ import { useFormik } from "formik";
 import type { testCasePropsWithKeys } from "./PublicTest";
 import { privateTestCaseSchema } from "./validation/Private";
 
-const PrivateTest = ({ setData, setter, params }: testCasePropsWithKeys) => {
+const PrivateTest = ({
+  setData,
+  setter,
+  params,
+  setKey,
+}: testCasePropsWithKeys) => {
   const handleNewCase = () => {
     setFieldValue("privateTestCase", [
       ...values.privateTestCase,
@@ -80,6 +85,7 @@ const PrivateTest = ({ setData, setter, params }: testCasePropsWithKeys) => {
           privateTestCase: values.privateTestCase,
         }));
         setter("Tags");
+        setKey(6);
       },
     });
 
