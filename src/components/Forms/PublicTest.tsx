@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type SetStateAction } from "react";
+import React, { type SetStateAction } from "react";
 import { MdClose } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
 import type { finalData } from "../../types/questionFormInterface";
@@ -16,18 +16,18 @@ interface TestCaseProps {
   params: paramProps[];
 }
 
-interface ParamField {
-  id: number;
-  param: string;
-  type: string;
-  value: string;
-}
+// interface ParamField {
+//   id: number;
+//   param: string;
+//   type: string;
+//   value: string;
+// }
 
-interface TestCase {
-  id: number;
-  params: ParamField[];
-  output: string;
-}
+// interface TestCase {
+//   id: number;
+//   params: ParamField[];
+//   output: string;
+// }
 
 export type testCasePropsWithKeys = TestCaseProps & {
   setKey: React.Dispatch<SetStateAction<number>>;
@@ -38,38 +38,19 @@ const PublicTest = ({
   params,
   setKey,
 }: testCasePropsWithKeys) => {
-  const [publicTestCase, setPublicTestCase] = useState<TestCase[]>([
-    {
-      id: Date.now(),
-      params: params.map((item) => ({
-        id: Date.now() + Math.random(),
-        param: item.name,
-        type: item.type,
-        value: "",
-      })),
-      output: "",
-    },
-  ]);
+  // const [publicTestCase, setPublicTestCase] = useState<TestCase[]>([
+  //   {
+  //     id: Date.now(),
+  //     params: params.map((item) => ({
+  //       id: Date.now() + Math.random(),
+  //       param: item.name,
+  //       type: item.type,
+  //       value: "",
+  //     })),
+  //     output: "",
+  //   },
+  // ]);
 
-  useEffect(() => {
-    console.log(publicTestCase);
-  }, [publicTestCase]);
-
-  // const functionGetPublicCases = () => {
-  //   setPublicTestCase((prev) => [
-  //     ...prev,
-  //     {
-  //       id: Date.now(),
-  //       params: params.map((item) => ({
-  //         id: Date.now() + Math.random(),
-  //         param: item.name,
-  //         type: item.type,
-  //         value: "",
-  //       })),
-  //       output: "",
-  //     },
-  //   ]);
-  // };
 
   const handleNewCase = () => {
     setFieldValue("publicTestCase", [
@@ -86,24 +67,6 @@ const PublicTest = ({
       },
     ]);
   };
-  // const handleParamChange = (
-  //   testCaseId: number,
-  //   paramId: number,
-  //   newValue: string
-  // ) => {
-  //   setPublicTestCase((prev) =>
-  //     prev.map((testCase) =>
-  //       testCase.id === testCaseId
-  //         ? {
-  //             ...testCase,
-  //             params: testCase.params.map((field) =>
-  //               field.id === paramId ? { ...field, value: newValue } : field
-  //             ),
-  //           }
-  //         : testCase
-  //     )
-  //   );
-  // };
 
   const handleParamChange = (
     testCaseId: number,
@@ -125,16 +88,6 @@ const PublicTest = ({
     );
   };
 
-  // const handleOutputChange = (testCaseId: number, newValue: string) => {
-  //   setPublicTestCase((prev) =>
-  //     prev.map((testCase) =>
-  //       testCase.id === testCaseId
-  //         ? { ...testCase, output: newValue }
-  //         : testCase
-  //     )
-  //   );
-  // };
-
   const handleOutputChange = (testCaseId: number, newValue: string) => {
     setFieldValue(
       "publicTestCase",
@@ -143,11 +96,6 @@ const PublicTest = ({
       )
     );
   };
-  // const handleDeleteTestCase = (testCaseId: number) => {
-  //   setPublicTestCase((prev) =>
-  //     prev.filter((testCase) => testCase.id !== testCaseId)
-  //   );
-  // };
 
   const handleDeleteTestCase = (testCaseId: number) => {
     setFieldValue(
@@ -155,15 +103,6 @@ const PublicTest = ({
       values.publicTestCase.filter((item) => item.id !== testCaseId)
     );
   };
-
-  // const handleSubmit = () => {
-  //   setData((prev) => ({
-  //     ...prev,
-  //     publicTestCase: publicTestCase,
-  //   }));
-  //   setter("Private Testcase");
-  //   setKey(5);
-  // };
 
   const { values, setFieldValue, handleSubmit, touched, handleBlur, errors } =
     useFormik({
