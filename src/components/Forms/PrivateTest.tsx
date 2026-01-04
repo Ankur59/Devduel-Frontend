@@ -1,4 +1,4 @@
-import { MdClose } from "react-icons/md";
+import { MdClose, MdEditSquare } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
 import { useFormik } from "formik";
 import type { testCasePropsWithKeys } from "./PublicTest";
@@ -88,7 +88,10 @@ const PrivateTest = ({
         setKey(6);
       },
     });
-
+  const handlePrevious = (stepName: string, keyName: number) => {
+    setter(stepName);
+    setKey(keyName);
+  };
   return (
     <form
       onSubmit={handleSubmit}
@@ -179,6 +182,15 @@ const PrivateTest = ({
         className="bg-green-600 py-2 rounded-md font-semibold hover:bg-green-700"
       >
         Next
+      </button>
+      <button
+        className="bg-blue-600 py-2 cursor-pointer rounded-md font-semibold flex  items-center gap-2 justify-center transition"
+        onClick={() => handlePrevious("Public Testcase", 4)}
+      >
+        <span>
+          <MdEditSquare />
+        </span>
+        <span>Previous</span>
       </button>
     </form>
   );
