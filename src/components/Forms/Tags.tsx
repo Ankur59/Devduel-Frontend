@@ -5,10 +5,24 @@ import Company from "../../data/Company";
 
 import Collapsible from "react-collapsible";
 import type { commonPropsWithKey } from "./Basic";
+import { MdEditSquare } from "react-icons/md";
 
-const Tags = ({ setData, setter, setKey }: commonPropsWithKey) => {
-  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
-  const [selectedCompanies, setSelectedCompanies] = useState<string[]>([]);
+interface tagsProps {
+  companyTags: string[];
+  topics: string[];
+}
+const Tags = <T extends tagsProps>({
+  setData,
+  setter,
+  setKey,
+  data,
+}: commonPropsWithKey<T>) => {
+  const [selectedTopics, setSelectedTopics] = useState<string[]>(
+    data.topics || []
+  );
+  const [selectedCompanies, setSelectedCompanies] = useState<string[]>(
+    data.companyTags || []
+  );
   const [topicsOpen, setTopicsOpen] = useState(true);
   const [companyIsOpen, setCompanyIsOpen] = useState(true);
 
@@ -21,6 +35,12 @@ const Tags = ({ setData, setter, setKey }: commonPropsWithKey) => {
     setter("Preview");
     setKey(7);
   };
+
+  const handlePrevious = (stepName: string, keyName: number) => {
+    setter(stepName);
+    setKey(keyName);
+  };
+
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">
       <div className="flex flex-col gap-6 w-[700px] border border-[#373737] rounded-2xl px-6 py-8 bg-[#282828] text-white">
@@ -86,6 +106,15 @@ const Tags = ({ setData, setter, setKey }: commonPropsWithKey) => {
           className="bg-green-600 py-2 rounded-md font-semibold transition"
         >
           Next
+        </button>
+        <button
+          className="bg-blue-600 py-2 cursor-pointer rounded-md font-semibold flex  items-center gap-2 justify-center transition"
+          onClick={() => handlePrevious("Private Testcase", 5)}
+        >
+          <span>
+            <MdEditSquare />
+          </span>
+          <span>Previous</span>
         </button>
       </div>
     </div>

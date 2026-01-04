@@ -187,7 +187,12 @@ const AddForm = () => {
         />
       )}
       {getValue === "Tags" && (
-        <Tags setData={setData} setter={setValue} setKey={setKey} />
+        <Tags
+          setData={setData}
+          setter={setValue}
+          setKey={setKey}
+          data={{ topics: data.topics, companyTags: data.companyTags }}
+        />
       )}
 
       {getValue === "Preview" ? (

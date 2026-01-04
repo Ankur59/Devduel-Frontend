@@ -9,6 +9,7 @@ const PrivateTest = ({
   setter,
   params,
   setKey,
+  data,
 }: testCasePropsWithKeys) => {
   const handleNewCase = () => {
     setFieldValue("privateTestCase", [
@@ -65,18 +66,21 @@ const PrivateTest = ({
   const { values, setFieldValue, handleSubmit, touched, errors, handleBlur } =
     useFormik({
       initialValues: {
-        privateTestCase: [
-          {
-            id: Date.now(),
-            params: params.map((item) => ({
-              id: Date.now() + Math.random(),
-              param: item.name,
-              type: item.type,
-              value: "",
-            })),
-            output: "",
-          },
-        ],
+        privateTestCase:
+          data.length > 0
+            ? data
+            : [
+                {
+                  id: Date.now(),
+                  params: params.map((item) => ({
+                    id: Date.now() + Math.random(),
+                    param: item.name,
+                    type: item.type,
+                    value: "",
+                  })),
+                  output: "",
+                },
+              ],
       },
       validationSchema: privateTestCaseSchema,
       onSubmit: (values) => {
