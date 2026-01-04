@@ -20,7 +20,29 @@ const AddForm = () => {
     title: "",
     description: "",
     difficulty: "",
-    Templates: [],
+    Templates: [
+      // Don't change the order of this objects
+      {
+        id: "java",
+        label: "Java (OpenJDK 13.0.1)",
+        judge0Id: 62,
+        boilerPlate: "",
+      },
+      {
+        id: "python",
+        label: "Python 3",
+        //  extension: python(),
+        judge0Id: 71,
+        boilerPlate: "",
+      },
+      {
+        id: "javascript",
+        label: "JavaScript (Node.js)",
+        // extension: javascript({ jsx: true }),
+        judge0Id: 63,
+        boilerPlate: "",
+      },
+    ],
     publicTestCase: [],
     privateTestCase: [],
     companyTags: [],
@@ -33,7 +55,7 @@ const AddForm = () => {
 
   const [loading, setLoading] = useState(false);
 
-  const [getValue, setValue] = useState<string>("MetaData");
+  const [getValue, setValue] = useState<string>("Basic");
   const [key, setKey] = useState<number>(0);
   const handleSubmit = async () => {
     setLoading(true);
@@ -81,7 +103,7 @@ const AddForm = () => {
         setValue={setValue}
         currentKey={key}
       />
-      {getValue === "Preview" ? (
+      {/* {getValue === "Preview" ? (
         !data.publicTestCase?.length ||
         !data.Templates?.length ||
         !data.description ? (
@@ -99,14 +121,32 @@ const AddForm = () => {
             </button>
           </div>
         )
-      ) : null}
+      ) : null} */}
 
       {getValue === "Basic" && (
-        <Basic setData={setData} setter={setValue} setKey={setKey} />
+        <Basic
+          setData={setData}
+          setter={setValue}
+          setKey={setKey}
+          data={{
+            title: data.title,
+            description: data.description,
+            difficulty: data.difficulty,
+          }}
+        />
       )}
 
       {getValue === "Code Template" && (
-        <Template setData={setData} setter={setValue} setKey={setKey} />
+        <Template
+          setData={setData}
+          setter={setValue}
+          setKey={setKey}
+          data={{
+            javaCode: data.Templates[0].boilerPlate,
+            pythonCode: data.Templates[1].boilerPlate,
+            jsCode: data.Templates[2].boilerPlate,
+          }}
+        />
       )}
       {getValue === "Solution" && (
         <Solution setData={setData} setter={setValue} setKey={setKey} />

@@ -4,7 +4,7 @@ export const BasicInfoSchema = Yup.object({
   title: Yup.string()
     .trim()
     .required("Title is required")
-    .max(30, "Title cannot exceed 30 characters"),
+    .max(150, "Title cannot exceed 30 characters"),
 
   description: Yup.string().test(
     "not-empty",

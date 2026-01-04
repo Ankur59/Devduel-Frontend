@@ -10,8 +10,22 @@ import JavaLogo from "../icons/java";
 import type { commonPropsWithKey } from "./Basic";
 import { useFormik } from "formik";
 import { solutionSchema } from "./validation/Solution";
-
-const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
+import { MdEditSquare } from "react-icons/md";
+interface solutionProps {
+  jsSolution: string;
+  pySolution: string;
+  javaSolutions: string;
+}
+const Solution = <T extends solutionProps>({
+  setData,
+  setter,
+  setKey,
+  data,
+}: commonPropsWithKey<T>) => {
+  const handlePrevious = (stepName: string, keyName: number) => {
+    setter(stepName);
+    setKey(keyName);
+  };
   const {
     values,
     handleChange,
@@ -21,9 +35,9 @@ const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
     errors,
   } = useFormik({
     initialValues: {
-      jsSolution: "",
-      pySolution: "",
-      javaSolution: "",
+      jsSolution: data.jsSolution || "",
+      pySolution: data.pySolution || "",
+      javaSolution: data.javaSolutions || "",
     },
     onSubmit: () => {
       setData((prev) => ({
@@ -135,6 +149,16 @@ const Solution = ({ setData, setter, setKey }: commonPropsWithKey) => {
           className="bg-green-600 py-2 rounded-md font-semibold transition"
         >
           Next
+        </button>
+        <button
+          // type="submit"
+          className="bg-blue-600 py-2 cursor-pointer rounded-md font-semibold flex  items-center gap-2 justify-center transition"
+          onClick={() => handlePrevious("Basic", 0)}
+        >
+          <span>
+            <MdEditSquare />
+          </span>
+          <span>Previous</span>
         </button>
       </form>
     </div>

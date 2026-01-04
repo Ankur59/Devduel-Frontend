@@ -1,4 +1,4 @@
-import React, {type SetStateAction } from "react";
+import React, { type SetStateAction } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { Dropdown } from "primereact/dropdown";
@@ -6,12 +6,23 @@ import type { commonProps } from "../../types/questionFormInterface";
 import { useFormik } from "formik";
 import { BasicInfoSchema } from "./validation/Basic";
 
-export type commonPropsWithKey = commonProps & {
+interface basicData {
+  title: string;
+  description: string;
+  difficulty: string;
+}
+
+export type commonPropsWithKey<T> = commonProps & {
   setKey: React.Dispatch<SetStateAction<number>>;
+  data: T;
 };
 
-const Basic = ({ setData, setter, setKey }: commonPropsWithKey) => {
-
+const Basic = <T extends basicData>({
+  setData,
+  setter,
+  setKey,
+  data,
+}: commonPropsWithKey<T>) => {
   const difficultyOptions = [
     { label: "Easy", value: "Easy" },
     { label: "Medium", value: "Medium" },
@@ -58,9 +69,9 @@ const Basic = ({ setData, setter, setKey }: commonPropsWithKey) => {
     errors,
   } = useFormik({
     initialValues: {
-      title: "",
-      description: "",
-      difficulty: "",
+      title: data.title || "",
+      description: data.description || "",
+      difficulty: data.difficulty || "",
     },
     validationSchema: BasicInfoSchema,
     onSubmit: (values) => {

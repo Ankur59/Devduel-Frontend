@@ -11,8 +11,21 @@ import PythonLogo from "../icons/python";
 import type { commonPropsWithKey } from "./Basic";
 import { useFormik } from "formik";
 import { templateSchema } from "./validation/Template";
+import { MdEditSquare } from "react-icons/md";
 
-const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
+interface codeData {
+  javaCode: string;
+  pythonCode: string;
+  jsCode: string;
+}
+
+const Template = <T extends codeData>({
+  setData,
+  setter,
+  setKey,
+  data,
+}: commonPropsWithKey<T>) => {
+  //
 
   const handleStructure = (
     jsCode: string,
@@ -42,6 +55,11 @@ const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
     return { js, python, java };
   };
 
+  const handlePrevious = (stepName: string, keyName: number) => {
+    setter(stepName);
+    setKey(keyName);
+  };
+
   // const handleSubmit = (e: React.FormEvent) => {
   //   e.preventDefault();
   //   setData((prev) => ({
@@ -61,9 +79,9 @@ const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
     errors,
   } = useFormik({
     initialValues: {
-      jsCode: "",
-      pyCode: "",
-      javaCode: "",
+      jsCode: data.jsCode || "",
+      pyCode: data.pythonCode || "",
+      javaCode: data.javaCode || "",
     },
     onSubmit: () => {
       const { js, python, java } = handleStructure(
@@ -169,14 +187,23 @@ const Template = ({ setData, setter, setKey }: commonPropsWithKey) => {
         {/* Submit */}
         <button
           type="submit"
-          className="bg-green-600 py-2 rounded-md font-semibold transition"
+          className="bg-green-600 py-2 rounded-md cursor-pointer font-semibold transition"
           // onClick={() => console.log(values)}
         >
           Next
+        </button>
+        <button
+          // type="submit"
+          className="bg-blue-600 py-2 cursor-pointer rounded-md font-semibold flex  items-center gap-2 justify-center transition"
+          onClick={() => handlePrevious("Basic", 0)}
+        >
+          <span>
+            <MdEditSquare />
+          </span>
+          <span>Previous</span>
         </button>
       </form>
     </div>
   );
 };
-
 export default Template;
