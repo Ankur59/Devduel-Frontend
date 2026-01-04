@@ -174,6 +174,7 @@ const AddForm = () => {
           setter={setValue}
           params={data.params}
           setKey={setKey}
+          data={data.publicTestCase}
         />
       )}
       {getValue === "Private Testcase" && (
@@ -182,6 +183,7 @@ const AddForm = () => {
           setter={setValue}
           params={data.params}
           setKey={setKey}
+          data={data.privateTestCase}
         />
       )}
       {getValue === "Tags" && (

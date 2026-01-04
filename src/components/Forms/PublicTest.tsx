@@ -1,5 +1,5 @@
 import React, { type SetStateAction } from "react";
-import { MdClose } from "react-icons/md";
+import { MdClose, MdEditSquare } from "react-icons/md";
 import { FaRegPlusSquare } from "react-icons/fa";
 import type { finalData } from "../../types/questionFormInterface";
 import { useFormik } from "formik";
@@ -16,27 +16,30 @@ interface TestCaseProps {
   params: paramProps[];
 }
 
-// interface ParamField {
-//   id: number;
-//   param: string;
-//   type: string;
-//   value: string;
-// }
+interface ParamField {
+  id: number;
+  param: string;
+  type: string;
+  value: string;
+}
 
-// interface TestCase {
-//   id: number;
-//   params: ParamField[];
-//   output: string;
-// }
+// Both public and private testcase share same structure so this is single interface for them this is not AI generated comment :-(
+interface TestCase {
+  id: number;
+  params: ParamField[];
+  output: string;
+}
 
 export type testCasePropsWithKeys = TestCaseProps & {
   setKey: React.Dispatch<SetStateAction<number>>;
+  data: TestCase[];
 };
 const PublicTest = ({
   setData,
   setter,
   params,
   setKey,
+  data,
 }: testCasePropsWithKeys) => {
   // const [publicTestCase, setPublicTestCase] = useState<TestCase[]>([
   //   {
@@ -50,7 +53,6 @@ const PublicTest = ({
   //     output: "",
   //   },
   // ]);
-
 
   const handleNewCase = () => {
     setFieldValue("publicTestCase", [
@@ -107,18 +109,21 @@ const PublicTest = ({
   const { values, setFieldValue, handleSubmit, touched, handleBlur, errors } =
     useFormik({
       initialValues: {
-        publicTestCase: [
-          {
-            id: Date.now(),
-            params: params.map((item) => ({
-              id: Date.now() + Math.random(),
-              param: item.name,
-              type: item.type,
-              value: "",
-            })),
-            output: "",
-          },
-        ],
+        publicTestCase:
+          data.length > 0
+            ? data
+            : [
+                {
+                  id: Date.now(),
+                  params: params.map((item) => ({
+                    id: Date.now() + Math.random(),
+                    param: item.name,
+                    type: item.type,
+                    value: "",
+                  })),
+                  output: "",
+                },
+              ],
       },
       validationSchema: publicTestCaseSchema,
       onSubmit: (values) => {
@@ -131,7 +136,10 @@ const PublicTest = ({
         setKey(5);
       },
     });
-
+  const handlePrevious = (stepName: string, keyName: number) => {
+    setter(stepName);
+    setKey(keyName);
+  };
   return (
     <form
       onSubmit={handleSubmit}
@@ -231,6 +239,15 @@ const PublicTest = ({
         // }}
       >
         Next
+      </button>
+      <button
+        className="bg-blue-600 py-2 cursor-pointer rounded-md font-semibold flex  items-center gap-2 justify-center transition"
+        onClick={() => handlePrevious("MetaData", 3)}
+      >
+        <span>
+          <MdEditSquare />
+        </span>
+        <span>Previous</span>
       </button>
     </form>
   );

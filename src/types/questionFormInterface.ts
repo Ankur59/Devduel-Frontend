@@ -8,8 +8,8 @@ interface publicParams {
 }
 interface privateParams {
   id: number;
-  type: string;
   param: string;
+  type: string;
   value: string;
 }
 

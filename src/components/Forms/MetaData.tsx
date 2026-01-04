@@ -2,6 +2,7 @@ import { useFormik } from "formik";
 import type { commonPropsWithKey } from "./Basic";
 import { metaDataSchema } from "./validation/MetaData";
 import type { params } from "@/types/questionFormInterface";
+import { MdEditSquare } from "react-icons/md";
 
 interface metaData {
   functionName: string;
@@ -59,6 +60,10 @@ const MetaData = <T extends metaData>({
     );
   };
 
+  const handlePrevious = (stepName: string, keyName: number) => {
+    setter(stepName);
+    setKey(keyName);
+  };
   const handleParamChange = (
     index: number,
     field: "name" | "type",
@@ -180,6 +185,16 @@ const MetaData = <T extends metaData>({
           className="bg-green-600 py-2 rounded-md font-semibold transition hover:bg-green-700"
         >
           Next
+        </button>
+
+        <button
+          className="bg-blue-600 py-2 cursor-pointer rounded-md font-semibold flex  items-center gap-2 justify-center transition"
+          onClick={() => handlePrevious("Solution", 2)}
+        >
+          <span>
+            <MdEditSquare />
+          </span>
+          <span>Previous</span>
         </button>
       </form>
     </div>
