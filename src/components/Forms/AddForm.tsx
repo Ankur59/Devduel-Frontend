@@ -87,7 +87,7 @@ const AddForm = () => {
   };
 
   return (
-    <div className="w-[calc(100vw-20px)] flex items-center justify-center flex-col gap-1 ">
+    <div className="w-[calc(100vw-20px)] flex    items-center justify-center flex-col gap-1 ">
       {loading && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-md z-50">
           <div className="p-6 rounded-2xl bg-white/10 border border-white/20 shadow-lg">
@@ -203,7 +203,9 @@ const AddForm = () => {
             Not Enough Data
           </div>
         ) : (
-          <Preview getter={data} />
+          <div className="h-full w-full flex text-white bg-red-600 backdrop-blur-sm items-center justify-center">
+            <Preview getter={data} />
+          </div>
         )
       ) : null}
     </div>

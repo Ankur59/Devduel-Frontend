@@ -1,4 +1,3 @@
-import ComponentC from "../ComponentC";
 import Split from "react-split";
 import ComponentB from "../ComponentB";
 import { useState } from "react";
@@ -36,9 +35,9 @@ const Preview = ({ getter }: PreviewProps) => {
   const [section] = useState("Testcase");
 
   return (
-    <div className="h-screen w-screen  p-2 overflow-y-hidden bg-[black]">
+    <div className="h-full w-full  p-2 px-4 overflow-y-hidden bg-[#1A1A1A]">
       {/* <NavBar /> */}
-      <Split
+      {/* <Split
         direction="vertical"
         sizes={[70, 30]}
         minSize={10}
@@ -50,38 +49,38 @@ const Preview = ({ getter }: PreviewProps) => {
         gutterSize={8}
         cursor="row-resize"
         className="flex flex-col h-full"
+      > */}
+      {/* TOP: horizontal split */}
+      <Split
+        direction="horizontal"
+        sizes={[35, 35]}
+        minSize={20}
+        gutterSize={8}
+        gutter={(_, direction) => {
+          const el = document.createElement("div");
+          el.className = `my-gutter ${direction}`;
+          return el;
+        }}
+        cursor="col-resize"
+        className="flex h-full rounded-3xl"
       >
-        {/* TOP: horizontal split */}
-        <Split
-          direction="horizontal"
-          sizes={[50, 50]}
-          minSize={100}
-          gutterSize={8}
-          gutter={(_, direction) => {
-            const el = document.createElement("div");
-            el.className = `my-gutter ${direction}`;
-            return el;
-          }}
-          cursor="col-resize"
-          className="flex h-full rounded-3xl"
-        >
-          <PreviewA
-            data={getter.description}
-            solutions={getter.solutions}
-            basicInfo={basicInfo}
-          />
-          <ComponentB
-            preview={true}
-            data={getter.Templates}
-            setCodeData={setCodeData}
-            options={options}
-            setoptions={setOptions}
-          />
-        </Split>
-
-        {/* BOTTOM panel */}
-        <ComponentC testCase={getter.publicTestCase} section={section} />
+        <PreviewA
+          data={getter.description}
+          solutions={getter.solutions}
+          basicInfo={basicInfo}
+        />
+        <ComponentB
+          preview={true}
+          data={getter.Templates}
+          setCodeData={setCodeData}
+          options={options}
+          setoptions={setOptions}
+        />
       </Split>
+
+      {/* BOTTOM panel */}
+      {/* <ComponentC testCase={getter.publicTestCase} section={section} /> */}
+      {/* </Split> */}
     </div>
   );
 };

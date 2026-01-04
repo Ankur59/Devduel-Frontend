@@ -51,7 +51,7 @@ export default function EditorWithStats({
 
   return (
     <div className="h-full w-full flex flex-col rounded-3xl  bg-[#1e1e1e] border border-gray-500">
-      <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
+      <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center  bg-[#333333]">
         <div className="flex justify-between items-center gap-2">
           <IoCodeSlash color="#60B229" size={23} />
           <p className=" text-xl">Code</p>
