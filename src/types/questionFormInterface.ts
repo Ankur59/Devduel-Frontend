@@ -68,4 +68,5 @@ export type {
   privateTestCase,
   commonProps,
   codeTemplate,
+  params,
 };

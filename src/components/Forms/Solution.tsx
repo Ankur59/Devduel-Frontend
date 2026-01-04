@@ -12,9 +12,9 @@ import { useFormik } from "formik";
 import { solutionSchema } from "./validation/Solution";
 import { MdEditSquare } from "react-icons/md";
 interface solutionProps {
-  jsSolution: string;
-  pySolution: string;
-  javaSolutions: string;
+  javascript: string;
+  python: string;
+  java: string;
 }
 const Solution = <T extends solutionProps>({
   setData,
@@ -35,9 +35,9 @@ const Solution = <T extends solutionProps>({
     errors,
   } = useFormik({
     initialValues: {
-      jsSolution: data.jsSolution || "",
-      pySolution: data.pySolution || "",
-      javaSolution: data.javaSolutions || "",
+      jsSolution: data.javascript || "",
+      pySolution: data.python || "",
+      javaSolution: data.java || "",
     },
     onSubmit: () => {
       setData((prev) => ({
@@ -153,7 +153,7 @@ const Solution = <T extends solutionProps>({
         <button
           // type="submit"
           className="bg-blue-600 py-2 cursor-pointer rounded-md font-semibold flex  items-center gap-2 justify-center transition"
-          onClick={() => handlePrevious("Basic", 0)}
+          onClick={() => handlePrevious("Code Template", 1)}
         >
           <span>
             <MdEditSquare />

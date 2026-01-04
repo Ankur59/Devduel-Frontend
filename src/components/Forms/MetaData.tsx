@@ -1,6 +1,13 @@
 import { useFormik } from "formik";
 import type { commonPropsWithKey } from "./Basic";
 import { metaDataSchema } from "./validation/MetaData";
+import type { params } from "@/types/questionFormInterface";
+
+interface metaData {
+  functionName: string;
+  params: params[];
+  executionTime: number;
+}
 
 const dataTypes = [
   "number",
@@ -13,13 +20,18 @@ const dataTypes = [
   "TreeNode",
 ];
 
-const MetaData = ({ setData, setter, setKey }: commonPropsWithKey) => {
+const MetaData = <T extends metaData>({
+  setData,
+  setter,
+  setKey,
+  data,
+}: commonPropsWithKey<T>) => {
   const { values, handleChange, handleSubmit, setFieldValue, touched, errors } =
     useFormik({
       initialValues: {
-        functionName: "",
-        params: [{ name: "", type: "number" }],
-        executionTime: 5,
+        functionName: data.functionName || "",
+        params: data.params || [{ name: "", type: "number" }],
+        executionTime: data.executionTime || 5,
       },
       validationSchema: metaDataSchema,
       onSubmit: () => {
@@ -56,8 +68,6 @@ const MetaData = ({ setData, setter, setKey }: commonPropsWithKey) => {
     updatedParams[index][field] = value;
     setFieldValue("params", updatedParams);
   };
-
- 
 
   return (
     <div className="h-full w-full flex items-center justify-center px-5 py-7">

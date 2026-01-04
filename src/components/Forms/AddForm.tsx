@@ -49,7 +49,7 @@ const AddForm = () => {
     topics: [],
     solutions: { java: "", python: "", javascript: "" },
     functionName: "",
-    params: [],
+    params: [{ name: "", type: "number" }],
     executionTime: 0,
   });
 
@@ -149,10 +149,24 @@ const AddForm = () => {
         />
       )}
       {getValue === "Solution" && (
-        <Solution setData={setData} setter={setValue} setKey={setKey} />
+        <Solution
+          setData={setData}
+          setter={setValue}
+          setKey={setKey}
+          data={data.solutions}
+        />
       )}
       {getValue === "MetaData" && (
-        <MetaData setData={setData} setter={setValue} setKey={setKey} />
+        <MetaData
+          setData={setData}
+          setter={setValue}
+          setKey={setKey}
+          data={{
+            functionName: data.functionName,
+            params: data.params,
+            executionTime: data.executionTime,
+          }}
+        />
       )}
       {getValue === "Public Testcase" && (
         <PublicTest

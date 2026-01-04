@@ -193,7 +193,6 @@ const Template = <T extends codeData>({
           Next
         </button>
         <button
-          // type="submit"
           className="bg-blue-600 py-2 cursor-pointer rounded-md font-semibold flex  items-center gap-2 justify-center transition"
           onClick={() => handlePrevious("Basic", 0)}
         >
