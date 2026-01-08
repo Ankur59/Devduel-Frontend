@@ -22,9 +22,9 @@ import { type listData, type Submission } from "./Common/Sections";
 import useProfileQuery from "@/hooks/queries/useProfileQuery";
 
 const Profile = () => {
-  const [years] = useState([{ year: 2025 }, { year: 1978 }]);
+  const [years] = useState([{ year: 2026 }, { year: 2025 }, { year: 2024 }]);
 
-  const [selectedYear, setSelectedYear] = useState({ year: 2025 });
+  const [selectedYear, setSelectedYear] = useState({ year: 2026 });
 
   const [fullActivity, setFullactivity] = useState<activityProps[]>([]);
 
