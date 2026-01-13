@@ -27,6 +27,7 @@ const UnderConstruction = lazy(
   () => import("./components/Construction/Construction")
 );
 import ReactGA from "react-ga4";
+import ResendVerificationEmail from "./pages/ResenVerificationMail.tsx";
 
 const AdminLogin = lazy(() => import("./pages/Admin/public/AdminLogin"));
 const Test = lazy(() => import("./pages/Admin/private/Test"));
@@ -82,6 +83,10 @@ function App() {
               <Route
                 path="/login/forgot-password"
                 element={<ForgotPassword />}
+              />
+              <Route
+                path="/resendVerification"
+                element={<ResendVerificationEmail />}
               />
               <Route path="/admin/login" element={<AdminLogin />} />
               {/* Public routes ends */}

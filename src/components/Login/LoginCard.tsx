@@ -98,10 +98,6 @@ const LoginCard = () => {
               headers: { "Content-Type": "application/json" },
             }
           );
-          // const data = response.data.data.userInfo;
-          // console.log(data);
-          // console.log("profile data", response.data.data.profileData);
-          // console.log("metaData", response.data.data.metaData);
           dispatch(addProfileData(response.data.data.profileData));
           dispatch(addMetaData(response.data.data.metaData));
           setAuth({
@@ -197,7 +193,7 @@ const LoginCard = () => {
             disabled={loading}
             className={`w-full py-1 ${
               loading ? "bg-gray-600 cursor-not-allowed opacity-50" : "bg-white"
-            } bg-white text-black font-medium rounded cursor-pointer`}
+            } bg-white text-black  rounded cursor-pointer font-bold`}
           >
             Submit
           </button>
@@ -205,14 +201,23 @@ const LoginCard = () => {
         <button
           type="button"
           onClick={() => googleLogin()}
-          className="flex gap-2 cursor-pointer"
+          className="flex gap-2 cursor-pointer bg-white w-full py-1 rounded items-center justify-center "
         >
           <img src={googlesvg} height={20} width={20} />
-          <span className="text-white">Login with Google</span>
+          <span className="text-black font-bold">Login with Google</span>
         </button>
         <button onClick={() => navigate("/register")} className="text-white">
           Register
         </button>
+        <div className="flex gap-2">
+          <span>Missed Verification Mail?</span>
+          <button
+            onClick={() => navigate("/resendVerification")}
+            className="cursor-pointer text-blue-500 font-bold"
+          >
+            Resend
+          </button>
+        </div>
       </form>
     </>
   );
