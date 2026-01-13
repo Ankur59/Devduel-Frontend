@@ -17,7 +17,7 @@ const VerifyEmail = () => {
     const verifyEmail = async () => {
       try {
         const res = await axios.post(
-          `http://localhost:8000/api/v1/users/verify-user/${token}`
+          `${process.env.VITE_BACKEND_URL}/v1/users/verify-user/${token}`
         );
 
         setError("");
