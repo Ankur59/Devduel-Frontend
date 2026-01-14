@@ -13,7 +13,7 @@ const Social = ({ data }: socialProps) => {
       <div>Socials</div>
       {data.map((item, idx) => (
         <div
-          className={`flex gap-4 ${item.name !== "Not Provided"?"cursor-pointer":"cursor-not-allowed"}`}
+          className={`flex gap-4 truncate ${item.name !== "Not Provided"?"cursor-pointer":"cursor-not-allowed"}`}
           key={idx}
           onClick={() =>
             item.name != "Not Provided" && window.open(item.name, "_blank")

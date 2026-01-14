@@ -28,6 +28,7 @@ const UnderConstruction = lazy(
 );
 import ReactGA from "react-ga4";
 import ResendVerificationEmail from "./pages/ResenVerificationMail.tsx";
+import LoadingScreen from "./components/Loading/index.tsx";
 
 const AdminLogin = lazy(() => import("./pages/Admin/public/AdminLogin"));
 const Test = lazy(() => import("./pages/Admin/private/Test"));
@@ -46,7 +47,7 @@ function App() {
   }, [location]);
   return (
     <>
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<LoadingScreen loading={true} />}>
         <Routes>
           {/*  */}
           {/* This checks if the auth has some value or not if not then ask the backend for new values with refresh token this comment is not written by AI*/}

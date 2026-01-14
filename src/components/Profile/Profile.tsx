@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import ProfileCard from "./Common/ProfileCard";
 import StatsCard from "./Common/StatsCard";
 import { FaEye, FaGithub, FaLinkedin } from "react-icons/fa";
@@ -8,13 +9,11 @@ import { TiStarFullOutline } from "react-icons/ti";
 
 import Calender from "./Common/ActivityCalender";
 import Languages from "./Common/Languages";
-
-import RadialBar from "../Charts/RadialBar/RadialBar";
+const RadialBar = lazy(() => import("../Charts/RadialBar/RadialBar"));
 import Section from "./Common/Sections";
 import Skills from "./Common/Skills";
 import useAxiosPrivate from "../../hooks/useAxiosPrivate";
 import LoadingScreen from "../Loading";
-import { useEffect, useState, type ReactNode } from "react";
 import Social from "./Common/Social";
 import { BsTwitterX } from "react-icons/bs";
 import { type activityProps } from "./Common/ActivityCalender";
@@ -146,7 +145,9 @@ const Profile = () => {
       </div>
       {/* Container for the second ProfileCard */}
       <div className="bg-background rounded-2xl p-2  flex-wrap space-y-5 overflow-x-hidden max-h-fit ">
-        <RadialBar data={chartData} />
+        <Suspense fallback={<div>Loading...</div>}>
+          <RadialBar data={chartData} />
+        </Suspense>
 
         <Calender
           year={years}
