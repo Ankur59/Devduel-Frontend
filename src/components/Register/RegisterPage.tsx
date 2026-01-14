@@ -1,15 +1,11 @@
-import login from "../../assets/login.jpg";
+import Spline from "@splinetool/react-spline";
 import RegisterCard from "./RegisterCard";
 
 const RegisterPage = () => {
   return (
     <div className="h-full w-full bg-black md:grid grid-cols-1 md:grid-cols-2   items-center justify-center">
-      <div className="bg-black-800 w-[95%] items-center  h-full hidden justify-self-start justify-center md:block mx-4 my-4">
-        <img
-          src={login}
-          alt="Some image"
-          className="h-[95%] w-[95%] object-cover rounded-2xl my-3"
-        />
+      <div className="bg-black-800 items-center w-[88%] h-[90%]  hidden justify-self-start justify-center md:block mx-4 my-4">
+        <Spline scene="https://prod.spline.design/PWdUqENoClewWotM/scene.splinecode" />
       </div>
 
       <div className=" flex h-full w-full items-center justify-center">

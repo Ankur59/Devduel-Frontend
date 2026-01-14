@@ -1,5 +1,5 @@
 import { useFormik } from "formik";
-import { registrationSchema } from "../../validations/Register"; // make sure you have this schema
+import { registrationSchema } from "../../validations/Register"; 
 import { useRef, useState } from "react";
 import { axiosPrivate } from "../../api/axios";
 import { useNavigate } from "react-router-dom";
@@ -8,12 +8,12 @@ import { PuffLoader } from "react-spinners";
 import { AxiosError } from "axios";
 import { IoIosWarning } from "react-icons/io";
 import { IoIosCheckmarkCircle } from "react-icons/io";
-// NEW/CHANGED: Import Spinner for inline display
+
 import { ImSpinner2 } from "react-icons/im";
 
 const RegistrationCard = () => {
   const [loading, setLoading] = useState(false); // FOR FORM SUBMISSION ONLY
-  const [isUsernameChecking, setIsUsernameChecking] = useState(false); // NEW/CHANGED: Dedicated state for debounce loading
+  const [isUsernameChecking, setIsUsernameChecking] = useState(false);
   const [isUnique, setIsUnique] = useState<boolean | null>(null);
   const navigate = useNavigate();
   const timerIdRef = useRef<number | null>(null);
@@ -24,13 +24,13 @@ const RegistrationCard = () => {
   ) => {
     return function (...args: Parameters<typeof fn>): void {
       if (timerIdRef.current) {
-      clearTimeout(timerIdRef.current);
+        clearTimeout(timerIdRef.current);
       }
       setIsUsernameChecking(true);
       setIsUnique(null);
 
       const newTimerId = window.setTimeout(() => {
-      fn(...args);
+        fn(...args);
       }, time);
       timerIdRef.current = newTimerId;
     };
@@ -51,11 +51,11 @@ const RegistrationCard = () => {
       });
       setIsUnique(response.data.isUnique);
 
-      if (response.data.isUnique === false) {
-        toast.error(`username-${name} is already taken`);
-      } else if (response.data.isUnique === true) {
-        toast.success(`${name} can be used as username`);
-      }
+      // if (response.data.isUnique === false) {
+      //   toast.error(`username-${name} is already taken`);
+      // } else if (response.data.isUnique === true) {
+      //   toast.success(`${name} can be used as username`);
+      // }
     } catch (err) {
       if (err instanceof AxiosError) {
         toast.error("Username check failed due to a network error.");
@@ -113,7 +113,7 @@ const RegistrationCard = () => {
         </p>
       </div>
 
-      <div className="mb-3 flex flex-col gap-4">
+      <div className="mb-3 flex flex-col px-2 justify-center gap-4">
         <div className="flex gap-6">
           <div>
             <label className="block font-medium text-sm mb-1">
@@ -256,16 +256,25 @@ const RegistrationCard = () => {
           className={`w-full py-1 text-black font-medium rounded flex items-center justify-center transition-opacity duration-200
     ${
       loading || isUsernameChecking || isUnique !== true
-        ? "bg-gray-600 cursor-not-allowed opacity-50" // Faded/Disabled styles
-        : "bg-white cursor-pointer opacity-100 hover:bg-gray-200" // Enabled styles
+        ? "bg-gray-600 cursor-not-allowed opacity-50" 
+        : "bg-white cursor-pointer opacity-100 hover:bg-gray-200" 
     }`}
         >
-          {/* Content only shows PuffLoader when the main form submission is loading */}
+         
           {loading ? <PuffLoader size={33} /> : "Submit"}
         </button>
-        <div className="w-full items-center justify-center flex text-sm gap-1">
+
+        <div className="flex  items-center justify-around w-[100%]">
+          <div className="min-w-[40%] min-h-0.5 flex bg-[#3B3B3B] rounded" />
+          or
+          <div className="min-w-[40%] min-h-0.5 flex bg-[#3B3B3B] rounded" />
+        </div>
+        <div className="w-full  items-center justify-center flex text-sm gap-1">
           Already have an account?{" "}
-          <p className="cursor-pointer" onClick={() => navigate("/login")}>
+          <p
+            className="cursor-pointer text-blue-500 font-bold"
+            onClick={() => navigate("/login")}
+          >
             Login
           </p>
         </div>

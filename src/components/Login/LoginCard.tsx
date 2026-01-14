@@ -1,7 +1,7 @@
 import { useFormik } from "formik";
 import { loginSchema } from "../../validations/Login";
 import googlesvg from "../../assets/Google.svg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import useAuth from "../../hooks/useAuth";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -11,6 +11,7 @@ import { useGoogleLogin, type CodeResponse } from "@react-oauth/google";
 import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
 import { addMetaData, addProfileData } from "@/features/user/userSlice";
+import { PuffLoader } from "react-spinners";
 
 interface errorProps {
   message?: string;
@@ -77,50 +78,59 @@ const LoginCard = () => {
 
   const from = location.state?.from?.pathname || "/dashboard";
 
-  const { values, handleChange, handleSubmit, handleBlur, touched, errors } =
-    useFormik({
-      initialValues: {
-        email: "",
-        password: "",
-      },
-      onSubmit: async (values) => {
-        setError({});
-        try {
-          setLoading(true);
-          const response = await axios.post(
-            "/users/login",
-            {
-              email: values.email.trim(),
-              password: values.password.trim(),
-            },
-            {
-              withCredentials: true,
-              headers: { "Content-Type": "application/json" },
-            }
-          );
-          dispatch(addProfileData(response.data.data.profileData));
-          dispatch(addMetaData(response.data.data.metaData));
-          setAuth({
-            // /
-            accessToken: response.data.data.AccessToken,
-            roleCode: response.data.data.Code,
-          });
-
-          navigate(from, { replace: true });
-        } catch (error) {
-          if (error instanceof AxiosError) {
-            console.log("see this", error);
-            setError(
-              error.response?.data || { message: "Something went wrong" }
-            );
+  const {
+    values,
+    handleChange,
+    handleSubmit,
+    handleBlur,
+    isValid,
+    touched,
+    errors,
+  } = useFormik({
+    initialValues: {
+      email: "",
+      password: "",
+    },
+    onSubmit: async (values) => {
+      setError({});
+      try {
+        setLoading(true);
+        const response = await axios.post(
+          "/users/login",
+          {
+            email: values.email.trim(),
+            password: values.password.trim(),
+          },
+          {
+            withCredentials: true,
+            headers: { "Content-Type": "application/json" },
           }
-        } finally {
-          setLoading(false);
+        );
+        dispatch(addProfileData(response.data.data.profileData));
+        dispatch(addMetaData(response.data.data.metaData));
+        setAuth({
+          // /
+          accessToken: response.data.data.AccessToken,
+          roleCode: response.data.data.Code,
+        });
+
+        navigate(from, { replace: true });
+      } catch (error) {
+        if (error instanceof AxiosError) {
+          console.log("see this", error);
+          setError(error.response?.data || { message: "Something went wrong" });
         }
-      },
-      validationSchema: loginSchema,
-    });
+      } finally {
+        setLoading(false);
+      }
+    },
+    validationSchema: loginSchema,
+    validateOnMount: true,
+  });
   console.log("here", error);
+  useEffect(() => {
+    console.log(errors, "adkjasd");
+  }, [errors]);
   return (
     <>
       <form
@@ -136,7 +146,7 @@ const LoginCard = () => {
           </p>
         </div>
         {error && <p className="text-red-600">{error.message}</p>}
-        <div className="mb-3 flex flex-col gap-5">
+        <div className=" flex flex-col gap-5">
           <div>
             <label className="block font-medium text-sm mb-1 text-white">
               Email:
@@ -190,23 +200,42 @@ const LoginCard = () => {
 
           <button
             type="submit"
-            disabled={loading}
-            className={`w-full py-1 ${
-              loading ? "bg-gray-600 cursor-not-allowed opacity-50" : "bg-white"
-            } bg-white text-black  rounded cursor-pointer font-bold`}
+            disabled={!isValid || loading}
+            className={`w-full py-1 rounded font-bold transition items-center justify-center flex
+            ${
+              !isValid || loading
+                ? "bg-gray-600 opacity-50 cursor-not-allowed"
+                : "bg-white text-black cursor-pointer"
+            }
+                      `}
           >
-            Submit
+            {loading ? <PuffLoader color="white" size={30} /> : "Submit"}
           </button>
+        </div>
+        <div className="flex  items-center justify-around w-[90%]">
+          <div className="min-w-[40%] min-h-0.5 flex bg-[#3B3B3B] rounded" />
+          or
+          <div className="min-w-[40%] min-h-0.5 flex bg-[#3B3B3B] rounded" />
         </div>
         <button
           type="button"
-          onClick={() => googleLogin()}
-          className="flex gap-2 cursor-pointer bg-white w-full py-1 rounded items-center justify-center "
+          disabled={loading}
+          onClick={googleLogin}
+          className={`flex gap-2 w-full py-1 rounded items-center justify-center transition
+    ${
+      loading
+        ? "bg-gray-300 opacity-60 cursor-not-allowed"
+        : "bg-white cursor-pointer"
+    }
+  `}
         >
           <img src={googlesvg} height={20} width={20} />
           <span className="text-black font-bold">Login with Google</span>
         </button>
-        <button onClick={() => navigate("/register")} className="text-white">
+        <button
+          onClick={() => navigate("/register")}
+          className="text-white cursor-pointer font-bold"
+        >
           Register
         </button>
         <div className="flex gap-2">
