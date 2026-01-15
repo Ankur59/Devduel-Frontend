@@ -42,7 +42,7 @@ const QuestionCard = ({
         id % 2 === 0 ? "bg-background" : "bg-card"
       } flex justify-between border border-[var(--border-dark)] `}
     >
-      <div className="gap-2 px-2 flex items-center">
+      <div className="gap-2 w-[70%] px-2 flex items-center">
         <div className="">
           {isSolved ? (
             <FaRegCheckCircle color="#22c55e" />
@@ -52,7 +52,7 @@ const QuestionCard = ({
         </div>
         <div className="text-foreground">{number}.</div>
         <div
-          className="max-w-[20px] sm:max-w-[80px]  lg:max-w-fit cursor-pointer text-foreground line-clamp-1"
+          className="max-w-[30px]  xs:max-w-[50%]  xs:w-[50%] lg:max-w-fit cursor-pointer text-foreground line-clamp-1"
           onClick={() => navigate(`/problem/${title}`)}
         >
           {title}

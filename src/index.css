@@ -2,6 +2,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@theme {
+  --breakpoint-xs: 360px;
+}
+
 * {
   user-select: none;
 
@@ -167,9 +171,6 @@ body {
     @apply bg-background text-foreground;
   }
 }
-
-
-
 
 @layer utilities {
   .scrollbar-simple::-webkit-scrollbar {
