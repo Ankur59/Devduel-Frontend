@@ -38,7 +38,7 @@ const QuestionCard = ({
   const navigate = useNavigate();
   return (
     <div
-      className={`w-[95%] max-h-max p-4 rounded-lg ${
+      className={`w-[95%] overflow-x-hidden max-h-max p-4 rounded-lg ${
         id % 2 === 0 ? "bg-background" : "bg-card"
       } flex justify-between border border-[var(--border-dark)] `}
     >

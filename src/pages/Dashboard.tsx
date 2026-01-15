@@ -263,7 +263,7 @@ const Dashboard = () => {
               </p>
             ) : questionData ? (
               <>
-                <div className="min-w-[95%] max-h-max p-4  bg-card flex justify-between rounded-xl border border-[var(--border-dark)] mb-2">
+                <div className="min-w-[95%] max-h-max p-2  bg-card flex justify-between rounded-xl border border-[var(--border-dark)] mb-2">
                   <div className="gap-2 px-2 flex text-foreground ">
                     <div>Chk</div>
                     <div>Id</div>
