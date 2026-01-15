@@ -195,8 +195,11 @@ const Dashboard = () => {
   };
 
   return (
-    // Parent of the page things
-    <div className="flex flex-col lg:flex-row min-h-screen  w-[calc(100vw-20px)]  bg-background pt-30  text-white items-center justify-center gap-1 [scrollbar-gutter:stable]">
+    <div
+      className="flex flex-col lg:flex-row min-h-screen  
+  max-w-[calc(100vw-20px)] bg-background pt-30 text-white
+  items-center justify-center gap-1 overflow-x-hidden"
+    >
       <ModalComp
         handleClose={handleModalClose}
         open={modalOpen}
@@ -220,30 +223,32 @@ const Dashboard = () => {
       >
         <FaPlus size={23} />
       </button>
-      <div className="min-w-[100%] lg:min-w-[70%] flex flex-col items-center justify-center min-h-[100vh] gap-5 ">
+      <div
+        className="w-full lg:w-[70%] 
+  flex flex-col items-center justify-center min-h-[100vh] gap-5"
+      >
         {/*  */}
-        <div className=" hidden w-[100%] gap-5  lg:flex flex-col  items-center justify-center "></div>
+        {/* <div className=" hidden w-[100%] gap-5  lg:flex flex-col  items-center justify-center "></div> */}
         {/*  */}
         <div className="w-[100%] gap-5 flex flex-col  items-center justify-center ">
           <div className="w-[90%]  px-4 py-2 flex flex-col gap-5"></div>
         </div>
         {/*  */}
         {/* This is the main content area that will scroll independently */}
-        <div className="flex-1 w-full flex items-center justify-center flex-col ">
-          <div className="w-[100%] flex flex-col items-center min-h-fit">
-            <div className="flex w-[95%] border-b-2 px-2 py-2 gap-5 border-b-[#2C2C2C] mb-2  overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              {filterData.map((item, idx) => (
-                <FilterButton
-                  key={idx}
-                  getter={filter}
-                  setter={setFilter}
-                  name={item.name}
-                  logo={item.logo}
-                  logocolor1={item.logocolor}
-                />
-              ))}
-            </div>
-
+        <div className=" w-full  flex items-center justify-center flex-col ">
+          <div className="flex px-3 mb-2 gap-2 overflow-x-auto w-full max-w-full">
+            {filterData.map((item, idx) => (
+              <FilterButton
+                key={idx}
+                getter={filter}
+                setter={setFilter}
+                name={item.name}
+                logo={item.logo}
+                logocolor1={item.logocolor}
+              />
+            ))}
+          </div>
+          <div className="w-[100%]  flex flex-col items-center min-h-fit">
             {loading ? (
               <div className="mt-4">
                 {" "}
@@ -287,9 +292,7 @@ const Dashboard = () => {
               <p>No data available.</p>
             )}
           </div>
-          <div className="m-5" ref={ref}>
-
-          </div>
+          <div className="m-5" ref={ref}></div>
         </div>
       </div>
       <div className="hidden lg:flex max-w-[30%] h-full self-start lg:flex-col gap-6 ">

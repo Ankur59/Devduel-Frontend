@@ -40,7 +40,7 @@ const QuestionCard = ({
     <div
       className={`w-[95%] max-h-max p-4 rounded-lg ${
         id % 2 === 0 ? "bg-background" : "bg-card"
-      } flex justify-between border border-[var(--border-dark)] mb-2`}
+      } flex justify-between border border-[var(--border-dark)] `}
     >
       <div className="gap-2 px-2 flex items-center">
         <div className="">

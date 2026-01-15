@@ -17,26 +17,27 @@ const FilterButton = ({
 }: filterButtonProps) => {
   return (
     <div
-      className={`px-5 py-2  ${
+      className={`px-2 min-w-fit py-2 truncate overflow-x-scroll${
         getter === name ? "bg-white" : "bg-card"
-      }  broder rounded-2xl flex items-center justify-center cursor-pointer select-none border border-[var(--border-dark)] `}
+      } 
+      broder rounded-2xl flex items-center justify-center cursor-pointer select-none border border-[var(--border-dark)] `}
       onClick={() => setter(name)}
     >
-      <div className="flex w-fit items-center justify-center gap-2">
+      <div className="flex  items-center justify-center gap-2">
         <div
           className={
             `
     ${getter === name ? "text-[#262626]" : ""}` // Only apply the static color class
           }
           style={{
-            color: getter !== name ? logocolor1 : undefined,
+            color: getter !== name ? logocolor1 : logocolor1,
           }}
         >
           {logo}
         </div>
         <div
           className={`
-          ${getter === name ? "text-[#252A3B]" : "text-foreground"}
+          ${getter === name ? "text-foreground" : "text-foreground"}
            flex shrink-0
           `}
         >
