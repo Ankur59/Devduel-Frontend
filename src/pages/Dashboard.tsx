@@ -237,7 +237,7 @@ const Dashboard = () => {
         {/* This is the main content area that will scroll independently */}
         <div className=" w-full  flex items-center justify-center flex-col">
           <div
-            className="flex px-2 mb-2 gap-4  overflow-x-auto w-full max-w-full  scrollbar-none
+            className="flex px-2 mb-2 gap-4  overflow-x-auto w-full max-w-[96%]  scrollbar-none
   [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] "
           >
             {filterData.map((item, idx) => (

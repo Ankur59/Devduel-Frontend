@@ -30,7 +30,8 @@ body {
   --nav-active: #fbb800;
   --card: #d1d1d1;
   --card-foreground: oklch(0.141 0.005 285.823);
-  --nest-card: #e5e6e8;
+  --mobile-nav-background: oklch(1 0 0);
+  --mobile-nav-text: oklch(0.141 0.005 285.823);
   --nav-text: oklch(0% 0 0);
   --activity-1: oklch(99.115% 0.00423 15.765);
   --activity-2: oklch(71.871% 0.00008 271.152);
@@ -82,6 +83,8 @@ body {
   --nav-bg: oklch(27.27% 0 0);
   --nav-text: oklch(78.26% 0.024 112.39);
   --nav-active: #fac800;
+  --mobile-nav-background: #272727;
+  --mobile-nav-text: #b8baa9;
   --card-foreground: oklch(0.985 0 0);
   --activity-1: oklch(36% 0 0);
   --activity-2: oklch(34.42% 0.073 156.73);

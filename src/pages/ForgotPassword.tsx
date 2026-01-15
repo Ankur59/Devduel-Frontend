@@ -28,7 +28,7 @@ const ForgotPassword = () => {
     }
   };
   return (
-    <div className="w-screen h-screen items-center justify-center flex">
+    <div className="w-screen h-screen items-center bg-black text-white justify-center flex">
       <LoadingScreen loading={loading} />
       <form onSubmit={handleSubmit}>
         <div className="flex flex-col gap-6">

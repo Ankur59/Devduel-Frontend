@@ -58,6 +58,7 @@ const NavBar = () => {
               className="hover:cursor-pointer"
             />
           </div>
+
           <div className="hidden md:flex md:gap-10 ">
             {Links.map((item, idx) => (
               <div key={idx}>
@@ -104,7 +105,19 @@ const NavBar = () => {
               </div>
             </div>
           </div>
-          <div className="flex md:hidden">
+          <div className="flex md:hidden gap-7">
+            <div
+              onClick={() => {
+                handleTheme();
+              }}
+              className="my-auto"
+            >
+              {theme === "light" ? (
+                <Moon color="var(--foreground)" size={23} />
+              ) : (
+                <Sun color="var(--foreground)" size={25} />
+              )}
+            </div>
             <Hamburger toggled={isOpen} toggle={setOpen} size={23} />
           </div>
         </nav>
@@ -118,14 +131,14 @@ const NavBar = () => {
               transition={{ duration: 0.3, ease: "easeInOut" }}
               style={{ overflow: "hidden" }}
             >
-              <div className="flex md:hidden flex-col p-[16px]  gap-2 rounded-xl border-[#26282c] bg-[#272727] backdrop-blur-[10px] w-[calc(100%-5px)]">
+              <div className="flex md:hidden flex-col p-[16px]  gap-2 rounded-xl border-r border-l border-b border-[#26282c] bg-[var(--mobile-nav-background)] backdrop-blur-[10px] w-[calc(100%-5px)]">
                 {Links2.map((item, idx) => (
                   <NavLink
                     to={item.path}
                     key={idx}
                     className={({ isActive }) =>
                       `${
-                        isActive ? "text-yellow-400" : "text-[#B8BAA9]"
+                        isActive ? "text-yellow-400" : "text-[var(--mobile-nav-text)]"
                       }  text-xl`
                     }
                     onClick={() => setOpen(false)}
