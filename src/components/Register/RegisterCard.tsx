@@ -104,7 +104,7 @@ const RegistrationCard = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="py-5 px-2 bg-black gap-3 items-center justify-center flex flex-col rounded-2xl"
+      className="py-5 px-2 bg-black text-white gap-3 items-center justify-center flex flex-col rounded-2xl"
     >
       <div className="flex flex-col items-center justify-center text-center gap-2">
         <h1 className="text-xl font-bold">Create an Account</h1>

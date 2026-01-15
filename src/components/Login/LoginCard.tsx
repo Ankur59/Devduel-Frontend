@@ -157,7 +157,7 @@ const LoginCard = () => {
               value={values.email}
               onChange={handleChange("email")}
               onBlur={handleBlur("email")}
-              className={`px-2 py-1 md:w-80 w-70 bg-[#151515] rounded border placeholder:text-[#949494] ${
+              className={`px-2 py-1 md:w-80 w-70 bg-[#151515] text-white rounded border placeholder:text-[#949494] ${
                 touched.email && errors.email
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
@@ -185,7 +185,7 @@ const LoginCard = () => {
               value={values.password}
               onChange={handleChange("password")}
               onBlur={handleBlur}
-              className={`px-2 py-1 w-70 md:w-80 bg-[#151515] rounded border placeholder:text-[#949494] focus:outline-none ${
+              className={`px-2 py-1 w-70 md:w-80 text-white bg-[#151515] rounded border placeholder:text-[#949494] focus:outline-none ${
                 touched.password && errors.password
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
@@ -213,8 +213,8 @@ const LoginCard = () => {
           </button>
         </div>
         <div className="flex  items-center justify-around w-[90%]">
-          <div className="min-w-[40%] min-h-0.5 flex bg-[#3B3B3B] rounded" />
-          or
+          <div className="min-w-[40%] min-h-0.5 flex  bg-[#3B3B3B] rounded " />
+          <span className="text-white"> or</span>
           <div className="min-w-[40%] min-h-0.5 flex bg-[#3B3B3B] rounded" />
         </div>
         <button
@@ -239,7 +239,7 @@ const LoginCard = () => {
           Register
         </button>
         <div className="flex gap-2">
-          <span>Missed Verification Mail?</span>
+          <span className="text-white">Missed Verification Mail?</span>
           <button
             onClick={() => navigate("/resendVerification")}
             className="cursor-pointer text-blue-500 font-bold"
