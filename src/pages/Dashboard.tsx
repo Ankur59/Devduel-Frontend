@@ -197,8 +197,8 @@ const Dashboard = () => {
   return (
     <div
       className="flex flex-col lg:flex-row min-h-screen  
-  max-w-[calc(100vw-20px)] bg-background pt-30 text-white
-  items-center justify-center gap-1 overflow-x-hidden"
+  max-w-[calc(100vw-0px)] bg-background pt-30 text-white
+  items-center justify-center gap-1 overflow-x-hidden "
     >
       <ModalComp
         handleClose={handleModalClose}
@@ -235,8 +235,11 @@ const Dashboard = () => {
         </div>
         {/*  */}
         {/* This is the main content area that will scroll independently */}
-        <div className=" w-full  flex items-center justify-center flex-col ">
-          <div className="flex px-3 mb-2 gap-2 overflow-x-auto w-full max-w-full">
+        <div className=" w-full  flex items-center justify-center flex-col">
+          <div
+            className="flex px-2 mb-2 gap-4  overflow-x-auto w-full max-w-full  scrollbar-none
+  [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] "
+          >
             {filterData.map((item, idx) => (
               <FilterButton
                 key={idx}
