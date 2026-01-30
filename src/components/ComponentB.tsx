@@ -10,6 +10,7 @@ import { githubDark } from "@uiw/codemirror-theme-github";
 import type { codeDataProp } from "../pages/Split";
 import customEditorTheme from "../EditorConfig/CustomStyles";
 import type { codeTemplate } from "../types/questionFormInterface";
+import { FileCodeIcon } from "lucide-react";
 
 interface EditorProps {
   preview: boolean;
@@ -22,7 +23,9 @@ interface EditorProps {
 
 export default function EditorWithStats({
   preview,
+  // For all the options in dropdown
   data,
+  // Source of truth for the editor so
   setCodeData,
   code,
   options,
@@ -50,10 +53,10 @@ export default function EditorWithStats({
   };
 
   return (
-    <div className="h-full w-full flex flex-col rounded-3xl  bg-[#1e1e1e] border border-gray-500">
+    <div className="h-full w-full flex flex-col overflow-hidden rounded-3xl  bg-[#1e1e1e] border border-gray-500">
       <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
         <div className="flex justify-between items-center gap-2">
-          <IoCodeSlash color="#60B229" size={23} />
+          <FileCodeIcon color="#24BA67" size={23} />
           <p className=" text-xl">Code</p>
         </div>
       </div>

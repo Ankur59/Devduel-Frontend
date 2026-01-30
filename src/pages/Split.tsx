@@ -63,6 +63,7 @@ export default function SplitLayout() {
     topicsCovered: [],
     updatedAt: "",
   });
+
   const [codeTemplate, setCodeTemplate] = useState<codeTemplate>({
     id: "javascript",
     label: "loading",
@@ -154,6 +155,72 @@ export default function SplitLayout() {
     handleRequest();
   }, []);
 
+  const handlePayment = async () => {
+    try {
+      setLoading(true);
+      const response = await axiosPrivate.post("/payment/order");
+      console.log(response.data.data);
+      await addRazorpayScript();
+      openCheckOut(response.data.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      console.log("exiting");
+    }
+  };
+
+  const addRazorpayScript = () => {
+    return new Promise((resolve, reject) => {
+      if (window.Razorpay) {
+        return resolve(true);
+      }
+
+      const razorpayScript = document.createElement("script");
+      razorpayScript.src = "https://checkout.razorpay.com/v1/checkout.js";
+
+      razorpayScript.onload = () => resolve(true);
+      razorpayScript.onerror = () => reject(false);
+
+      document.body.appendChild(razorpayScript);
+    });
+  };
+  const onCheckOutEnd = () => {
+    setLoading(false);
+  };
+  const openCheckOut = (order) => {
+    const options = {
+      key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+      order_id: order.id,
+      amount: order.amount,
+      currency: order.currency,
+
+      name: "DevDuel",
+      description: "Premium Access",
+      handler: (response) => {
+        onPaymentSuccess(response);
+        onCheckOutEnd();
+      },
+      modal: {
+        ondismiss: () => {
+          // console.log("On dismiss running");
+          onCheckOutEnd();
+        },
+      },
+    };
+
+    const rzp = new window.Razorpay(options);
+    rzp.open();
+    // rzp.on("payment.failed", (response) => {
+    //   console.log("on failed running");
+    //   onCheckOutEnd();
+    // });
+  };
+
+  const onPaymentSuccess = (e) => {
+    console.log(e);
+  };
+
+  const onPaymentFaliure = async () => {};
   // if using loading in return then the component b is taking more space and gutter is not appearing solve it
   if (loading === true) {
     return <LoadingScreen loading={loading} />;
@@ -162,11 +229,13 @@ export default function SplitLayout() {
   return (
     <>
       {/* {loading && <LoadingScreen loading={loading} />} */}
+      <LoadingScreen loading={loading} />
       <NavigationBar
         onPlayClick={() => handleRun()}
         onSubmitClick={() => handleSubmit()}
         onBackClick={() => navigate(-1)}
         onUserClick={() => navigate("/profile")}
+        onPremiumClick={() => handlePayment()}
         isRunning={running}
         isSubmitting={submitting}
       />
@@ -176,7 +245,7 @@ export default function SplitLayout() {
         <Split
           direction="vertical"
           sizes={[70, 30]}
-          minSize={100}
+          minSize={50}
           gutter={(_, direction) => {
             const el = document.createElement("div");
             el.className = `my-gutter ${direction}`;
@@ -190,7 +259,7 @@ export default function SplitLayout() {
           <Split
             direction="horizontal"
             sizes={[50, 50]}
-            minSize={50}
+            minSize={100}
             gutterSize={8}
             gutter={(_, direction) => {
               const el = document.createElement("div");
@@ -198,7 +267,7 @@ export default function SplitLayout() {
               return el;
             }}
             cursor="col-resize"
-            className="flex h-full "
+            className="flex h-full overflow-hidden"
           >
             <ComponentA
               data={data.description}
@@ -212,8 +281,8 @@ export default function SplitLayout() {
             {data.starterCode.length > 0 && (
               <ComponentB
                 preview={false}
-                code={codeData.code}
                 data={data.starterCode}
+                code={codeData.code}
                 setCodeData={setCodeData}
                 options={codeTemplate}
                 setoptions={setCodeTemplate}

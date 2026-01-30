@@ -66,6 +66,7 @@ export default function ComponentA({
   questionId,
   section,
 }: compAProps) {
+  
   const [getCurrent, setCurrent] = useState(section || "Description");
   const [topicsOpen, setTopicsOpen] = useState<boolean>(false);
   const [companyOpen, setCompanyOpen] = useState(false);
@@ -134,7 +135,7 @@ export default function ComponentA({
     console.log("fffff", questionId);
   }, [questionId]);
   return (
-    <div className="h-full  w-full border border-gray-500 rounded-3xl overflow-hidden">
+    <div className="h-full  w-full border  border-gray-500 rounded-3xl overflow-hidden">
       <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
         {value.map((item, idx) => (
           <Descriptiontags
@@ -154,7 +155,7 @@ export default function ComponentA({
       {getCurrent === "Description" && (
         <div className="h-[95%] py-6 w-full flex gap-2 bg-[#222323] text-white px-1 overflow-y-scroll overflow-x-hidden flex-col">
           {/*  */}
-          <div className="max-w-[900px] mx-5 flex justify-between items-center relative">
+          <div className="max-w-225 mx-5 flex justify-between items-center relative">
             <div className="font-bold text-2xl">
               {basicInfo?.questionId || 0}.
               {basicInfo?.title || "Question title"}
