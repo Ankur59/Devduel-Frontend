@@ -1,7 +1,9 @@
 "use client";
 
-import { ChevronLeft, Play, Upload, User, Crown } from "lucide-react";
+import { ChevronLeft, Play, Upload, User } from "lucide-react";
 import { Button } from "../ui/button";
+import "ldrs/react/Orbit.css";
+
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { PulseLoader } from "react-spinners";
 
@@ -33,7 +35,7 @@ export function NavigationBar({
   isSubmitting,
 }: NavigationBarProps) {
   return (
-    <nav className="flex items-center justify-between px-4 py-1 bg-[#0F0F0F] text-white">
+    <nav className="flex items-center justify-between px-7 py-1 bg-[#0F0F0F] text-white">
       {/* Left Section */}
       <div className="flex items-center gap-3">
         <Button
@@ -179,21 +181,21 @@ export function NavigationBar({
           onClick={onUserClick}
           className="text-gray-400 hover:text-white hover:bg-gray-800 p-1"
         >
-          <Avatar className="h-6 w-6">
+          {/* <Avatar className="h-6 w-6">
             <AvatarImage src="/diverse-user-avatars.png" />
             <AvatarFallback className="bg-gray-700 text-gray-300 text-xs">
               <User className="h-3 w-3" />
             </AvatarFallback>
-          </Avatar>
+          </Avatar> */}
         </Button>
 
         <Button
           variant="ghost"
           size="sm"
           onClick={onPremiumClick}
-          className="text-yellow-400 hover:text-yellow-300 hover:bg-gray-800 px-2 py-1.5 text-sm font-medium"
+          className="text-(--yellow) font-typo tracking-wide bg-[#3A2C1A] hover:text-(--yellow) px-2 py-1.5 text-md font-medium"
+          style={{ fontFamily: "Typo, system-ui, sans-serif" }}
         >
-          <Crown className="h-4 w-4 mr-1" />
           Premium
         </Button>
       </div>

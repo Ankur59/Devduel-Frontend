@@ -43,8 +43,8 @@ export default function ComponentC({ testCase, section, results }: compCProps) {
   //   throw new Error("Function not implemented.");
   // }
   return (
-    <div className="h-full w-full bg-[#222323] font-mono border border-gray-500 overflow-auto rounded-3xl">
-      <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
+    <div className="h-full w-full bg-[#222323] font-mono border border-gray-500 overflow-auto rounded-xl">
+      <div className="h-[5%] w-full rounded-t-xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
         {value.map((item, idx) => (
           <Descriptiontags
             key={idx}

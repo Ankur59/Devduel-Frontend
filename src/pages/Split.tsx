@@ -41,7 +41,7 @@ export default function SplitLayout() {
     bestPractices: "",
     overall: "",
   });
-
+  const [paying, setPaying] = useState(false);
   const [data, setData] = useState({
     _id: "",
     QuestionId: "",
@@ -80,15 +80,11 @@ export default function SplitLayout() {
     companyTags: ["No tags"],
   });
   const [loading, setLoading] = useState(false);
-  console.log("this is id", data._id);
   const [codeData, setCodeData] = useState({
     languageId: 63,
     label: "JavaScript (Node.js)",
     code: "",
   });
-  // useEffect(() => {
-  //   console.log("this is code data", codeData);
-  // }, [codeData]);
 
   const handleRun = async () => {
     setRunning(true);
@@ -157,15 +153,13 @@ export default function SplitLayout() {
 
   const handlePayment = async () => {
     try {
-      setLoading(true);
+      setPaying(true);
       const response = await axiosPrivate.post("/payment/order");
       console.log(response.data.data);
       await addRazorpayScript();
       openCheckOut(response.data.data);
     } catch (error) {
       console.log(error);
-    } finally {
-      console.log("exiting");
     }
   };
 
@@ -184,9 +178,11 @@ export default function SplitLayout() {
       document.body.appendChild(razorpayScript);
     });
   };
+
   const onCheckOutEnd = () => {
-    setLoading(false);
+    setPaying(false);
   };
+
   const openCheckOut = (order) => {
     const options = {
       key: import.meta.env.VITE_RAZORPAY_KEY_ID,
@@ -216,11 +212,22 @@ export default function SplitLayout() {
     // });
   };
 
-  const onPaymentSuccess = (e) => {
-    console.log(e);
+  const onPaymentSuccess = async (e) => {
+    // console.log(e);
+    try {
+      const response = await axiosPrivate.post("/payment/verifyPayment", {
+        order_id: e.razorpay_order_id || "",
+        payment_id: e.razorpay_payment_id || "",
+        signature: e.razorpay_signature || "",
+      });
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setPaying(false);
+    }
   };
 
-  const onPaymentFaliure = async () => {};
+  // const onPaymentFaliure = async () => {};
   // if using loading in return then the component b is taking more space and gutter is not appearing solve it
   if (loading === true) {
     return <LoadingScreen loading={loading} />;
@@ -229,7 +236,7 @@ export default function SplitLayout() {
   return (
     <>
       {/* {loading && <LoadingScreen loading={loading} />} */}
-      <LoadingScreen loading={loading} />
+      <LoadingScreen loading={paying} />
       <NavigationBar
         onPlayClick={() => handleRun()}
         onSubmitClick={() => handleSubmit()}

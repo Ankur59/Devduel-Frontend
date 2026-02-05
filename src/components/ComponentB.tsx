@@ -4,7 +4,6 @@ import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
 import { EditorView } from "@codemirror/view";
-import { IoCodeSlash } from "react-icons/io5";
 import { Dropdown } from "primereact/dropdown";
 import { githubDark } from "@uiw/codemirror-theme-github";
 import type { codeDataProp } from "../pages/Split";
@@ -53,8 +52,8 @@ export default function EditorWithStats({
   };
 
   return (
-    <div className="h-full w-full flex flex-col overflow-hidden rounded-3xl  bg-[#1e1e1e] border border-gray-500">
-      <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
+    <div className="h-full w-full flex flex-col overflow-hidden rounded-xl  bg-[#1e1e1e] border border-gray-500">
+      <div className="h-[5%] w-full rounded-t-xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
         <div className="flex justify-between items-center gap-2">
           <FileCodeIcon color="#24BA67" size={23} />
           <p className=" text-xl">Code</p>
@@ -74,8 +73,8 @@ export default function EditorWithStats({
       </div>
 
       <div
-        className="w-[100%] h-[96%]  bg-[#262626]
-      rounded-b-3xl overflow-scroll shadow-lg flex flex-col "
+        className="w-full h-[96%]  bg-[#262626]
+      rounded-b-xl overflow-scroll shadow-lg flex flex-col "
       >
         <CodeMirror
           value={code}

@@ -66,12 +66,11 @@ export default function ComponentA({
   questionId,
   section,
 }: compAProps) {
-  
   const [getCurrent, setCurrent] = useState(section || "Description");
   const [topicsOpen, setTopicsOpen] = useState<boolean>(false);
   const [companyOpen, setCompanyOpen] = useState(false);
   const [submissionInfo, setSubmissionInfo] = useState<submissionData[] | null>(
-    null
+    null,
   );
   useEffect(() => {
     if (section) {
@@ -79,11 +78,11 @@ export default function ComponentA({
     }
   }, [section]);
   const topicsRef = useRef<HTMLDivElement>(
-    null
+    null,
   ) as React.RefObject<HTMLDivElement>;
 
   const companyRef = useRef<HTMLDivElement>(
-    null
+    null,
   ) as React.RefObject<HTMLDivElement>;
 
   const scrollTo = (ref: React.RefObject<HTMLDivElement>) => {
@@ -135,8 +134,8 @@ export default function ComponentA({
     console.log("fffff", questionId);
   }, [questionId]);
   return (
-    <div className="h-full  w-full border  border-gray-500 rounded-3xl overflow-hidden">
-      <div className="h-[5%] w-full rounded-t-3xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
+    <div className="h-full  w-full border  border-gray-500 rounded-xl overflow-hidden">
+      <div className="h-[5%] w-full rounded-t-xl flex flex-row gap-3 items-center px-5 py-5 bg-[#333333]">
         {value.map((item, idx) => (
           <Descriptiontags
             key={idx}
@@ -168,14 +167,14 @@ export default function ComponentA({
               {basicInfo?.isSolved ? "Solved" : "Not Solved"}
             </div>
           </div>
-          <div className="max-w-[900px] mx-5 flex items-center relative gap-3">
+          <div className="max-w-225 mx-5 flex items-center relative gap-3">
             <div
-              className={`px-2.5 py-1 bg-[#333333] rounded-2xl text-white ${
+              className={`px-2.5 py-1 bg-[#333333] rounded-xl text-white ${
                 basicInfo?.difficulty === "Hard"
                   ? "text-red-600"
                   : basicInfo?.difficulty === "Medium"
-                  ? "text-yellow-500"
-                  : basicInfo?.difficulty === "Easy" && "text-green-500"
+                    ? "text-yellow-500"
+                    : basicInfo?.difficulty === "Easy" && "text-green-500"
               }`}
             >
               {basicInfo?.difficulty}
