@@ -132,7 +132,7 @@ const LoginCard = () => {
     console.log(errors, "adkjasd");
   }, [errors]);
   return (
-    <>
+    <div>
       <form
         onSubmit={handleSubmit}
         className="py-5 px-2 bg-black gap-5 items-center justify-center flex flex-col rounded-2xl"
@@ -157,11 +157,10 @@ const LoginCard = () => {
               value={values.email}
               onChange={handleChange("email")}
               onBlur={handleBlur("email")}
-              className={`px-2 py-1 md:w-80 w-70 bg-[#151515] text-white rounded border placeholder:text-[#949494] ${
-                touched.email && errors.email
+              className={`px-2 py-1 md:w-80 w-70 bg-[#151515] text-white rounded border placeholder:text-[#949494] ${touched.email && errors.email
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
-              } focus:outline-none`}
+                } focus:outline-none`}
               required
               placeholder="a@gmail.com"
             />
@@ -185,11 +184,10 @@ const LoginCard = () => {
               value={values.password}
               onChange={handleChange("password")}
               onBlur={handleBlur}
-              className={`px-2 py-1 w-70 md:w-80 text-white bg-[#151515] rounded border placeholder:text-[#949494] focus:outline-none ${
-                touched.password && errors.password
+              className={`px-2 py-1 w-70 md:w-80 text-white bg-[#151515] rounded border placeholder:text-[#949494] focus:outline-none ${touched.password && errors.password
                   ? "border-red-500"
                   : "border-[#2F2F2F]"
-              } `}
+                } `}
               placeholder="********"
               required
             />
@@ -202,11 +200,10 @@ const LoginCard = () => {
             type="submit"
             disabled={!isValid || loading}
             className={`w-full py-1 rounded font-bold transition items-center justify-center flex
-            ${
-              !isValid || loading
+            ${!isValid || loading
                 ? "bg-gray-600 opacity-50 cursor-not-allowed"
                 : "bg-white text-black cursor-pointer"
-            }
+              }
                       `}
           >
             {loading ? <PuffLoader color="white" size={30} /> : "Submit"}
@@ -222,11 +219,10 @@ const LoginCard = () => {
           disabled={loading}
           onClick={googleLogin}
           className={`flex gap-2 w-full py-1 rounded items-center justify-center transition
-    ${
-      loading
-        ? "bg-gray-300 opacity-60 cursor-not-allowed"
-        : "bg-white cursor-pointer"
-    }
+    ${loading
+              ? "bg-gray-300 opacity-60 cursor-not-allowed"
+              : "bg-white cursor-pointer"
+            }
   `}
         >
           <img src={googlesvg} height={20} width={20} />
@@ -248,7 +244,19 @@ const LoginCard = () => {
           </button>
         </div>
       </form>
-    </>
+      <div className="mt-4 w-full max-w-sm rounded-xl border border-yellow-500/30 bg-yellow-500/10 backdrop-blur-sm px-4 py-3 text-center">
+        <p className="text-xs text-yellow-400 font-semibold mb-1 uppercase tracking-wider">
+          🔑 Test Credentials
+        </p>
+        <div className="flex flex-col gap-0.5 text-xs text-yellow-200/80">
+          <span><span className="text-yellow-400/70 text-sm">Email:</span> ankur.dev@gmail.com</span>
+          <span><span className="text-yellow-400/70 text-sm">Password:</span> 12345678</span>
+        </div>
+        {/* <p className="mt-2 text-[10px] text-yellow-500/60 italic">
+          ⚠️ Temporary — email server is currently under verification
+        </p> */}
+      </div>
+    </div>
   );
 };
 
