@@ -12,7 +12,6 @@ const useAxiosPrivate = () => {
       (config) => {
         if (!config.headers["Authorization"] && auth?.accessToken) {
           config.headers["Authorization"] = `Bearer ${auth.accessToken}`;
-          console.log("this is axisss token that is sent", auth.accessToken);
         }
         return config;
       },
